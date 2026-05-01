@@ -1,292 +1,289 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 
-const services = [
-  {
-    number: "01",
-    title: "XLead",
-    copy: "Motor de prospeção que encontra empresas, decisores e contactos verificados para a tua equipa comercial.",
-    meta: "Lead generation",
-  },
-  {
-    number: "02",
-    title: "Websites que convertem",
-    copy: "Landing pages e websites premium pensados para posicionamento, captação e crescimento real.",
-    meta: "Design + engenharia",
-  },
-  {
-    number: "03",
-    title: "Integrações",
-    copy: "Ligamos CRM, automações, bases de dados e ferramentas internas para acabar com trabalho manual.",
-    meta: "Sistemas",
-  },
-  {
-    number: "04",
-    title: "IA aplicada",
-    copy: "Criamos agentes e workflows que enriquecem dados, qualificam leads e aceleram operações.",
-    meta: "Automação",
-  },
+const dashboardStats = [
+  ["Lead Score", "94", "Excellent"],
+  ["New Contacts", "1,284", "+31% vs last week"],
+  ["Opportunities", "342", "+18% vs last week"],
 ];
 
 const process = [
-  ["01", "Mapear", "Definimos ICP, mercados, fontes e critérios de qualificação."],
-  ["02", "Captar", "O XLead pesquisa, cruza dados e encontra empresas com sinais reais."],
-  ["03", "Validar", "Enriquecemos contactos, removemos ruído e priorizamos oportunidades."],
-  ["04", "Escalar", "Entregamos leads no teu fluxo comercial, CRM ou dashboard."],
+  ["Find", "Identify ideal prospects across targeted markets."],
+  ["Enrich", "Verify companies, contacts and buying signals."],
+  ["Engage", "Prepare clean data for outreach and CRM workflows."],
+  ["Convert", "Prioritize opportunities your sales team can act on."],
 ];
 
-const metrics = [
-  ["10x", "menos tempo em prospeção manual"],
-  ["24/7", "pesquisa e enriquecimento contínuo"],
-  ["CRM", "entrega pronta para a equipa vender"],
+const services = [
+  ["Lead Generation", "Find and attract high-quality leads tailored to your ICP."],
+  ["Web Development", "Fast, modern and conversion-focused websites."],
+  ["System Integration", "Connect your tools, CRMs and internal workflows."],
+  ["AI Solutions", "Smart automations that save time and drive results."],
+];
+
+const sources = [
+  ["LinkedIn", "842", "86%"],
+  ["Website", "324", "58%"],
+  ["Google", "118", "42%"],
+  ["Referrals", "86", "28%"],
+];
+
+const funnel = [
+  ["Identify", "Find potential leads"],
+  ["Qualify", "Verify and score"],
+  ["Engage", "Start conversations"],
+  ["Convert", "Close more deals"],
 ];
 
 export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <nav className={`container ${styles.nav}`} aria-label="Navegação principal">
-          <Link href="/" className={styles.logo} aria-label="ForScale">
-            FORSCALE<span>.</span>
+        <nav className={`container ${styles.nav}`} aria-label="Main navigation">
+          <Link href="/" className={styles.logo} aria-label="ForScale home">
+            ForScale<span>.</span>
           </Link>
           <div className={styles.navLinks}>
             <Link href="#xlead">XLead</Link>
-            <Link href="#solutions">Soluções</Link>
-            <Link href="#process">Processo</Link>
-            <Link href="#contact" className={styles.navCta}>
-              Começar
-              <span aria-hidden="true">↗</span>
+            <Link href="#expertise">Expertise</Link>
+            <Link href="#approach">Approach</Link>
+            <Link href="#contact" className={styles.navAction}>
+              Start a project <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
         </nav>
       </header>
 
       <section className={styles.hero}>
-        <div className={`container ${styles.heroGrid}`}>
+        <div className={`container ${styles.heroPanel}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>AI systems for predictable growth</p>
-            <h1>Leads qualificados. Sistemas inteligentes. Crescimento com escala.</h1>
-            <p className={styles.heroText}>
-              A ForScale cria websites, integrações e automações com inteligência
-              artificial. O nosso foco atual é o XLead: uma máquina de prospeção
-              que encontra clientes, gera contactos e alimenta o teu pipeline.
+            <p className={styles.kicker}>AI lead systems</p>
+            <h1>
+              Smarter systems.
+              <br />
+              Better leads.
+              <br />
+              <span>Real growth.</span>
+            </h1>
+            <p>
+              ForScale builds intelligent solutions that find leads, automate
+              outreach and drive your business forward. Our flagship product,
+              XLead, turns prospecting into a predictable growth engine.
             </p>
             <div className={styles.actions}>
               <Link href="mailto:contact@forscale.ai" className="btn-primary">
-                Agendar diagnóstico
-                <span aria-hidden="true">↗</span>
+                Book a demo <span aria-hidden="true">-&gt;</span>
               </Link>
               <Link href="#xlead" className="btn-secondary">
-                Ver o XLead
-                <span aria-hidden="true">↓</span>
+                Explore XLead
               </Link>
             </div>
-            <div className={styles.heroFootnote}>
-              <span />
-              IA prática para equipas que querem vender mais, sem processos
-              manuais pesados.
-            </div>
           </div>
 
-          <div className={styles.heroVisual} aria-label="Dashboard visual do XLead">
-            <div className={`${styles.orbit} ${styles.orbitOne}`} />
-            <div className={`${styles.orbit} ${styles.orbitTwo}`} />
-            <div className={`${styles.glassPanel} ${styles.panelBack}`} />
-            <div className={`${styles.glassPanel} ${styles.panelMid}`}>
-              <div className={styles.panelHeader}>
-                <span>XLead engine</span>
-                <strong>Live</strong>
-              </div>
-              <div className={styles.scoreRing}>
-                <span>82</span>
-                <small>lead fit</small>
-              </div>
-              <div className={styles.bars} aria-hidden="true">
-                <i style={{ width: "74%" }} />
-                <i style={{ width: "48%" }} />
-                <i style={{ width: "88%" }} />
+          <div className={styles.heroStage} aria-label="XLead visual dashboard">
+            <span className={`${styles.spark} ${styles.sparkOne}`} />
+            <span className={`${styles.spark} ${styles.sparkTwo}`} />
+            <span className={`${styles.spark} ${styles.sparkThree}`} />
+            <div className={styles.orbit} />
+            <div className={`${styles.iconNode} ${styles.nodeSearch}`}>⌕</div>
+            <div className={`${styles.iconNode} ${styles.nodePeople}`}>oo</div>
+            <div className={`${styles.iconNode} ${styles.nodeChart}`}>▥</div>
+            <div className={styles.platform} />
+            <div className={styles.engineCard}>
+              <small>XLead Engine</small>
+              <div className={styles.radialScore}>
+                <span>87</span>
+                <small>Lead Score</small>
               </div>
             </div>
-            <div className={`${styles.glassPanel} ${styles.panelFront}`}>
-              <small>Contactos encontrados</small>
+            <div className={`${styles.floatCard} ${styles.contactCard}`}>
+              <small>Contacts</small>
               <strong>1,284</strong>
-              <span>+31% esta semana</span>
+              <span>+31% this week</span>
             </div>
-            <div className={styles.miniCard}>
-              <span />
-              Oportunidades prontas para contacto.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${styles.trust} reveal`}>
-        <div className={`container ${styles.trustGrid}`}>
-          <div>
-            <p className={styles.eyebrow}>Built for sales teams</p>
-            <h2>Menos pesquisa. Mais conversas certas.</h2>
-            <p>
-              Ajudamos empresas a sair da prospeção manual e a trabalhar com
-              sistemas que descobrem, enriquecem e organizam oportunidades.
-            </p>
-          </div>
-          <div className={styles.metricRow}>
-            {metrics.map(([value, label]) => (
-              <div className={styles.metric} key={value}>
-                <strong>{value}</strong>
-                <span>{label}</span>
+            <div className={`${styles.floatCard} ${styles.opportunityCard}`}>
+              <small>Opportunities</small>
+              <div className={styles.microBars}>
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="solutions" className={`${styles.section} reveal`}>
-        <div className={`container ${styles.solutionGrid}`}>
-          <div className={styles.sectionIntro}>
-            <p className={styles.eyebrow}>What we build</p>
-            <h2>Soluções de IA que resolvem problemas comerciais reais.</h2>
-            <p>
-              Desenvolvemos o sistema completo: estratégia, interface, dados,
-              automações e integrações com as ferramentas que a tua equipa já usa.
-            </p>
-          </div>
-          <div className={styles.cards}>
-            {services.map((service) => (
-              <article className={styles.serviceCard} key={service.number}>
-                <div>
-                  <span>{service.number}</span>
-                  <small>{service.meta}</small>
+      <section id="xlead" className={`${styles.dashboardSection} reveal`}>
+        <div className={`container ${styles.dashboardPanel}`}>
+          <aside className={styles.sidebar} aria-hidden="true">
+            <span />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </aside>
+          <div className={styles.dashboardContent}>
+            <div className={styles.dashboardTop}>
+              <p>XLead Dashboard</p>
+              <span>This week</span>
+            </div>
+            <div className={styles.statsGrid}>
+              {dashboardStats.map(([label, value, note]) => (
+                <article className={styles.statCard} key={label}>
+                  <p>{label}</p>
+                  <strong>{value}</strong>
+                  <span>{note}</span>
+                  <div className={styles.lineChart}>
+                    <i />
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className={styles.dashboardLower}>
+              <article className={styles.sourcesCard}>
+                <h3>Top Sources</h3>
+                {sources.map(([name, value, width]) => (
+                  <div className={styles.sourceRow} key={name}>
+                    <span>{name}</span>
+                    <i style={{ width }} />
+                    <strong>{value}</strong>
+                  </div>
+                ))}
+              </article>
+              <article className={styles.activityCard}>
+                <h3>Recent Activity</h3>
+                <p><span /> New lead captured <small>2m ago</small></p>
+                <p><span /> Contact enriched <small>15m ago</small></p>
+                <p><span /> Opportunity created <small>1h ago</small></p>
+                <p><span /> Email sequence sent <small>2h ago</small></p>
+              </article>
+              <article className={styles.pipelineCard}>
+                <h3>Pipeline</h3>
+                <div className={styles.funnelIcon}>
+                  <i />
+                  <i />
+                  <i />
                 </div>
-                <h3>{service.title}</h3>
-                <p>{service.copy}</p>
-                <Link href="#contact" aria-label={`Falar sobre ${service.title}`}>
-                  ↗
-                </Link>
+                <strong>342</strong>
+                <span>Active opportunities</span>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="xlead" className={`${styles.product} reveal`}>
-        <div className={`container ${styles.productGrid}`}>
-          <div className={styles.productCopy}>
-            <p className={styles.eyebrow}>Flagship product</p>
-            <h2>XLead transforma pesquisa em pipeline.</h2>
-            <p>
-              Define o cliente ideal, os mercados e os critérios. O XLead procura
-              empresas, valida dados, encontra decisores e entrega leads organizados
-              para a tua equipa agir.
-            </p>
-            <div className={styles.productStats}>
-              <div>
-                <strong>ICP</strong>
-                <span>segmentação precisa</span>
-              </div>
-              <div>
-                <strong>Dados</strong>
-                <span>contactos enriquecidos</span>
-              </div>
-              <div>
-                <strong>Ação</strong>
-                <span>pipeline pronto</span>
-              </div>
-            </div>
-            <Link href="https://xlead.app" target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Abrir XLead
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div className={styles.dashboardMockup} aria-label="Interface conceptual do XLead">
-            <div className={styles.mockupTop}>
-              <span>Mapa comercial</span>
-              <div>
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-            <div className={styles.mockupMain}>
-              <div className={styles.leadScore}>
-                <span>94</span>
-                <small>fit score</small>
-              </div>
-              <div className={styles.mockupList}>
-                <p>Top sinais encontrados</p>
-                <span><i style={{ width: "82%" }} /> Expansão recente</span>
-                <span><i style={{ width: "68%" }} /> Hiring comercial</span>
-                <span><i style={{ width: "54%" }} /> Stack compatível</span>
-              </div>
-            </div>
-            <div className={styles.trendLine}>
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="process" className={`${styles.process} reveal`}>
-        <div className={`container ${styles.processGrid}`}>
-          <div className={styles.sectionIntro}>
-            <p className={styles.eyebrow}>Our process</p>
-            <h2>Da ideia ao sistema em produção.</h2>
-            <p>
-              Um processo simples, transparente e orientado a resultados: primeiro
-              percebemos o mercado, depois construímos a máquina.
-            </p>
-          </div>
-          <div className={styles.steps}>
-            {process.map(([number, title, copy]) => (
-              <article className={styles.step} key={number}>
-                <strong>{number}</strong>
-                <span />
+      <section id="approach" className={`${styles.processStrip} reveal`}>
+        <div className="container">
+          <div className={styles.processGrid}>
+            {process.map(([title, text], index) => (
+              <article className={styles.processItem} key={title}>
+                <div className={styles.processIcon}>{index + 1}</div>
                 <h3>{title}</h3>
-                <p>{copy}</p>
+                <p>{text}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" className={`${styles.services} reveal`}>
+        <div className="container">
+          <div className={styles.sectionIntro}>
+            <p className={styles.kicker}>What we do</p>
+            <h2>AI systems that solve real growth problems.</h2>
+            <p>
+              Strategy, design and engineering for B2B teams that need clean
+              lead generation, modern websites and connected systems.
+            </p>
+          </div>
+          <div className={styles.serviceGrid}>
+            {services.map(([title, text]) => (
+              <article className={styles.serviceCard} key={title}>
+                <div className={styles.serviceVisual}>
+                  <span />
+                  <i />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.funnelSection} reveal`}>
+        <div className={`container ${styles.funnelPanel}`}>
+          <div className={styles.leadCloud} aria-hidden="true">
+            {Array.from({ length: 24 }).map((_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+          <div className={styles.funnelVisual} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <strong>342</strong>
+          </div>
+          <div className={styles.funnelText}>
+            {funnel.map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.metrics} reveal`}>
+        <div className="container">
+          <div className={styles.metricGrid}>
+            <article>
+              <strong>10x</strong>
+              <p>Faster manual prospecting</p>
+            </article>
+            <article>
+              <strong>24/7</strong>
+              <p>Continuous search and enrichment</p>
+            </article>
+            <article>
+              <strong>CRM</strong>
+              <p>Ready pipeline for your sales team</p>
+            </article>
           </div>
         </div>
       </section>
 
       <section id="contact" className={`${styles.cta} reveal`}>
-        <div className="container">
-          <div className={styles.ctaPanel}>
-            <p className={styles.eyebrow}>Ready when you are</p>
-            <h2>Vamos criar uma fonte de leads mais inteligente para a tua empresa.</h2>
-            <p>
-              Fala connosco sobre o teu mercado, objetivo comercial e processo
-              atual. A partir daí desenhamos o sistema certo para escalar.
-            </p>
-            <div className={styles.actions}>
-              <Link href="mailto:contact@forscale.ai" className="btn-primary">
-                Falar com a ForScale
-                <span aria-hidden="true">↗</span>
-              </Link>
-              <Link href="https://xlead.app" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                Visitar XLead
-                <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
+        <div className={`container ${styles.ctaPanel}`}>
+          <p className={styles.kicker}>Ready when you are</p>
+          <h2>Build a cleaner lead engine for your business.</h2>
+          <p>
+            Tell us your market, sales process and ICP. We will map the fastest
+            path to a lead generation system that your team can actually use.
+          </p>
+          <div className={styles.actions}>
+            <Link href="mailto:contact@forscale.ai" className="btn-primary">
+              Start a project <span aria-hidden="true">-&gt;</span>
+            </Link>
+            <Link href="https://xlead.app" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              Open XLead
+            </Link>
           </div>
         </div>
       </section>
 
       <footer className={styles.footer}>
         <div className={`container ${styles.footerGrid}`}>
-          <Link href="/" className={styles.logo}>
-            FORSCALE<span>.</span>
-          </Link>
-          <p>AI systems, websites and lead generation engines.</p>
+          <Link href="/" className={styles.logo}>ForScale<span>.</span></Link>
+          <p>AI solutions, websites, integrations and lead generation systems.</p>
           <div>
             <Link href="mailto:contact@forscale.ai">contact@forscale.ai</Link>
-            <Link href="https://xlead.app" target="_blank" rel="noopener noreferrer">
-              xlead.app
-            </Link>
+            <Link href="https://xlead.app" target="_blank" rel="noopener noreferrer">xlead.app</Link>
           </div>
         </div>
       </footer>

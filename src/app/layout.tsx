@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ForScale | AI systems and XLead",
+  title: "ForScale | AI Lead Systems and XLead",
   description:
-    "ForScale cria websites, integrações e sistemas de inteligência artificial. Conhece o XLead, o motor de geração de leads para equipas comerciais.",
+    "ForScale builds AI solutions, websites, integrations and XLead, a lead generation system for B2B sales teams.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
