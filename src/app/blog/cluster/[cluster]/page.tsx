@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import {
   getArticlesByCluster,
   getClusterDef,
@@ -41,22 +42,18 @@ export default async function BlogClusterPage({ params }: PageProps) {
   if (isProd && posts.length === 0) notFound();
 
   return (
-    <main className={styles.wrap}>
+    <main className={styles.pageMain}>
       <Link href="/blog" className={styles.back}>
         ← All articles
       </Link>
-      <h1 className={styles.indexTitle}>{def.title}</h1>
-      <p className={styles.indexLead}>{def.description}</p>
-      <ul className={styles.postList}>
+      <header className={styles.pageHeader}>
+        <h1 className={styles.indexTitle}>{def.title}</h1>
+        <p className={styles.indexLead}>{def.description}</p>
+      </header>
+      <ul className={styles.cardGrid}>
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`}>
-              {post.title}
-              {post.status === "draft" ? (
-                <span className={styles.statusDraft}>draft</span>
-              ) : null}
-            </Link>
-            {post.excerpt ? <p className={styles.postExcerpt}>{post.excerpt}</p> : null}
+            <BlogPostCard post={post} />
           </li>
         ))}
       </ul>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
 import styles from "./blog.module.css";
 
@@ -22,34 +23,30 @@ export default function BlogIndexPage() {
   }
 
   return (
-    <main className={styles.wrap}>
-      <Link href="/" className={styles.back}>
-        ← ForScale home
-      </Link>
-      <h1 className={styles.indexTitle}>XLEAD blog</h1>
-      <p className={styles.indexLead}>
-        Practical guides on B2B data sourcing, tool comparisons, and outbound for lean sales teams.
-      </p>
+    <main className={styles.pageMain}>
+      <header className={styles.pageHeader}>
+        <h1 className={styles.indexTitle}>XLEAD blog</h1>
+        <p className={styles.indexLead}>
+          Practical guides on B2B data sourcing, tool comparisons, and outbound for lean sales
+          teams.
+        </p>
+      </header>
 
       {clusters.map((cluster) => {
         const posts = byCluster.get(cluster.id) ?? [];
         if (posts.length === 0) return null;
         return (
           <section key={cluster.id} className={styles.clusterSection}>
-            <h2 className={styles.clusterTitle}>
-              <Link href={`/blog/cluster/${cluster.id}`}>{cluster.title}</Link>
-            </h2>
-            <p className={styles.clusterDesc}>{cluster.description}</p>
-            <ul className={styles.postList}>
+            <div className={styles.clusterHeading}>
+              <h2 className={styles.clusterTitle}>
+                <Link href={`/blog/cluster/${cluster.id}`}>{cluster.title}</Link>
+              </h2>
+              <p className={styles.clusterDesc}>{cluster.description}</p>
+            </div>
+            <ul className={styles.cardGrid}>
               {posts.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`}>
-                    {post.title}
-                    {post.status === "draft" ? (
-                      <span className={styles.statusDraft}>draft</span>
-                    ) : null}
-                  </Link>
-                  {post.excerpt ? <p className={styles.postExcerpt}>{post.excerpt}</p> : null}
+                  <BlogPostCard post={post} />
                 </li>
               ))}
             </ul>
@@ -58,10 +55,10 @@ export default function BlogIndexPage() {
       })}
 
       {clusters.length === 0 ? (
-        <ul className={styles.postList}>
+        <ul className={styles.cardGrid}>
           {articles.map((post) => (
             <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+              <BlogPostCard post={post} />
             </li>
           ))}
         </ul>

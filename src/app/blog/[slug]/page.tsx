@@ -1,10 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArticleHero } from "@/components/blog/ArticleHero";
 import { DraftBanner } from "@/components/blog/DraftBanner";
 import { JsonLd } from "@/components/blog/JsonLd";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
+import {
+  estimateReadingMinutes,
+  stripArticleDisplayPreamble,
+} from "@/lib/blog/article-display";
 import {
   getAllSlugs,
   getDefaultCta,
@@ -57,32 +62,31 @@ export default async function BlogPostPage({ params }: PageProps) {
   const jsonLd = getPostJsonLd(slug);
   const cta = post.meta.primaryCta ?? getDefaultCta();
   const author = post.meta.author;
+  const bodyMarkdown = stripArticleDisplayPreamble(post.bodyMarkdown);
+  const readingMinutes = estimateReadingMinutes(post.bodyMarkdown);
 
   return (
     <>
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
-      <article className={styles.wrap}>
+      <article className={styles.articlePage}>
         <Link href="/blog" className={styles.back}>
           ← All articles
         </Link>
         <DraftBanner status={post.registry.status} />
-        <p className={styles.metaLine}>
-          Published {post.registry.datePublished}
-          {post.registry.dateModified !== post.registry.datePublished
-            ? ` · Updated ${post.registry.dateModified}`
-            : ""}
-          {author ? ` · ${author.name}, ${author.role}` : ""}
-        </p>
-        <MarkdownBody content={post.bodyMarkdown} className={styles.prose} />
-        <RelatedArticles
-          relatedSlugs={post.registry.relatedSlugs}
-          currentSlug={slug}
+        <ArticleHero
+          post={post.registry}
+          author={author}
+          readingMinutes={readingMinutes}
         />
+        <div className={styles.articleBody}>
+          <MarkdownBody content={bodyMarkdown} className={styles.prose} />
+        </div>
+        <RelatedArticles relatedSlugs={post.registry.relatedSlugs} currentSlug={slug} />
         <div className={styles.cta}>
           <p>
-            <strong>Next step</strong>
+            <strong>Next step:</strong> {cta.label}
           </p>
-          <a href={cta.url}>{cta.label} →</a>
+          <a href={cta.url}>{cta.label} »</a>
         </div>
       </article>
     </>
