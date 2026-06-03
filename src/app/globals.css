@@ -34,6 +34,18 @@ body {
   overflow-x: hidden;
 }
 
+/* Blog routes use a light editorial shell (Capella-style readability) */
+html:has([data-blog-shell]),
+body:has([data-blog-shell]) {
+  background: #ffffff !important;
+  color: #1a1a1a;
+  overflow-x: auto;
+}
+
+body:has([data-blog-shell]) a {
+  color: #c41230;
+}
+
 body::selection {
   color: #08090a;
   background: var(--accent);

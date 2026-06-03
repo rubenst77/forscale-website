@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
-      <main className={styles.wrap}>
+      <article className={styles.wrap}>
         <Link href="/blog" className={styles.back}>
           ← All articles
         </Link>
@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             : ""}
           {author ? ` · ${author.name}, ${author.role}` : ""}
         </p>
-        <MarkdownBody content={post.bodyMarkdown} />
+        <MarkdownBody content={post.bodyMarkdown} className={styles.prose} />
         <RelatedArticles
           relatedSlugs={post.registry.relatedSlugs}
           currentSlug={slug}
@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
           <a href={cta.url}>{cta.label} →</a>
         </div>
-      </main>
+      </article>
     </>
   );
 }
