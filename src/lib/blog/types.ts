@@ -5,6 +5,7 @@ export type BlogPostStatus = "draft" | "ready";
 export interface BlogAuthor {
   name: string;
   role: string;
+  credentials?: string;
   bio?: string;
 }
 

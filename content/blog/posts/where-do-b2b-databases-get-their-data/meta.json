@@ -11,9 +11,10 @@
   ],
   "articleType": "explainer",
   "author": {
-    "name": "ruben",
+    "name": "Ruben Silva",
     "role": "Programming Manager, ForScale",
-    "bio": "ruben is Programming Manager at ForScale, where he leads development of XLEAD for B2B outbound teams."
+    "credentials": "Computer Science",
+    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
   },
   "primaryCta": {
     "label": "See plans",

@@ -3,7 +3,7 @@
 **TL;DR:** Apollo is a mature, all-in-one sales platform with a large contact database and built-in sequencing. It fits teams that want data and engagement in one place and can manage a credit system. XLEAD is a focused lead-finding tool that uses AI research agents to pull verified emails, direct dials, and LinkedIn profiles of decision-makers from public sources, exports to Excel, and uses flat monthly plans. If you mainly want clean decision-maker contacts without credit math, XLEAD is the better fit. If you want a full engagement suite and will track credits, Apollo is the better fit.
 
 **Published:** 3 June 2026 · **Last updated:** 3 June 2026  
-**Author:** ruben, Programming Manager, ForScale
+**Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
 
@@ -120,7 +120,7 @@ Yes, especially if you want one tool and will stay within free or lower-tier cre
 
 ---
 
-**About the author:** ruben is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
 
 ### See where XLEAD fits your team
 

@@ -9,29 +9,63 @@ export function buildArticleJsonLd(params: {
   faq: FaqItem[];
 }): object {
   const { registry, seoTitle, metaDescription, author, site, faq } = params;
-  const url = `${site}/blog/${registry.slug}`;
+  const url = `${site.replace(/\/$/, "")}/blog/${registry.slug}`;
+  const authorId = `${site}#author-${author.name.replace(/\s+/g, "-").toLowerCase()}`;
 
   const graph: object[] = [
     {
-      "@type": "Article",
+      "@type": "Organization",
+      "@id": `${site}#organization`,
+      name: "XLEAD by ForScale",
+      url: site,
+      logo: `${site}/favicon.ico`,
+    },
+    {
+      "@type": "Person",
+      "@id": authorId,
+      name: author.name,
+      jobTitle: author.role,
+      description: author.bio,
+      knowsAbout: ["B2B lead generation", "Computer Science", "Sales technology"],
+      worksFor: { "@id": `${site}#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: site,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blog",
+          item: `${site}/blog`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: registry.title,
+          item: url,
+        },
+      ],
+    },
+    {
+      "@type": "BlogPosting",
       "@id": `${url}#article`,
       headline: registry.title || seoTitle,
       description: metaDescription,
-      author: {
-        "@type": "Person",
-        name: author.name,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "ForScale",
-      },
+      url,
+      author: { "@id": authorId },
+      publisher: { "@id": `${site}#organization` },
       datePublished: registry.datePublished,
       dateModified: registry.dateModified,
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": url,
-      },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
       inLanguage: "en",
+      keywords: registry.targetKeyword,
     },
   ];
 

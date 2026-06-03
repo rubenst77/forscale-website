@@ -16,7 +16,8 @@ import {
   getPostJsonLd,
   loadBlogPost,
 } from "@/lib/blog/load-post";
-import { getPublishableArticles } from "@/lib/blog/registry";
+import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
+import { buildPostMetadata } from "@/lib/blog/seo-metadata";
 import styles from "../blog.module.css";
 
 type PageProps = {
@@ -38,15 +39,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const isDraft = post.registry.status === "draft";
   const isProd = process.env.NODE_ENV === "production";
-
-  return {
-    title: post.meta.seoTitle,
-    description: post.meta.metaDescription,
-    alternates: {
-      canonical: post.meta.canonicalUrl ?? `https://xlead.app/blog/${slug}`,
-    },
-    robots: isDraft && isProd ? { index: false, follow: false } : undefined,
+  const reg = loadRegistry();
+  const author = post.meta.author ?? reg.defaults?.author ?? {
+    name: "Ruben Silva",
+    role: "Programming Manager, ForScale",
+    credentials: "Computer Science",
   };
+
+  return buildPostMetadata(slug, post.registry, post.meta, author, isDraft, isProd);
 }
 
 export default async function BlogPostPage({ params }: PageProps) {

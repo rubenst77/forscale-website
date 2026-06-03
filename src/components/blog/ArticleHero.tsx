@@ -13,7 +13,7 @@ export function ArticleHero({ post, author, readingMinutes }: Props) {
   return (
     <header className={styles.articleHero}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="https://xlead.app">Home</Link>
         <span aria-hidden="true"> &gt; </span>
         <Link href="/blog">Blog</Link>
         <span aria-hidden="true"> &gt; </span>
@@ -26,9 +26,15 @@ export function ArticleHero({ post, author, readingMinutes }: Props) {
       </p>
       <div className={styles.articleMeta}>
         {author ? (
-          <p>
-            <strong>By:</strong> {author.name}
-          </p>
+          <>
+            <p>
+              <strong>By:</strong> {author.name}
+            </p>
+            <p className={styles.articleByline}>
+              {author.role}
+              {author.credentials ? ` · ${author.credentials}` : ""}
+            </p>
+          </>
         ) : null}
         <p>
           <strong>Reading time:</strong> {readingMinutes} min

@@ -3,7 +3,7 @@
 **TL;DR:** Apollo is a capable all-in-one platform, but credit-based pricing, per-seat costs, and contributory data sourcing push many teams to look elsewhere. The best Apollo alternative depends on your job: **XLEAD** for verified decision-maker contacts on flat pricing and public-source research; **Cognism** for phone-verified EU/UK data with strong compliance positioning; **ZoomInfo** for enterprise US depth; **Lusha** for fast LinkedIn-side lookups on small teams. Below is an honest view of each, including where each tool wins and where it does not.
 
 **Published:** 3 June 2026 · **Last updated:** 3 June 2026  
-**Author:** ruben, Programming Manager, ForScale
+**Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
 
@@ -112,7 +112,7 @@ No. Some teams stay on Apollo for sequencing and dialer. Others leave because of
 
 ---
 
-**About the author:** ruben is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
 
 ### Want verified decision-maker contacts without credit math?
 

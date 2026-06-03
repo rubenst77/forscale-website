@@ -3,7 +3,7 @@
 **TL;DR:** Lusha is built for fast, in-browser contact reveals (especially via its Chrome extension) with credit-based plans and a mix of public, licensed, and community-sourced data. XLEAD is built for list-based outbound: AI research on public sources, monthly enrichment quotas on flat plans (€49 / €79 / €119), Excel export, and optional outreach templates on higher tiers. Choose Lusha if you live in LinkedIn tabs and enrich one person at a time. Choose XLEAD if you build campaigns and export decision-maker lists globally without per-reveal credit math.
 
 **Published:** 3 June 2026 · **Last updated:** 3 June 2026  
-**Author:** ruben, Programming Manager, ForScale
+**Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
 
@@ -103,7 +103,7 @@ Self-serve plans on [xlead.app/pricing](https://xlead.app/pricing). You can [req
 
 ---
 
-**About the author:** ruben is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
 
 ### See where XLEAD fits your team
 

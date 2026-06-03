@@ -55,7 +55,8 @@
   color: var(--blog-accent) !important;
 }
 
-.brandDot {
+.brandDot,
+.brandAccent {
   color: var(--blog-accent);
 }
 
@@ -298,6 +299,13 @@
 
 .articleMeta strong {
   font-weight: 700;
+}
+
+.articleByline {
+  font-size: 0.9375rem;
+  color: var(--blog-muted);
+  margin: 0;
+  line-height: 1.45;
 }
 
 .articleBody {

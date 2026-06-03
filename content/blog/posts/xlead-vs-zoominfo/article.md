@@ -3,7 +3,7 @@
 **TL;DR:** ZoomInfo is an enterprise go-to-market data platform: deep US coverage, intent and technographics, custom contracts, and ML plus human research on public web sources ([data sources](https://www.zoominfo.com/data-sources), [FAQ](https://www.zoominfo.com/faqs/data/how-does-zoominfo-get-my-info)). XLEAD is a self-serve product for lean teams: public-source AI research, flat plans from €49 to €119, monthly enrichment quotas, and Excel export without enterprise procurement. Choose ZoomInfo if you have budget, US-heavy enterprise motion, and ops to run a major stack. Choose XLEAD if you need global decision-maker lists fast without credit packs or annual negotiations.
 
 **Published:** 3 June 2026 · **Last updated:** 3 June 2026  
-**Author:** ruben, Programming Manager, ForScale
+**Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
 
@@ -99,7 +99,7 @@ Paid plans are self-serve. [Request a free trial](https://xlead.app/info/free-tr
 
 ---
 
-**About the author:** ruben is Programming Manager at ForScale, where he leads development of XLEAD for lean B2B teams that need verified decision-maker contacts without enterprise contract friction.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for lean B2B teams that need verified decision-maker contacts without enterprise contract friction.
 
 ### See where XLEAD fits your team
 

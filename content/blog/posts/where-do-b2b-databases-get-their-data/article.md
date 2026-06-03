@@ -3,7 +3,7 @@
 **TL;DR:** Most B2B contact databases combine four building blocks: contributory networks (data extracted from users' inboxes and CRMs), third-party resale, public web crawling, and manual verification. Each model trades off freshness, exclusivity, and how comfortably you can explain provenance to a prospect. Before you buy, ask: *"Where did this specific contact come from?"* If the honest answer is "another user's mailbox," that is worth knowing before you scale outreach.
 
 **Published:** 3 June 2026 · **Last updated:** 3 June 2026  
-**Author:** ruben, Programming Manager, ForScale
+**Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
 
@@ -111,7 +111,7 @@ Apollo documents contributory extraction from linked email and calendar. See [XL
 
 ---
 
-**About the author:** ruben is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
 
 ### See how XLEAD sources verified decision-maker contacts
 

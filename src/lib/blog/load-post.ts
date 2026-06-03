@@ -27,8 +27,9 @@ export function loadBlogPost(slug: string): LoadedBlogPost | null {
 
   const reg = loadRegistry();
   const author: BlogAuthor = meta.author ?? reg.defaults?.author ?? {
-    name: "Rúben Silva",
+    name: "Ruben Silva",
     role: "Programming Manager, ForScale",
+    credentials: "Computer Science",
   };
 
   return {
@@ -47,8 +48,9 @@ export function getPostJsonLd(slug: string): object | null {
 
   const reg = loadRegistry();
   const author = post.meta.author ?? reg.defaults?.author ?? {
-    name: "Rúben Silva",
+    name: "Ruben Silva",
     role: "Programming Manager, ForScale",
+    credentials: "Computer Science",
   };
 
   return buildArticleJsonLd({
