@@ -8,8 +8,8 @@
   --blog-border: #d9d9d9;
   --blog-accent: #a6192e;
   --blog-accent-hover: #7f1224;
-  --blog-page: min(75rem, calc(100vw - 2.5rem));
-  --blog-article: min(42.5rem, calc(100vw - 2.5rem));
+  --blog-page: min(72rem, calc(100vw - 2rem));
+  --blog-article: min(60rem, calc(100vw - 1.5rem));
 
   min-height: 100vh;
   background: var(--blog-bg);
@@ -184,20 +184,16 @@
 }
 
 .cardImage {
+  position: relative;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(145deg, #f3f4f6 0%, #e5e7eb 100%);
+  background: #e8e8e8;
   border: 1px solid var(--blog-border);
   margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
 
-.cardImageLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #9ca3af;
+.cardImagePhoto {
+  object-fit: cover;
 }
 
 .cardTitle {
@@ -389,7 +385,7 @@
 
 .articleBody :global(.blog-table) {
   width: 100%;
-  min-width: 28rem;
+  min-width: 100%;
   border-collapse: collapse;
   font-size: 0.9375rem;
 }

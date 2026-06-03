@@ -27,7 +27,7 @@ export function ArticleHero({ post, author, readingMinutes }: Props) {
       <div className={styles.articleMeta}>
         {author ? (
           <p>
-            <strong>By:</strong> {author.name}, {author.role}
+            <strong>By:</strong> {author.name}
           </p>
         ) : null}
         <p>
