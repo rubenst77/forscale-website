@@ -1,0 +1,47 @@
+{
+  "id": "apollo",
+  "name": "Apollo",
+  "slug": "apollo",
+  "officialPricingUrl": "https://www.apollo.io/pricing",
+  "officialCreditsUrl": "https://www.apollo.io/pricing/about-credits",
+  "officialDataUrl": "https://www.apollo.io/product/b2b-data",
+  "officialDataOverviewKb": "https://knowledge.apollo.io/hc/en-us/articles/19331318468621-Apollo-Data-Overview",
+  "officialManagePlanKb": "https://knowledge.apollo.io/hc/en-us/articles/4677130104333-Customize-and-Manage-Your-Apollo-Plan",
+  "officialCreditsKb": "https://knowledge.apollo.io/hc/en-us/articles/9527776320781-What-Are-Credits",
+  "sourcedFacts": [
+    {
+      "claim": "Apollo runs a contributory data network; linked business email and calendar may be processed to extract contacts into the shared database after corroboration.",
+      "source": "https://knowledge.apollo.io/hc/en-us/articles/19331318468621-Apollo-Data-Overview"
+    },
+    {
+      "claim": "Apollo states its database includes a network of over two million data contributors plus crawling and vetted third-party providers.",
+      "source": "https://www.apollo.io/product/b2b-data"
+    },
+    {
+      "claim": "Trial plans include 50 credits and 5 mobile credits (per Apollo pricing FAQ).",
+      "source": "https://www.apollo.io/pricing"
+    },
+    {
+      "claim": "Verified email access costs up to 1 credit per contact; verified personal phone numbers consume credits (separate mobile credit allowances appear on plans).",
+      "source": "https://www.apollo.io/pricing/about-credits"
+    },
+    {
+      "claim": "Credits expire at the end of each billing cycle and do not roll over.",
+      "source": "https://www.apollo.io/pricing/about-credits"
+    },
+    {
+      "claim": "Teams can purchase add-on credits from Manage Subscription; unused credits expire each cycle.",
+      "source": "https://knowledge.apollo.io/hc/en-us/articles/4677130104333-Customize-and-Manage-Your-Apollo-Plan"
+    },
+    {
+      "claim": "Apollo publishes paid tiers (Free, paid plans from about $49/user/month on annual billing per public pricing page; confirm at publish).",
+      "source": "https://www.apollo.io/pricing"
+    }
+  ],
+  "strengths": [
+    "All-in-one prospecting plus sequencing, dialer, and CRM integrations",
+    "Large database and generous free tier for testing",
+    "14-day trial of Basic or Professional available from Free plan (Knowledge Base)"
+  ],
+  "bestFor": "Teams that want data and engagement in one platform and will manage seats plus credits"
+}

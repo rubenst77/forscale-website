@@ -1,0 +1,219 @@
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: #0f172a;
+  line-height: 1.65;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #e86b5a;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.metaLine {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.draftBanner {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.indexTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.indexLead {
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+.clusterSection {
+  margin-bottom: 2.5rem;
+}
+
+.clusterTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.clusterDesc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.postList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.postList li {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.postList a {
+  font-weight: 600;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.postList a:hover {
+  color: #e86b5a;
+}
+
+.postExcerpt {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0.35rem 0 0;
+}
+
+.statusDraft {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+
+.related {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.relatedTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.relatedList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.relatedList li {
+  margin-bottom: 0.75rem;
+}
+
+.relatedLink {
+  font-weight: 600;
+  color: #e86b5a;
+  text-decoration: none;
+}
+
+.relatedLink:hover {
+  text-decoration: underline;
+}
+
+.relatedExcerpt {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0.25rem 0 0;
+}
+
+.cta {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: #fff5f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.cta a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  background: #e86b5a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.cta a:hover {
+  background: #d85a49;
+}
+
+/* Markdown typography (global class names from MarkdownBody) */
+.wrap :global(.blog-h1) {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.wrap :global(.blog-h2) {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+
+.wrap :global(.blog-h3) {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.wrap :global(.blog-p) {
+  margin: 0 0 1rem;
+}
+
+.wrap :global(.blog-ul),
+.wrap :global(.blog-ol) {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.wrap :global(.blog-table-wrap) {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+}
+
+.wrap :global(.blog-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.wrap :global(.blog-table th),
+.wrap :global(.blog-table td) {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.wrap :global(.blog-table th) {
+  background: #f8fafc;
+}
+
+.wrap :global(.blog-link) {
+  color: #e86b5a;
+}

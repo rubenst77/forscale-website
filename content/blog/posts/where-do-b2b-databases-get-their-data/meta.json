@@ -1,0 +1,22 @@
+{
+  "slug": "where-do-b2b-databases-get-their-data",
+  "canonicalUrl": "https://xlead.app/blog/where-do-b2b-databases-get-their-data",
+  "seoTitle": "Where Do B2B Databases Get Their Data? (Sourcing Explained)",
+  "metaDescription": "Contributory networks, crawling, resale, and manual verification: how B2B contact databases are built, and what to ask vendors before you buy.",
+  "primaryKeyword": "where do b2b databases get their data",
+  "secondaryKeywords": [
+    "b2b data sourcing",
+    "contributory data network",
+    "b2b contact database provenance"
+  ],
+  "articleType": "explainer",
+  "author": {
+    "name": "Rúben Silva",
+    "role": "Programming Manager, ForScale",
+    "bio": "Rúben Silva is Programming Manager at ForScale, where he leads development of XLEAD for B2B outbound teams."
+  },
+  "primaryCta": {
+    "label": "See plans",
+    "url": "https://xlead.app/pricing"
+  }
+}

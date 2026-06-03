@@ -47,6 +47,7 @@ export default function Home() {
             <Link href="#xlead">XLead</Link>
             <Link href="#expertise">Expertise</Link>
             <Link href="#approach">Approach</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="#contact" className={styles.navAction}>
               Start a project <span aria-hidden="true">-&gt;</span>
             </Link>

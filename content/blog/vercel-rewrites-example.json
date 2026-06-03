@@ -1,0 +1,25 @@
+{
+  "comment": "Copia isto para frontend/XLeadHunter-FRONT-main/XLeadHunter-FRONT-main/vercel.json e troca o URL do forscale_web",
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "https://SUBSTITUI_PELO_URL_DO_FORSCALE_WEB.vercel.app/blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://SUBSTITUI_PELO_URL_DO_FORSCALE_WEB.vercel.app/blog/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://SUBSTITUI_PELO_URL_DO_FORSCALE_WEB.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://SUBSTITUI_PELO_URL_DO_FORSCALE_WEB.vercel.app/robots.txt"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

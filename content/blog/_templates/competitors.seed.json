@@ -1,0 +1,38 @@
+{
+  "year": 2026,
+  "competitors": [
+    {
+      "id": "lusha",
+      "name": "Lusha",
+      "slug": "lusha",
+      "pricingUrl": "https://www.lusha.com/pricing/",
+      "dataOverviewUrl": "https://www.lusha.com/",
+      "bestFor": "Quick LinkedIn-side lookups for individuals and small teams",
+      "strengthNote": "Ease of use and fast Chrome extension workflow",
+      "limitationNote": "Heavier prospecting and credits often on higher tiers",
+      "cluster": "competitive-intel"
+    },
+    {
+      "id": "zoominfo",
+      "name": "ZoomInfo",
+      "slug": "zoominfo",
+      "pricingUrl": "https://www.zoominfo.com/",
+      "dataOverviewUrl": "https://www.zoominfo.com/",
+      "bestFor": "Enterprise US coverage, intent, and integrations",
+      "strengthNote": "Depth in North America and org charts",
+      "limitationNote": "Custom contracts, higher cost, thinner EU than US for many buyers",
+      "cluster": "competitive-intel"
+    },
+    {
+      "id": "cognism",
+      "name": "Cognism",
+      "slug": "cognism",
+      "pricingUrl": "https://www.cognism.com/",
+      "dataOverviewUrl": "https://www.cognism.com/",
+      "bestFor": "EU/UK teams that need phone-verified mobiles and compliance positioning",
+      "strengthNote": "European focus and verified mobile data",
+      "limitationNote": "Often more than a solo rep or tiny startup needs",
+      "cluster": "competitive-intel"
+    }
+  ]
+}
