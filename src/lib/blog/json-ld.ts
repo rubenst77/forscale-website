@@ -1,3 +1,4 @@
+import { XLEAD_LOGO_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
 import type { BlogAuthor, BlogRegistryArticle, FaqItem } from "./types";
 
 export function buildArticleJsonLd(params: {
@@ -9,16 +10,18 @@ export function buildArticleJsonLd(params: {
   faq: FaqItem[];
 }): object {
   const { registry, seoTitle, metaDescription, author, site, faq } = params;
-  const url = `${site.replace(/\/$/, "")}/blog/${registry.slug}`;
-  const authorId = `${site}#author-${author.name.replace(/\s+/g, "-").toLowerCase()}`;
+  const base = site.replace(/\/$/, "") || XLEAD_SITE_URL;
+  const url = `${base}/blog/${registry.slug}`;
+  const authorId = `${base}#author-${author.name.replace(/\s+/g, "-").toLowerCase()}`;
+  const orgId = `${XLEAD_SITE_URL}/#organization`;
 
   const graph: object[] = [
     {
       "@type": "Organization",
-      "@id": `${site}#organization`,
+      "@id": orgId,
       name: "XLEAD by ForScale",
-      url: site,
-      logo: `${site}/favicon.ico`,
+      url: XLEAD_SITE_URL,
+      logo: XLEAD_LOGO_URL,
     },
     {
       "@type": "Person",
@@ -27,7 +30,7 @@ export function buildArticleJsonLd(params: {
       jobTitle: author.role,
       description: author.bio,
       knowsAbout: ["B2B lead generation", "Computer Science", "Sales technology"],
-      worksFor: { "@id": `${site}#organization` },
+      worksFor: { "@id": orgId },
     },
     {
       "@type": "BreadcrumbList",
@@ -37,13 +40,13 @@ export function buildArticleJsonLd(params: {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: site,
+          item: XLEAD_SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Blog",
-          item: `${site}/blog`,
+          item: `${XLEAD_SITE_URL}/blog`,
         },
         {
           "@type": "ListItem",
@@ -60,7 +63,7 @@ export function buildArticleJsonLd(params: {
       description: metaDescription,
       url,
       author: { "@id": authorId },
-      publisher: { "@id": `${site}#organization` },
+      publisher: { "@id": orgId },
       datePublished: registry.datePublished,
       dateModified: registry.dateModified,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },

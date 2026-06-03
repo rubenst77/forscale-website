@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleHero } from "@/components/blog/ArticleHero";
 import { DraftBanner } from "@/components/blog/DraftBanner";
-import { JsonLd } from "@/components/blog/JsonLd";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import {
@@ -13,7 +12,6 @@ import {
 import {
   getAllSlugs,
   getDefaultCta,
-  getPostJsonLd,
   loadBlogPost,
 } from "@/lib/blog/load-post";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
@@ -59,16 +57,13 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const jsonLd = getPostJsonLd(slug);
   const cta = post.meta.primaryCta ?? getDefaultCta();
   const author = post.meta.author;
   const bodyMarkdown = stripArticleDisplayPreamble(post.bodyMarkdown);
   const readingMinutes = estimateReadingMinutes(post.bodyMarkdown);
 
   return (
-    <>
-      {jsonLd ? <JsonLd data={jsonLd} /> : null}
-      <article className={styles.articlePage}>
+    <article className={styles.articlePage}>
         <Link href="/blog" className={styles.back}>
           ← All articles
         </Link>
@@ -88,7 +83,6 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
           <a href={cta.url}>{cta.label} »</a>
         </div>
-      </article>
-    </>
+    </article>
   );
 }

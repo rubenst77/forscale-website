@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
+import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const reg = loadRegistry();
-  const base = reg.site.replace(/\/$/, "");
+  const base = XLEAD_SITE_URL;
   const now = new Date();
 
-  const staticRoutes: MetadataRoute.Sitemap = [
+  const keyPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/pricing`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
   ];
 
-  const clusters = (reg.clusters ?? []).map((c) => ({
+  const clusters = (loadRegistry().clusters ?? []).map((c) => ({
     url: `${base}/blog/cluster/${c.id}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
@@ -25,5 +26,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.slug === "xlead-vs-apollo" ? 0.95 : 0.85,
   }));
 
-  return [...staticRoutes, ...clusters, ...posts];
+  return [...keyPages, ...clusters, ...posts];
 }

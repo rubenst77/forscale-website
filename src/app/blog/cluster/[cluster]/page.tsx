@@ -7,6 +7,7 @@ import {
   getClusterDef,
   loadRegistry,
 } from "@/lib/blog/registry";
+import { buildPublicPageMetadata } from "@/lib/seo/page-metadata";
 import styles from "../../blog.module.css";
 
 type PageProps = {
@@ -22,10 +23,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { cluster } = await params;
   const def = getClusterDef(cluster);
   if (!def) return { title: "Cluster not found" };
-  return {
+  return buildPublicPageMetadata({
     title: `${def.title} | XLEAD blog`,
     description: def.description,
-  };
+    path: `/blog/cluster/${cluster}`,
+  });
 }
 
 export default async function BlogClusterPage({ params }: PageProps) {

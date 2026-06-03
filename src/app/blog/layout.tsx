@@ -1,19 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./blog.module.css";
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://xlead.app"),
-  title: {
-    default: "XLEAD Blog | B2B data comparisons and guides",
-    template: "%s | XLEAD Blog",
-  },
-  description:
-    "Honest comparisons: XLEAD vs Apollo, Apollo alternatives, and how B2B databases source contact data.",
-  alternates: {
-    canonical: "https://xlead.app/blog",
-  },
-};
 
 export default function BlogLayout({
   children,

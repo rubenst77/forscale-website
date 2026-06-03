@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "ForScale | AI Lead Systems and XLEAD",
+  description:
+    "ForScale builds AI solutions, websites, integrations and XLEAD, a B2B lead generation platform for sales teams.",
+  alternates: { canonical: "https://forscale.ai" },
+  robots: { index: true, follow: true },
+};
 
 const dashboardStats = [
   ["Lead Score", "94", "Excellent"],

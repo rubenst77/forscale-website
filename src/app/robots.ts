@@ -1,26 +1,27 @@
 import type { MetadataRoute } from "next";
-import { loadRegistry } from "@/lib/blog/registry";
+import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 
-const AI_AND_SEARCH_BOTS = [
+const ALLOWED_BOTS = [
   "*",
   "Googlebot",
+  "Googlebot-Image",
   "Bingbot",
   "GPTBot",
   "ChatGPT-User",
   "ClaudeBot",
   "PerplexityBot",
   "Google-Extended",
+  "anthropic-ai",
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const site = loadRegistry().site.replace(/\/$/, "");
-
   return {
-    rules: AI_AND_SEARCH_BOTS.map((userAgent) => ({
+    rules: ALLOWED_BOTS.map((userAgent) => ({
       userAgent,
       allow: "/",
+      disallow: ["/api/"],
     })),
-    sitemap: `${site}/sitemap.xml`,
-    host: site.replace(/^https?:\/\//, ""),
+    sitemap: `${XLEAD_SITE_URL}/sitemap.xml`,
+    host: XLEAD_SITE_URL.replace(/^https?:\/\//, ""),
   };
 }

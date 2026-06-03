@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import { getBlogCardImage } from "./card-images";
 import type { BlogAuthor, BlogPostMeta, BlogRegistryArticle } from "./types";
 
-const SITE = "https://xlead.app";
+const SITE = XLEAD_SITE_URL;
 
 export function getPostCanonical(slug: string, meta: BlogPostMeta): string {
   return meta.canonicalUrl ?? `${SITE}/blog/${slug}`;

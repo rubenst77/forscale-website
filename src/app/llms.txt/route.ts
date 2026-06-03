@@ -1,10 +1,10 @@
-import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
+import { getPublishableArticles } from "@/lib/blog/registry";
+import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const reg = loadRegistry();
-  const base = reg.site.replace(/\/$/, "");
+  const base = XLEAD_SITE_URL;
   const posts = getPublishableArticles();
 
   const lines = [

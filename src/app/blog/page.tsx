@@ -1,14 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
+import { buildPublicPageMetadata } from "@/lib/seo/page-metadata";
 import styles from "./blog.module.css";
 
-export const metadata: Metadata = {
+export const metadata = buildPublicPageMetadata({
   title: "Blog | XLEAD by ForScale",
   description:
     "B2B lead data comparisons, Apollo alternatives, and guides on where contact databases get their data.",
-};
+  path: "/blog",
+});
 
 export default function BlogIndexPage() {
   const registry = loadRegistry();
