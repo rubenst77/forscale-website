@@ -7,4 +7,4 @@ export const XLEAD_SAME_AS: string[] = [
   // "https://www.crunchbase.com/organization/xlead",
 ];
 
-export const XLEAD_LOGO_URL = `${XLEAD_SITE_URL}/favicon.ico`;
+export const XLEAD_LOGO_URL = `${XLEAD_SITE_URL}/icon-512.png`;
