@@ -30,7 +30,7 @@ export function buildSiteJsonLd(): object {
         "@type": "WebSite",
         "@id": websiteId,
         name: "XLEAD",
-        alternateName: "XLEAD by ForScale",
+        alternateName: ["XLEAD by ForScale", "XLEAD app", "xlead app"],
         url: XLEAD_SITE_URL,
         inLanguage: "en",
         publisher: { "@id": orgId },

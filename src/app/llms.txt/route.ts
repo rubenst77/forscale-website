@@ -22,7 +22,7 @@ export function GET() {
   ];
 
   for (const post of posts) {
-    const excerpt = post.excerpt ? ` — ${post.excerpt}` : "";
+    const excerpt = post.excerpt ? `. ${post.excerpt}` : "";
     lines.push(`- [${post.title}](${base}/blog/${post.slug})${excerpt}`);
   }
 
