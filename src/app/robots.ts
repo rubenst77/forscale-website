@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: ALLOWED_BOTS.map((userAgent) => ({
       userAgent,
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/app/", "/app"],
     })),
     sitemap: `${XLEAD_SITE_URL}/sitemap.xml`,
     host: XLEAD_SITE_URL.replace(/^https?:\/\//, ""),
