@@ -34,6 +34,7 @@
   font-size: clamp(2.55rem, 6.8vw, 5.4rem);
   font-weight: 400;
   letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 
 .support {
@@ -71,5 +72,6 @@
 
   .lineTwo {
     font-size: clamp(2.15rem, 11vw, 3.4rem);
+    white-space: normal;
   }
 }

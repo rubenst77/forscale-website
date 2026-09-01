@@ -4,13 +4,12 @@
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid transparent;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(16px);
+  background: var(--bg);
 }
 
 .scrolled {
   border-bottom-color: var(--line);
-  background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+  background: var(--bg-paper);
 }
 
 .bar {
@@ -44,6 +43,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .menuBtn {
@@ -111,28 +111,20 @@
     place-items: center;
   }
 
-  .mobile {
+  .mobileOpen {
     display: block;
     position: fixed;
     inset: var(--header-height) 0 0;
+    z-index: 40;
+    overflow: auto;
     background: var(--bg);
-    transform: translateY(-0.5rem);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-
-  .mobileOpen {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
   }
 
   .mobileNav {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 1.5rem 1.5rem 2.5rem;
+    padding: 1.5rem 0 2.5rem;
   }
 
   .mobileNav a {

@@ -30,44 +30,46 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <div className={`container ${styles.bar}`}>
-        <Link href="/" className={styles.logo} aria-label="ForScale home">
-          ForScale
-        </Link>
+    <>
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <div className={`container ${styles.bar}`}>
+          <Link href="/" className={styles.logo} aria-label="ForScale home">
+            ForScale
+          </Link>
 
-        <nav className={styles.desktopNav} aria-label="Primary">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className={styles.desktopNav} aria-label="Primary">
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className={styles.actions}>
-          <BookingButton size="sm">Book a Meeting</BookingButton>
-          <button
-            type="button"
-            className={styles.menuBtn}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
-          </button>
+          <div className={styles.actions}>
+            <BookingButton size="sm">Book a Meeting</BookingButton>
+            <button
+              type="button"
+              className={styles.menuBtn}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+              <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <div
         id="mobile-nav"
         className={`${styles.mobile} ${open ? styles.mobileOpen : ""}`}
-        hidden={!open}
+        aria-hidden={!open}
       >
-        <nav className={styles.mobileNav} aria-label="Mobile">
+        <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
@@ -76,6 +78,6 @@ export function SiteHeader() {
           <BookingButton className={styles.mobileCta}>Book a Meeting</BookingButton>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
