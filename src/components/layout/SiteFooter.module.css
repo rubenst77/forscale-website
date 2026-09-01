@@ -1,0 +1,46 @@
+.footer {
+  padding: 3rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+
+.tag {
+  margin-top: 0.4rem;
+}
+
+.links,
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.links a:hover,
+.meta a:hover {
+  color: var(--ink);
+}
+
+.meta p {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}

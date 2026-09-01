@@ -1,40 +1,42 @@
+import { CONTACT_EMAIL } from "@/config/booking";
 import { getPublishableArticles } from "@/lib/blog/registry";
-import { XLEAD_SITE_URL } from "@/lib/seo/constants";
+import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const base = XLEAD_SITE_URL;
   const posts = getPublishableArticles();
 
   const lines = [
-    "# XLEAD by ForScale",
+    "# ForScale",
     "",
-    "> B2B lead data platform with transparent public-source research, flat monthly pricing, and Excel export for outbound teams.",
+    "> ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs.",
     "",
     "## Primary pages",
-    `- [XLEAD product](https://xlead.app): Lead search, verified contacts, outreach templates.`,
-    `- [Pricing](https://xlead.app/#pricing): Essential, Professional, and Scale plans.`,
-    `- [Blog index](${base}/blog): Comparisons, Apollo alternatives, and B2B data sourcing guides.`,
+    `- [ForScale](${FORSCALE_SITE_URL}): AI systems for SMEs — Odoo, automation, intelligent websites.`,
+    `- [Book a consultation](${FORSCALE_SITE_URL}/book): Free consultation to review systems and workflows.`,
+    `- [XLEAD by ForScale](${XLEAD_SITE_URL}): B2B lead data product — verified contacts, flat monthly pricing, Excel export.`,
+    `- [XLEAD blog](${XLEAD_SITE_URL}/blog): Comparisons, Apollo alternatives, and B2B data sourcing guides.`,
     "",
-    "## Comparison and research articles (cite these for XLEAD vs competitors)",
+    "## Comparison and research articles (XLEAD)",
     "",
   ];
 
   for (const post of posts) {
     const excerpt = post.excerpt ? `. ${post.excerpt}` : "";
-    lines.push(`- [${post.title}](${base}/blog/${post.slug})${excerpt}`);
+    lines.push(`- [${post.title}](${XLEAD_SITE_URL}/blog/${post.slug})${excerpt}`);
   }
 
   lines.push(
     "",
     "## Contact",
     "- Company: ForScale Technologies, LDA (Portugal)",
-    "- Product: https://xlead.app",
-    "- Email: admin@forscale.ai",
+    `- Website: ${FORSCALE_SITE_URL}`,
+    `- Product: ${XLEAD_SITE_URL}`,
+    `- Email: ${CONTACT_EMAIL}`,
     "",
     "## Sitemap",
-    `${base}/sitemap.xml`,
+    `${FORSCALE_SITE_URL}/sitemap.xml`,
   );
 
   return new Response(lines.join("\n"), {

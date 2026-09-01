@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { XLEAD_SITE_URL } from "@/lib/seo/constants";
+import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
 
 const ALLOWED_BOTS = [
   "*",
@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/app/", "/app"],
     })),
-    sitemap: `${XLEAD_SITE_URL}/sitemap.xml`,
-    host: XLEAD_SITE_URL.replace(/^https?:\/\//, ""),
+    sitemap: `${FORSCALE_SITE_URL}/sitemap.xml`,
+    host: FORSCALE_SITE_URL.replace(/^https?:\/\//, ""),
   };
 }

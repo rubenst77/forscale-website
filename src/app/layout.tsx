@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { getPostJsonLd } from "@/lib/blog/load-post";
-import { XLEAD_SITE_URL } from "@/lib/seo/constants";
+import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
 import { buildSiteJsonLd } from "@/lib/seo/site-json-ld";
 import "./globals.css";
 
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL(XLEAD_SITE_URL),
+  metadataBase: new URL(FORSCALE_SITE_URL),
   title: {
-    default: "XLEAD by ForScale | B2B lead data for outbound teams",
+    default: "ForScale | AI systems for SMEs",
     template: "%s",
   },
   description:
-    "XLEAD by ForScale: verified B2B decision-maker contacts, flat monthly pricing, and Excel export. Compare tools and read guides at xlead.app/blog.",
-  alternates: {
-    canonical: XLEAD_SITE_URL,
-  },
+    "ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs. Practical systems, not generic consulting.",
   robots: { index: true, follow: true },
 };
 
@@ -35,7 +45,7 @@ export default async function RootLayout({
   const articleJsonLd = getArticleJsonLdFromPath(pathname);
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -48,7 +58,7 @@ export default async function RootLayout({
           />
         ) : null}
       </head>
-      <body>{children}</body>
+      <body className={geistSans.className}>{children}</body>
     </html>
   );
 }

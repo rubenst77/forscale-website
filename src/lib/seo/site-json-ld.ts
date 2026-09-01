@@ -1,25 +1,33 @@
-import { XLEAD_LOGO_URL, XLEAD_SAME_AS, XLEAD_SITE_URL } from "./constants";
+import { CONTACT_EMAIL } from "@/config/booking";
+import {
+  FORSCALE_LOGO_URL,
+  FORSCALE_SAME_AS,
+  FORSCALE_SITE_URL,
+  XLEAD_SITE_URL,
+} from "./constants";
 
 export function buildSiteJsonLd(): object {
-  const orgId = `${XLEAD_SITE_URL}/#organization`;
-  const websiteId = `${XLEAD_SITE_URL}/#website`;
+  const orgId = `${FORSCALE_SITE_URL}/#organization`;
+  const websiteId = `${FORSCALE_SITE_URL}/#website`;
+  const productId = `${XLEAD_SITE_URL}/#product`;
 
   const organization: Record<string, unknown> = {
     "@type": "Organization",
     "@id": orgId,
-    name: "XLEAD by ForScale",
+    name: "ForScale",
     legalName: "ForScale Technologies, LDA",
-    url: XLEAD_SITE_URL,
+    url: FORSCALE_SITE_URL,
+    email: CONTACT_EMAIL,
     logo: {
       "@type": "ImageObject",
-      url: XLEAD_LOGO_URL,
+      url: FORSCALE_LOGO_URL,
     },
     description:
-      "B2B lead data platform with transparent public-source research, flat monthly pricing, and Excel export for outbound sales teams.",
+      "ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs.",
   };
 
-  if (XLEAD_SAME_AS.length > 0) {
-    organization.sameAs = XLEAD_SAME_AS;
+  if (FORSCALE_SAME_AS.length > 0) {
+    organization.sameAs = FORSCALE_SAME_AS;
   }
 
   return {
@@ -29,11 +37,19 @@ export function buildSiteJsonLd(): object {
       {
         "@type": "WebSite",
         "@id": websiteId,
-        name: "XLEAD",
-        alternateName: ["XLEAD by ForScale", "XLEAD app", "xlead app"],
-        url: XLEAD_SITE_URL,
+        name: "ForScale",
+        url: FORSCALE_SITE_URL,
         inLanguage: "en",
         publisher: { "@id": orgId },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": productId,
+        name: "XLEAD",
+        alternateName: ["XLead by ForScale", "XLEAD by ForScale"],
+        url: XLEAD_SITE_URL,
+        applicationCategory: "BusinessApplication",
+        provider: { "@id": orgId },
       },
     ],
   };
