@@ -126,7 +126,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .fold {
     display: block;
     min-height: 0;
@@ -148,10 +148,22 @@
 
   .glow {
     top: auto;
-    right: 50%;
+    right: 0;
     bottom: -8%;
-    width: 120vw;
+    width: 100%;
     height: 22rem;
-    transform: translateX(50%);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline,
+  .lead,
+  .meta,
+  .actions {
+    animation: none !important;
+    animation-delay: 0s !important;
+    opacity: 1;
+    transform: none;
   }
 }

@@ -13,15 +13,15 @@ export function HeroVisual() {
           <svg className={styles.wires} viewBox="0 0 560 520" fill="none" aria-hidden>
             <path
               className={styles.wire}
-              d="M168 208 C168 248 214 248 248 268"
+              d="M142 204 C142 216 160 222 168 228"
             />
             <path
               className={styles.wire}
-              d="M382 248 C430 228 424 200 412 196"
+              d="M400 182 C400 206 392 216 382 228"
             />
             <path
               className={styles.wire}
-              d="M316 360 C348 392 372 384 392 384"
+              d="M320 376 C340 386 360 394 392 394"
             />
           </svg>
 
@@ -39,7 +39,7 @@ export function HeroVisual() {
               <span>Website</span>
             </div>
             <p className={styles.kicker}>New enquiry</p>
-            <p className={styles.body}>Can you help us automate follow-ups?</p>
+            <p className={styles.body}>Request a meeting</p>
             <div className={styles.track}>
               <span className={styles.fill} />
             </div>

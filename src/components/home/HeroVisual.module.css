@@ -61,16 +61,16 @@
 }
 
 .packetA {
-  offset-path: path("M168 208 C168 248 214 248 248 268");
+  offset-path: path("M142 204 C142 216 160 222 168 228");
 }
 
 .packetB {
-  offset-path: path("M382 248 C430 228 424 200 412 196");
+  offset-path: path("M400 182 C400 206 392 216 382 228");
   animation-delay: 1.4s;
 }
 
 .packetC {
-  offset-path: path("M316 360 C348 392 372 384 392 384");
+  offset-path: path("M320 376 C340 386 360 394 392 394");
   animation-delay: 2.6s;
 }
 
@@ -96,24 +96,27 @@
 }
 
 .website {
-  top: 52px;
-  left: 22px;
-  width: 248px;
+  top: 36px;
+  left: 18px;
+  width: 250px;
+  min-height: 168px;
   animation-delay: 0.32s;
 }
 
 .ops {
-  top: 28px;
-  left: 312px;
-  width: 224px;
+  top: 24px;
+  left: 306px;
+  width: 230px;
+  min-height: 158px;
   animation-delay: 0.4s;
 }
 
 .ai {
-  top: 214px;
-  left: 146px;
+  top: 228px;
+  left: 138px;
   z-index: 4;
-  width: 272px;
+  width: 280px;
+  min-height: 148px;
   border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
   box-shadow:
     0 22px 50px rgba(21, 22, 21, 0.08),
@@ -122,9 +125,10 @@
 }
 
 .meet {
-  top: 372px;
-  left: 298px;
-  width: 236px;
+  top: 394px;
+  left: 292px;
+  width: 240px;
+  min-height: 112px;
   animation-delay: 0.62s;
 }
 
@@ -188,7 +192,7 @@
 
 .track {
   height: 4px;
-  margin: 0.85rem 0 0.75rem;
+  margin: 0.7rem 0 0.65rem;
   overflow: hidden;
   border-radius: 99px;
   background: var(--bg-subtle);
@@ -268,15 +272,15 @@
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  animation: chip 4.8s ease infinite;
+  animation: chip 7.2s ease infinite;
 }
 
 .chips li:nth-child(2) {
-  animation-delay: 1.6s;
+  animation-delay: 2.4s;
 }
 
 .chips li:nth-child(3) {
-  animation-delay: 3.2s;
+  animation-delay: 4.8s;
 }
 
 .nodes {
@@ -340,6 +344,7 @@
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -407,19 +412,31 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .frame {
     width: min(100%, 26rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .figure,
+  .panel,
+  .wire,
   .packet,
+  .fill,
+  .chips li,
   .live {
-    animation: none;
+    animation: none !important;
+    animation-delay: 0s !important;
+    opacity: 1;
+    transform: none;
   }
 
   .live {
     box-shadow: none;
+  }
+
+  .fill {
+    transform: scaleX(1);
   }
 }
