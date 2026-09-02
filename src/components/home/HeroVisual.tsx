@@ -3,96 +3,95 @@ import styles from "./HeroVisual.module.css";
 export function HeroVisual() {
   return (
     <figure className={styles.figure}>
-      <div className={styles.frame}>
-        <div
-          className={styles.canvas}
-          role="img"
-          aria-label="An intelligent website enquiry moves through an AI layer into operations, then becomes a booked meeting."
-        >
-          <div className={styles.mat} />
-          <svg className={styles.wires} viewBox="0 0 560 548" fill="none" aria-hidden>
-            <path
-              className={styles.wire}
-              d="M142 204 C142 216 160 222 168 228"
-            />
-            <path
-              className={styles.wire}
-              d="M400 182 C400 206 392 216 382 228"
-            />
-            <path
-              className={styles.wire}
-              d="M320 376 C340 392 360 410 400 410"
-            />
-          </svg>
+      <div
+        className={styles.stage}
+        role="img"
+        aria-label="A website lead flows through AI processing into business operations and a confirmed meeting outcome."
+      >
+        <div className={styles.halo} aria-hidden />
 
-          <span className={`${styles.packet} ${styles.packetA}`} />
-          <span className={`${styles.packet} ${styles.packetB}`} />
-          <span className={`${styles.packet} ${styles.packetC}`} />
+        <svg className={styles.rail} viewBox="0 0 620 500" fill="none" aria-hidden>
+          <defs>
+            <linearGradient id="railGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="rgba(30,138,99,0.15)" />
+              <stop offset="50%" stopColor="rgba(30,138,99,0.45)" />
+              <stop offset="100%" stopColor="rgba(30,138,99,0.2)" />
+            </linearGradient>
+          </defs>
+          <path className={styles.railPath} d="M108 118 C108 168 168 188 210 210" />
+          <path className={styles.railPath} d="M410 118 C360 150 320 178 278 210" />
+          <path className={styles.railPath} d="M310 318 C350 360 400 388 468 418" />
+        </svg>
 
-          <article className={`${styles.panel} ${styles.website}`}>
-            <div className={styles.chrome}>
-              <span className={styles.dots} aria-hidden>
-                <span />
-                <span />
-                <span />
-              </span>
-              <span>Website</span>
-            </div>
-            <p className={styles.kicker}>New enquiry</p>
-            <p className={styles.body}>Request a meeting</p>
-            <div className={styles.track}>
-              <span className={styles.fill} />
-            </div>
-            <span className={styles.tag}>Visitor qualified</span>
-          </article>
+        <span className={`${styles.signal} ${styles.signalA}`} aria-hidden />
+        <span className={`${styles.signal} ${styles.signalB}`} aria-hidden />
+        <span className={`${styles.signal} ${styles.signalC}`} aria-hidden />
 
-          <article className={`${styles.panel} ${styles.ops}`}>
-            <p className={styles.panelLabel}>Operations</p>
-            <ul className={styles.rows}>
-              <li>
-                <span className={styles.dot} />
-                Lead captured
-              </li>
-              <li>
-                <span className={styles.dot} />
-                Workflow started
-              </li>
-              <li>
-                <span className={styles.dot} />
-                Record updated
-              </li>
-            </ul>
-          </article>
+        <article className={`${styles.card} ${styles.input}`}>
+          <header className={styles.cardHead}>
+            <span className={styles.badge}>Input</span>
+            <span className={styles.cardTitle}>Website lead</span>
+          </header>
+          <div className={styles.field}>
+            <span className={styles.fieldLabel}>Enquiry</span>
+            <span className={styles.fieldValue}>Request a consultation</span>
+          </div>
+          <div className={styles.meter}>
+            <span className={styles.meterFill} />
+          </div>
+          <footer className={styles.cardFoot}>Qualified · 2 min ago</footer>
+        </article>
 
-          <article className={`${styles.panel} ${styles.ai}`}>
-            <p className={styles.panelLabel}>
-              <span className={styles.live} aria-hidden />
+        <article className={`${styles.card} ${styles.engine}`}>
+          <header className={styles.cardHead}>
+            <span className={`${styles.badge} ${styles.badgeLive}`}>
+              <span className={styles.liveDot} aria-hidden />
               AI layer
-            </p>
-            <ul className={styles.chips}>
-              <li>Understand</li>
-              <li>Route</li>
-              <li>Act</li>
-            </ul>
-            <svg className={styles.nodes} viewBox="0 0 180 36" aria-hidden>
-              <path d="M12 18 H168" />
-              <circle cx="18" cy="18" r="5" />
-              <circle className={styles.nodeCore} cx="90" cy="18" r="7" />
-              <circle cx="162" cy="18" r="5" />
-            </svg>
-          </article>
+            </span>
+          </header>
+          <ol className={styles.steps}>
+            <li className={styles.stepActive}>Understand intent</li>
+            <li>Route to workflow</li>
+            <li>Trigger action</li>
+          </ol>
+          <div className={styles.orbit} aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
+        </article>
 
-          <article className={`${styles.panel} ${styles.meet}`}>
-            <p className={styles.kicker}>Calendar</p>
-            <p className={styles.meetTitle}>Intro call</p>
-            <p className={styles.meetTime}>Thursday · 10:00</p>
-            <span className={styles.confirmed}>Confirmed</span>
-          </article>
+        <article className={`${styles.card} ${styles.ops}`}>
+          <header className={styles.cardHead}>
+            <span className={styles.badge}>Operations</span>
+            <span className={styles.cardTitle}>CRM record</span>
+          </header>
+          <ul className={styles.checklist}>
+            <li>Lead created</li>
+            <li>Owner assigned</li>
+            <li>Follow-up queued</li>
+          </ul>
+        </article>
+
+        <article className={`${styles.card} ${styles.outcome}`}>
+          <header className={styles.cardHead}>
+            <span className={styles.badge}>Outcome</span>
+            <span className={styles.cardTitle}>Meeting booked</span>
+          </header>
+          <p className={styles.outcomeWhen}>Thursday · 10:00</p>
+          <span className={styles.outcomeTag}>Confirmed</span>
+        </article>
+
+        <div className={styles.legend} aria-hidden>
+          <span>Input</span>
+          <span className={styles.legendLine} />
+          <span>Process</span>
+          <span className={styles.legendLine} />
+          <span>Act</span>
+          <span className={styles.legendLine} />
+          <span>Result</span>
         </div>
       </div>
-      <figcaption className={styles.caption}>
-        A website enquiry becomes a booked conversation.
-      </figcaption>
     </figure>
   );
 }
