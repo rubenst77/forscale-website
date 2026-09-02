@@ -11,9 +11,9 @@ import { XLeadProduct } from "@/components/home/XLeadProduct";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildForScalePageMetadata({
-  title: "ForScale | AI that helps your business move faster",
+  title: "ForScale | Implement AI in your business",
   description:
-    "ForScale builds intelligent systems, smart websites and AI-driven automations that help businesses work better, convert more leads and connect their operations.",
+    "ForScale implements intelligent systems, smart websites and AI-driven automations that help businesses work better, convert more leads and connect their operations.",
   path: "/",
 });
 
