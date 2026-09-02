@@ -3,7 +3,7 @@ import styles from "./IntelligentWebsites.module.css";
 
 export function IntelligentWebsites() {
   return (
-    <section className={styles.section} aria-labelledby="websites-heading">
+    <section id="websites" className={styles.section} aria-labelledby="websites-heading">
       <div className={`container ${styles.grid}`}>
         <div className={styles.frame} aria-hidden>
           <div className={styles.chrome}>

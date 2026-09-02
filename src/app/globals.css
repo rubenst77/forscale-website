@@ -16,7 +16,9 @@
   --on-dark: #f8f8f5;
   --on-dark-muted: #a8aaa6;
   --on-dark-line: rgba(248, 248, 245, 0.12);
-  --header-height: 64px;
+  --header-utility: 36px;
+  --header-main: 64px;
+  --header-height: calc(var(--header-utility) + var(--header-main));
   --container: 70rem;
   --container-wide: 80rem;
   --section-y: clamp(4.5rem, 10vw, 7.5rem);
@@ -188,6 +190,12 @@ body:has([data-blog-shell]) {
 
 body:has([data-blog-shell]) a {
   color: #c41230;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --header-height: var(--header-main);
+  }
 }
 
 @media (max-width: 760px) {

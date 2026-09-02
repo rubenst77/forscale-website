@@ -69,6 +69,7 @@ export function SolutionsChapters() {
             return (
               <article
                 key={item.id}
+                id={item.id === "automation" ? "automation" : undefined}
                 className={`${styles.chapter} ${index % 2 === 1 ? styles.flip : ""}`}
               >
                 <div className={styles.copy}>

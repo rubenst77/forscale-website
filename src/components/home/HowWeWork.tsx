@@ -3,7 +3,7 @@ import styles from "./HowWeWork.module.css";
 
 export function HowWeWork() {
   return (
-    <section className={styles.section} aria-labelledby="process-heading">
+    <section id="process" className={styles.section} aria-labelledby="process-heading">
       <div className="container">
         <h2 id="process-heading">How we work</h2>
         <ol className={styles.list}>
