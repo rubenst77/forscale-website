@@ -58,26 +58,28 @@ export function SiteHeader() {
             ForScale
           </Link>
 
-          <nav className={styles.desktopNav} aria-label="Primary">
-            {headerNav.map((item) => (
-              <Link key={`${item.href}-${item.label}`} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <div className={styles.right}>
+            <nav className={styles.desktopNav} aria-label="Primary">
+              {headerNav.map((item) => (
+                <Link key={`${item.href}-${item.label}`} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
 
-          <div className={styles.actions}>
-            <BookingButton size="sm">Book a Meeting</BookingButton>
-            <button
-              type="button"
-              className={styles.menuBtn}
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              onClick={() => setOpen((value) => !value)}
-            >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-              <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
-            </button>
+            <div className={styles.actions}>
+              <BookingButton size="sm">Book a Meeting</BookingButton>
+              <button
+                type="button"
+                className={styles.menuBtn}
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                onClick={() => setOpen((value) => !value)}
+              >
+                <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+                <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
+              </button>
+            </div>
           </div>
         </div>
       </header>

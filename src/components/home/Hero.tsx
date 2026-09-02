@@ -11,26 +11,32 @@ export function Hero() {
         <span className={styles.grain} />
       </div>
 
-      <div className={`container-wide ${styles.inner}`}>
-        <div className={styles.copy}>
-          <h1 id="hero-heading" className={styles.headline}>
-            AI that helps your business{" "}
-            <span className={styles.accent}>move faster.</span>
-          </h1>
-          <p className={styles.lead}>
-            We build intelligent systems, smart websites and AI-driven automations
-            that help businesses work better, convert more leads and connect their
-            operations.
-          </p>
-          <div className={styles.actions}>
-            <BookingButton>Book a free consultation</BookingButton>
-            <a href="#solutions" className="btn btn-outline">
-              Explore solutions
-            </a>
+      <div className={`container-wide ${styles.shell}`}>
+        <div className={styles.inner}>
+          <div className={styles.copy}>
+            <h1 id="hero-heading" className={styles.headline}>
+              <span className={styles.lineOne}>AI that helps your business</span>
+              <span className={styles.lineTwo}>move faster.</span>
+            </h1>
+            <p className={styles.lead}>
+              We build intelligent systems, smart websites and AI-driven automations
+              that help businesses work better, convert more leads and connect their
+              operations.
+            </p>
+            <p className={styles.meta}>
+              Automation, intelligent websites, and the workflows already running
+              your company — connected.
+            </p>
+            <div className={styles.actions}>
+              <BookingButton>Book a free consultation</BookingButton>
+              <a href="#solutions" className="btn btn-outline">
+                Explore solutions
+              </a>
+            </div>
           </div>
-        </div>
 
-        <HeroVisual />
+          <HeroVisual />
+        </div>
       </div>
     </section>
   );

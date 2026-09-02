@@ -21,26 +21,32 @@
 }
 
 .bar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   height: var(--header-height);
 }
 
 .logo {
+  flex-shrink: 0;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.045em;
 }
 
+.right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
 .desktopNav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 2.1rem;
+  gap: 1.75rem;
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 450;
 }
 
@@ -77,6 +83,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .menuBtn {
@@ -141,10 +148,8 @@
     display: none;
   }
 
-  .bar {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+  .right {
+    gap: 0.75rem;
   }
 
   .menuBtn {

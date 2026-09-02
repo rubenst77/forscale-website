@@ -1,96 +1,82 @@
 import styles from "./HeroVisual.module.css";
 
+const railItems = [
+  { label: "Website", active: true },
+  { label: "Operations", active: false },
+  { label: "Calendar", active: false },
+] as const;
+
+const statusStates = [
+  { label: "Lead captured", detail: "From website enquiry" },
+  { label: "Workflow started", detail: "Owner assigned automatically" },
+  { label: "Meeting confirmed", detail: "Thursday · 10:00" },
+] as const;
+
 export function HeroVisual() {
   return (
     <figure className={styles.figure}>
+      <div className={styles.halo} aria-hidden />
       <div
-        className={styles.stage}
+        className={styles.surface}
         role="img"
-        aria-label="A website lead flows through AI processing into business operations and a confirmed meeting outcome."
+        aria-label="ForScale workspace showing an AI layer routing a website lead into operations and a confirmed meeting."
       >
-        <div className={styles.halo} aria-hidden />
-
-        <svg className={styles.rail} viewBox="0 0 620 500" fill="none" aria-hidden>
-          <defs>
-            <linearGradient id="railGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(30,138,99,0.15)" />
-              <stop offset="50%" stopColor="rgba(30,138,99,0.45)" />
-              <stop offset="100%" stopColor="rgba(30,138,99,0.2)" />
-            </linearGradient>
-          </defs>
-          <path className={styles.railPath} d="M108 118 C108 168 168 188 210 210" />
-          <path className={styles.railPath} d="M410 118 C360 150 320 178 278 210" />
-          <path className={styles.railPath} d="M310 318 C350 360 400 388 468 418" />
-        </svg>
-
-        <span className={`${styles.signal} ${styles.signalA}`} aria-hidden />
-        <span className={`${styles.signal} ${styles.signalB}`} aria-hidden />
-        <span className={`${styles.signal} ${styles.signalC}`} aria-hidden />
-
-        <article className={`${styles.card} ${styles.input}`}>
-          <header className={styles.cardHead}>
-            <span className={styles.badge}>Input</span>
-            <span className={styles.cardTitle}>Website lead</span>
-          </header>
-          <div className={styles.field}>
-            <span className={styles.fieldLabel}>Enquiry</span>
-            <span className={styles.fieldValue}>Request a consultation</span>
-          </div>
-          <div className={styles.meter}>
-            <span className={styles.meterFill} />
-          </div>
-          <footer className={styles.cardFoot}>Qualified · 2 min ago</footer>
-        </article>
-
-        <article className={`${styles.card} ${styles.engine}`}>
-          <header className={styles.cardHead}>
-            <span className={`${styles.badge} ${styles.badgeLive}`}>
-              <span className={styles.liveDot} aria-hidden />
-              AI layer
-            </span>
-          </header>
-          <ol className={styles.steps}>
-            <li className={styles.stepActive}>Understand intent</li>
-            <li>Route to workflow</li>
-            <li>Trigger action</li>
-          </ol>
-          <div className={styles.orbit} aria-hidden>
+        <header className={styles.chrome}>
+          <span className={styles.traffic} aria-hidden>
             <span />
             <span />
             <span />
+          </span>
+          <span className={styles.chromeTitle}>ForScale workspace</span>
+          <span className={styles.chromeLive}>
+            <span className={styles.liveDot} aria-hidden />
+            Live
+          </span>
+        </header>
+
+        <div className={styles.body}>
+          <aside className={styles.rail} aria-label="Connected systems">
+            {railItems.map((item) => (
+              <div
+                key={item.label}
+                className={`${styles.railItem} ${item.active ? styles.railItemActive : ""}`}
+              >
+                <span className={styles.railDot} aria-hidden />
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </aside>
+
+          <div className={styles.main}>
+            <p className={styles.eyebrow}>AI layer</p>
+            <p className={styles.prompt}>
+              New enquiry: <strong>Request a consultation</strong>
+            </p>
+            <div className={styles.response}>
+              <p className={styles.responseLabel}>Suggested action</p>
+              <p className={styles.responseText}>
+                Qualify the lead, create the CRM record and offer available meeting
+                slots.
+              </p>
+            </div>
+            <button type="button" className={styles.actionBtn} tabIndex={-1}>
+              Schedule intro call
+            </button>
           </div>
-        </article>
-
-        <article className={`${styles.card} ${styles.ops}`}>
-          <header className={styles.cardHead}>
-            <span className={styles.badge}>Operations</span>
-            <span className={styles.cardTitle}>CRM record</span>
-          </header>
-          <ul className={styles.checklist}>
-            <li>Lead created</li>
-            <li>Owner assigned</li>
-            <li>Follow-up queued</li>
-          </ul>
-        </article>
-
-        <article className={`${styles.card} ${styles.outcome}`}>
-          <header className={styles.cardHead}>
-            <span className={styles.badge}>Outcome</span>
-            <span className={styles.cardTitle}>Meeting booked</span>
-          </header>
-          <p className={styles.outcomeWhen}>Thursday · 10:00</p>
-          <span className={styles.outcomeTag}>Confirmed</span>
-        </article>
-
-        <div className={styles.legend} aria-hidden>
-          <span>Input</span>
-          <span className={styles.legendLine} />
-          <span>Process</span>
-          <span className={styles.legendLine} />
-          <span>Act</span>
-          <span className={styles.legendLine} />
-          <span>Result</span>
         </div>
+
+        <footer className={styles.statusBar}>
+          {statusStates.map((state, index) => (
+            <div
+              key={state.label}
+              className={styles.statusItem}
+              style={{ animationDelay: `${index * 8}s` }}
+            >
+              <span className={styles.statusLabel}>{state.label}</span>
+              <span className={styles.statusDetail}>{state.detail}</span>
+            </div>
+          ))}
+        </footer>
       </div>
     </figure>
   );
