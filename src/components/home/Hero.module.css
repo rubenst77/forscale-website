@@ -3,117 +3,89 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 100svh;
+  min-height: 92svh;
   margin-top: calc(-1 * var(--header-height));
-  padding-block: calc(var(--header-height) + 1.5rem) 2.5rem;
+  padding-block: calc(var(--header-height) + 1rem) 2rem;
   overflow: hidden;
 }
 
-.atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.wash {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 65% 50% at 82% 38%, rgba(30, 138, 99, 0.1) 0%, transparent 58%),
-    radial-gradient(ellipse 120% 80% at 50% 100%, rgba(21, 22, 21, 0.04) 0%, transparent 55%),
-    linear-gradient(180deg, #f0efea 0%, var(--bg) 72%);
-  background-size: 100% 100%, 100% 100%, 100% 100%;
-  animation: washShift 32s ease-in-out infinite alternate;
-}
-
-.glow {
-  position: absolute;
-  top: 14%;
-  right: 6%;
-  width: min(38rem, 52vw);
-  height: min(34rem, 50vh);
-  background: radial-gradient(
-    ellipse at center,
-    rgba(30, 138, 99, 0.14) 0%,
-    rgba(30, 138, 99, 0.04) 48%,
-    transparent 72%
-  );
-}
-
-.grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-
-.shell {
-  width: 100%;
-}
-
-.inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 3vw, 3rem);
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
   align-items: center;
-  width: min(100%, 72rem);
-  margin-inline: auto;
-  min-height: calc(100svh - var(--header-height) - 3rem);
+  width: 100%;
+  min-height: calc(92svh - var(--header-height) - 2rem);
+  transform: translateY(-2%);
 }
 
 .copy {
-  max-width: 32rem;
+  width: min(100%, 38.5rem);
+  max-width: 38.5rem;
 }
 
 .headline {
   display: flex;
   flex-direction: column;
   margin: 0;
-  letter-spacing: -0.052em;
-  line-height: 0.98;
-  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
 }
 
-.lineOne {
+.line {
+  display: block;
   color: var(--ink);
-  font-size: clamp(3rem, 5.2vw, 4.5rem);
+  font-size: clamp(3.1rem, 5.4vw, 4.75rem);
   font-weight: 560;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: lineIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.lineTwo {
-  margin-top: 0.06em;
+.line:nth-child(1) {
+  animation-delay: 0.12s;
+}
+
+.line:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.lineAccent {
   color: var(--accent-hover);
-  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
-  font-weight: 480;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  animation-delay: 0.32s;
 }
 
 .lead {
-  max-width: 31rem;
-  margin: 1.6rem 0 0;
+  max-width: 34rem;
+  margin: 1.65rem 0 0;
   color: var(--ink-soft);
   font-size: 1.125rem;
-  line-height: 1.62;
-  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+  line-height: 1.64;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
 }
 
 .meta {
-  max-width: 29rem;
+  max-width: 30rem;
   margin: 0.85rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.98rem;
+  color: var(--muted);
+  font-size: 0.95rem;
   line-height: 1.55;
-  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2.1rem;
-  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
 }
 
 .actions :global(.btn) {
@@ -135,58 +107,37 @@
   transform: translateY(-2px);
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+@keyframes lineIn {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes washShift {
-  from {
-    background-position: 0% 0%, 0% 0%;
-  }
+@keyframes fadeUp {
   to {
-    background-position: 2% 1%, 0% 0%;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (max-width: 1080px) {
   .hero {
-    display: block;
     min-height: auto;
-    padding-block: calc(var(--header-height) + 1.75rem) 3.5rem;
+    padding-block: calc(var(--header-height) + 1.5rem) 3rem;
   }
 
-  .inner {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
+  .content {
     min-height: 0;
+    transform: none;
   }
 
-  .lineOne {
-    font-size: clamp(2.5rem, 9vw, 3.4rem);
-  }
-
-  .lineTwo {
-    font-size: clamp(2rem, 7.5vw, 2.8rem);
+  .line {
+    font-size: clamp(2.55rem, 9.5vw, 3.5rem);
   }
 
   .lead {
     font-size: 1.0625rem;
-  }
-
-  .glow {
-    top: auto;
-    right: 50%;
-    bottom: 4%;
-    width: 110%;
-    height: 20rem;
-    transform: translateX(50%);
   }
 }
 
@@ -202,17 +153,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wash {
-    animation: none;
-  }
-
-  .headline,
+  .line,
   .lead,
   .meta,
   .actions {
-    animation: none !important;
-    animation-delay: 0s !important;
     opacity: 1;
     transform: none;
+    animation: none !important;
   }
 }
