@@ -10,7 +10,7 @@ export function HeroVisual() {
           aria-label="An intelligent website enquiry moves through an AI layer into operations, then becomes a booked meeting."
         >
           <div className={styles.mat} />
-          <svg className={styles.wires} viewBox="0 0 560 520" fill="none" aria-hidden>
+          <svg className={styles.wires} viewBox="0 0 560 548" fill="none" aria-hidden>
             <path
               className={styles.wire}
               d="M142 204 C142 216 160 222 168 228"
@@ -21,7 +21,7 @@ export function HeroVisual() {
             />
             <path
               className={styles.wire}
-              d="M320 376 C340 386 360 394 392 394"
+              d="M320 376 C340 392 360 410 400 410"
             />
           </svg>
 

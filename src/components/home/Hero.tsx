@@ -15,7 +15,8 @@ export function Hero() {
         <div className={styles.copy}>
           <h1 id="hero-heading" className={styles.headline}>
             <span className={styles.lineOne}>AI built around</span>
-            <span className={styles.lineTwo}>the way your business works.</span>
+            <span className={styles.lineTwo}>the way your</span>
+            <span className={styles.lineThree}>business works.</span>
           </h1>
           <p className={styles.lead}>
             We design AI-powered systems that help businesses automate work,

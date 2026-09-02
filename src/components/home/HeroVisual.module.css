@@ -7,7 +7,7 @@
 .frame {
   container-type: inline-size;
   width: min(100%, 35rem);
-  aspect-ratio: 560 / 520;
+  aspect-ratio: 560 / 548;
   margin-inline: auto;
   overflow: hidden;
 }
@@ -15,7 +15,7 @@
 .canvas {
   position: relative;
   width: 560px;
-  height: 520px;
+  height: 548px;
   transform: scale(calc(100cqw / 560));
   transform-origin: top left;
 }
@@ -39,22 +39,23 @@
 
 .wire {
   fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.25;
-  stroke-dasharray: 5 9;
-  animation: dash 16s linear infinite;
+  stroke: color-mix(in srgb, var(--accent) 28%, var(--line-strong));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 8;
+  animation: dash 18s linear infinite;
 }
 
 .packet {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   top: 0;
   left: 0;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(30, 138, 99, 0.12);
+  box-shadow: 0 0 0 4px rgba(30, 138, 99, 0.14);
   offset-rotate: 0deg;
   animation: travel 7.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
   pointer-events: none;
@@ -70,7 +71,7 @@
 }
 
 .packetC {
-  offset-path: path("M320 376 C340 386 360 394 392 394");
+  offset-path: path("M320 376 C340 392 360 410 400 410");
   animation-delay: 2.6s;
 }
 
@@ -125,7 +126,7 @@
 }
 
 .meet {
-  top: 394px;
+  top: 410px;
   left: 292px;
   width: 240px;
   min-height: 112px;

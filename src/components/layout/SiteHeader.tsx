@@ -53,7 +53,7 @@ export function SiteHeader() {
           Skip to content
         </a>
 
-        <div className={`container ${styles.bar}`}>
+        <div className={`container-wide ${styles.bar}`}>
           <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={close}>
             ForScale
           </Link>
@@ -87,7 +87,7 @@ export function SiteHeader() {
         className={`${styles.mobile} ${open ? styles.mobileOpen : ""}`}
         aria-hidden={!open}
       >
-        <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
+        <nav className={`container-wide ${styles.mobileNav}`} aria-label="Mobile">
           {headerNav.map((item) => (
             <Link key={`${item.href}-${item.label}`} href={item.href} onClick={close}>
               {item.label}

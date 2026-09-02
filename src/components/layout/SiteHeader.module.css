@@ -13,9 +13,9 @@
 
 .scrolled,
 .menuOpen {
-  background: rgba(248, 248, 245, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   border-bottom-color: var(--line);
-  box-shadow: 0 1px 0 rgba(21, 22, 21, 0.02);
+  box-shadow: 0 1px 0 rgba(21, 22, 21, 0.03);
   backdrop-filter: saturate(1.2) blur(18px);
   -webkit-backdrop-filter: saturate(1.2) blur(18px);
 }
