@@ -1,20 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { BookingButton } from "./BookingButton";
-import { company } from "@/content/company";
-import { primaryNav, solutionLinks } from "@/content/navigation";
+import { headerNav } from "@/content/navigation";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const solutionsId = useId();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,59 +24,33 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const closeAll = () => {
-    setOpen(false);
-    setSolutionsOpen(false);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
 
   return (
     <>
-      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      <header
+        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.menuOpen : ""}`}
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
 
-        <div className={styles.utility}>
-          <div className={`container ${styles.utilityInner}`}>
-            <p>
-              {company.legalName}
-              <span aria-hidden="true"> · </span>
-              {company.country}
-            </p>
-            <a href={`mailto:${company.email}`}>{company.email}</a>
-          </div>
-        </div>
-
         <div className={`container ${styles.bar}`}>
-          <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={closeAll}>
+          <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={close}>
             ForScale
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Primary">
-            <div
-              className={styles.dropdown}
-              onMouseEnter={() => setSolutionsOpen(true)}
-              onMouseLeave={() => setSolutionsOpen(false)}
-            >
-              <button
-                type="button"
-                className={styles.dropBtn}
-                aria-expanded={solutionsOpen}
-                aria-controls={solutionsId}
-                onClick={() => setSolutionsOpen((value) => !value)}
-              >
-                Solutions
-              </button>
-              <div id={solutionsId} className={`${styles.panel} ${solutionsOpen ? styles.panelOpen : ""}`}>
-                {solutionLinks.map((item) => (
-                  <Link key={item.href} href={item.href} onClick={closeAll}>
-                    <span>{item.label}</span>
-                    {item.description ? <small>{item.description}</small> : null}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            {primaryNav.map((item) => (
+            {headerNav.map((item) => (
               <Link key={`${item.href}-${item.label}`} href={item.href}>
                 {item.label}
               </Link>
@@ -108,20 +79,11 @@ export function SiteHeader() {
         aria-hidden={!open}
       >
         <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
-          <p className={styles.mobileLabel}>Solutions</p>
-          {solutionLinks.map((item) => (
-            <Link key={item.href} href={item.href} onClick={closeAll}>
+          {headerNav.map((item) => (
+            <Link key={`${item.href}-${item.label}`} href={item.href} onClick={close}>
               {item.label}
             </Link>
           ))}
-          {primaryNav.map((item) => (
-            <Link key={`${item.href}-${item.label}`} href={item.href} onClick={closeAll}>
-              {item.label}
-            </Link>
-          ))}
-          <a href={`mailto:${company.email}`} onClick={closeAll}>
-            {company.email}
-          </a>
           <BookingButton className={styles.mobileCta}>Book a Meeting</BookingButton>
         </nav>
       </div>

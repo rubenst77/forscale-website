@@ -33,6 +33,11 @@ export const primaryNav: NavLink[] = [
   ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
 ];
 
+export const headerNav: NavLink[] = [
+  { href: "/#solutions", label: "Solutions" },
+  ...primaryNav,
+];
+
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Solutions",

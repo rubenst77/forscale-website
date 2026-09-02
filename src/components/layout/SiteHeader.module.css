@@ -2,47 +2,33 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  color: var(--on-dark);
-  background: var(--dark);
-  border-bottom: 1px solid var(--on-dark-line);
+  color: var(--ink);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
 }
 
-.scrolled {
-  background: #101211;
-}
-
-.utility {
-  display: flex;
-  align-items: center;
-  height: var(--header-utility);
-  border-bottom: 1px solid var(--on-dark-line);
-  color: var(--on-dark-muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.01em;
-}
-
-.utilityInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-}
-
-.utility a:hover {
-  color: var(--on-dark);
+.scrolled,
+.menuOpen {
+  background: rgba(248, 248, 245, 0.88);
+  border-bottom-color: var(--line);
+  box-shadow: 0 1px 0 rgba(21, 22, 21, 0.02);
+  backdrop-filter: saturate(1.2) blur(18px);
+  -webkit-backdrop-filter: saturate(1.2) blur(18px);
 }
 
 .bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  height: var(--header-main);
+  height: var(--header-height);
 }
 
 .logo {
-  flex-shrink: 0;
+  justify-self: start;
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -51,81 +37,47 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 1.65rem;
-  color: var(--on-dark-muted);
+  gap: 1.85rem;
+  justify-self: center;
+  color: var(--ink-soft);
   font-size: 0.875rem;
   font-weight: 450;
 }
 
-.desktopNav > a:hover,
-.dropBtn:hover {
-  color: var(--on-dark);
-}
-
-.dropdown {
+.desktopNav a {
   position: relative;
+  padding: 0.4rem 0;
 }
 
-.dropBtn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.dropBtn::after {
+.desktopNav a::after {
   content: "";
-  display: inline-block;
-  width: 0.35rem;
-  height: 0.35rem;
-  margin-left: 0.4rem;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-0.12rem) rotate(45deg);
-}
-
-.panel {
   position: absolute;
-  top: calc(100% + 0.85rem);
-  left: -1.1rem;
-  display: none;
-  width: 18.5rem;
-  padding: 0.55rem;
-  border: 1px solid var(--on-dark-line);
-  background: var(--dark-elevated);
+  left: 0;
+  right: 0;
+  bottom: 0.18rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
 }
 
-.panelOpen,
-.dropdown:focus-within .panel {
-  display: grid;
-  gap: 0.15rem;
+.desktopNav a:hover,
+.desktopNav a:focus-visible {
+  color: var(--ink);
 }
 
-.panel a {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.7rem 0.75rem;
-  color: var(--on-dark);
-}
-
-.panel a:hover {
-  background: rgba(248, 248, 245, 0.05);
-}
-
-.panel small {
-  color: var(--on-dark-muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.4;
+.desktopNav a:hover::after,
+.desktopNav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  justify-self: end;
 }
 
 .menuBtn {
@@ -144,7 +96,8 @@
   width: 18px;
   height: 1.5px;
   margin: 0 auto;
-  background: var(--on-dark);
+  background: var(--ink);
+  transition: background 160ms ease;
 }
 
 .menuIcon::before,
@@ -153,8 +106,9 @@
   left: 0;
   width: 18px;
   height: 1.5px;
-  background: var(--on-dark);
+  background: var(--ink);
   content: "";
+  transition: transform 200ms ease, top 200ms ease;
 }
 
 .menuIcon::before {
@@ -184,9 +138,13 @@
 }
 
 @media (max-width: 1080px) {
-  .utility,
   .desktopNav {
     display: none;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
   }
 
   .menuBtn {
@@ -200,29 +158,22 @@
     inset: var(--header-height) 0 0;
     z-index: 40;
     overflow: auto;
-    color: var(--on-dark);
-    background: var(--dark);
+    color: var(--ink);
+    background: rgba(248, 248, 245, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .mobileNav {
     display: flex;
     flex-direction: column;
-    padding: 1.25rem 0 2.5rem;
-  }
-
-  .mobileLabel {
-    margin: 0.35rem 0 0.4rem;
-    color: var(--on-dark-muted);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    padding: 0.5rem 0 2.5rem;
   }
 
   .mobileNav a {
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--on-dark-line);
-    font-size: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.35rem;
     font-weight: 500;
     letter-spacing: -0.03em;
   }
