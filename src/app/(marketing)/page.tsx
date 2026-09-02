@@ -20,6 +20,14 @@ export const metadata = buildForScalePageMetadata({
 export default function HomePage() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/hero-abstract@2x.png"
+        imageSrcSet="/hero-abstract.png 1717w, /hero-abstract@2x.png 3434w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
       <Hero />
       <TrustStrip />
       <SolutionsChapters />
