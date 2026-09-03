@@ -1,0 +1,230 @@
+.layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.capabilities {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+}
+
+.capList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.capItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.capDot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+/* Dashboard panel */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--bg-paper);
+  box-shadow: 0 34px 80px -46px rgba(21, 22, 21, 0.45);
+  overflow: hidden;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.panelTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.15rem 1.4rem;
+  border-right: 1px solid var(--line);
+}
+
+.metricCard:last-child {
+  border-right: 0;
+}
+
+.metricValue {
+  font-size: 1.5rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.chartBlock {
+  padding: 1.35rem 1.4rem 0.5rem;
+}
+
+.chartHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.chartLabel {
+  font-size: 0.9rem;
+  font-weight: 520;
+  color: var(--ink);
+}
+
+.yoy {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.chartLoading {
+  height: 210px;
+}
+
+.ask {
+  padding: 1.1rem 1.4rem 1.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+.askPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+.askChevron {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.askQuestion {
+  display: inline-block;
+  font-size: 1.02rem;
+  font-weight: 520;
+  color: var(--accent-ink);
+}
+
+.insight {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 8.5rem;
+}
+
+.insightLead {
+  font-size: 0.98rem;
+  font-weight: 520;
+  color: var(--ink);
+}
+
+.insightLine {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.insightLine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .capabilities {
+    position: static;
+  }
+
+  .capList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metricCard:nth-child(2) {
+    border-right: 0;
+  }
+
+  .metricCard:nth-child(1),
+  .metricCard:nth-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .capList {
+    grid-template-columns: 1fr;
+  }
+
+  .metricValue {
+    font-size: 1.3rem;
+  }
+}

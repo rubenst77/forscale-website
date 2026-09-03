@@ -1,4 +1,5 @@
 import { AiIntegration } from "@/components/home/AiIntegration";
+import { DataDashboards } from "@/components/home/DataDashboards";
 import { Hero } from "@/components/home/Hero";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Hero />
       <WhatWeBuild />
       <AiIntegration />
+      <DataDashboards />
     </>
   );
 }
