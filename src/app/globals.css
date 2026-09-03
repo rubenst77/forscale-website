@@ -10,6 +10,9 @@
   --accent: #e8674a;
   --accent-hover: #d4563a;
   --accent-wash: #fdf0eb;
+  --accent-soft: #f6b7a4;
+  --accent-ink: #a83a22;
+  --accent-glow: rgba(232, 103, 74, 0.16);
   --on-accent: #ffffff;
   --dark: #141614;
   --dark-elevated: #1c1e1c;
