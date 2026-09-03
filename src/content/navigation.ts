@@ -10,14 +10,19 @@ export type NavLink = {
 
 export const solutionLinks: NavLink[] = [
   {
-    href: "/#odoo",
-    label: "AI + Odoo",
-    description: "Put AI inside the processes you already run in Odoo.",
+    href: "/#ai",
+    label: "AI Integration",
+    description: "AI connected to the software and data you already use.",
+  },
+  {
+    href: "/#data",
+    label: "Data & Dashboards",
+    description: "Structured data and dashboards built around your business.",
   },
   {
     href: "/#automation",
-    label: "AI Automation",
-    description: "Connect email, calendars, documents and workflows.",
+    label: "Automation",
+    description: "Connect systems and automate repetitive processes.",
   },
   {
     href: "/#websites",
@@ -27,8 +32,8 @@ export const solutionLinks: NavLink[] = [
 ];
 
 export const primaryNav: NavLink[] = [
+  { href: "/#odoo", label: "Odoo + AI" },
   { href: "/#xlead", label: "XLead" },
-  { href: "/#process", label: "How we work" },
   { href: "/blog", label: "Blog" },
   ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
 ];
@@ -54,7 +59,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
     links: [
-      { href: "/#process", label: "How we work" },
+      { href: "/#odoo", label: "Odoo + AI" },
       { href: "/book", label: "Contact" },
       ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
     ],
