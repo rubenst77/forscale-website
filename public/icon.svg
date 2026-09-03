@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ForScale">
   <rect width="32" height="32" fill="#151615"/>
   <circle cx="8" cy="16" r="2" fill="#F8F8F5"/>
-  <circle cx="16" cy="16" r="2.5" fill="#1E8A63"/>
+  <circle cx="16" cy="16" r="2.5" fill="#E8674A"/>
   <circle cx="24" cy="16" r="2" fill="#F8F8F5"/>
   <rect x="9.5" y="15.5" width="4.5" height="1" fill="#F8F8F5"/>
   <rect x="18" y="15.5" width="4.5" height="1" fill="#F8F8F5"/>
