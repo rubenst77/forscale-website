@@ -1,6 +1,7 @@
 import { AiIntegration } from "@/components/home/AiIntegration";
 import { Automation } from "@/components/home/Automation";
 import { DataDashboards } from "@/components/home/DataDashboards";
+import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
 import { IntelligentWebsites } from "@/components/home/IntelligentWebsites";
 import { OdooAI } from "@/components/home/OdooAI";
@@ -34,6 +35,7 @@ export default function HomePage() {
       <IntelligentWebsites />
       <OdooAI />
       <XLeadProduct />
+      <FinalCta />
     </>
   );
 }
