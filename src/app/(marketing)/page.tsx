@@ -1,3 +1,4 @@
+import { AiIntegration } from "@/components/home/AiIntegration";
 import { Hero } from "@/components/home/Hero";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
@@ -22,6 +23,7 @@ export default function HomePage() {
       />
       <Hero />
       <WhatWeBuild />
+      <AiIntegration />
     </>
   );
 }

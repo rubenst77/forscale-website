@@ -1,0 +1,152 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { SectionShell } from "@/components/motion/SectionShell";
+import { Reveal } from "@/components/motion/Reveal";
+import { aiIntegration } from "@/content/home";
+import { ease } from "@/lib/motion/tokens";
+import { useCountUp } from "@/lib/motion/useCountUp";
+import { useInViewActive } from "@/lib/motion/useInViewActive";
+import styles from "./AiIntegration.module.css";
+
+type Phase = "typing" | "analysing" | "result";
+
+const demo = aiIntegration.demo;
+
+export function AiIntegration() {
+  const reduce = useReducedMotion();
+  const { ref, active } = useInViewActive(0.35);
+  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>("typing");
+  const [typed, setTyped] = useState("");
+
+  const current = demo[index];
+  const count = useCountUp(current.count, { start: phase === "result" });
+
+  useEffect(() => {
+    if (reduce) {
+      setPhase("result");
+      setTyped(demo[0].question);
+      return;
+    }
+    if (!active) return;
+
+    const question = current.question;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    setPhase("typing");
+    setTyped("");
+
+    let i = 0;
+    const typer = setInterval(() => {
+      i += 1;
+      setTyped(question.slice(0, i));
+      if (i >= question.length) {
+        clearInterval(typer);
+        timers.push(setTimeout(() => setPhase("analysing"), 400));
+        timers.push(setTimeout(() => setPhase("result"), 400 + 1300));
+        timers.push(
+          setTimeout(() => setIndex((v) => (v + 1) % demo.length), 400 + 1300 + 4400),
+        );
+      }
+    }, 32);
+
+    return () => {
+      clearInterval(typer);
+      timers.forEach(clearTimeout);
+    };
+  }, [index, active, reduce, current.question]);
+
+  return (
+    <SectionShell
+      id="ai"
+      eyebrow={aiIntegration.eyebrow}
+      titleLines={[...aiIntegration.titleLines]}
+      sub={aiIntegration.sub}
+      headingId="ai-heading"
+    >
+      <div className={styles.layout} ref={ref}>
+        <Reveal className={styles.capabilities} as="div">
+          <ul className={styles.capList}>
+            {aiIntegration.capabilities.map((cap) => (
+              <li key={cap} className={styles.capItem}>
+                <span className={styles.capDot} aria-hidden />
+                {cap}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal className={styles.consoleWrap} as="div" delay={0.1}>
+          <div className={styles.console} aria-hidden>
+            <div className={styles.consoleBar}>
+              <span className={styles.consoleLabel}>Ask your business</span>
+              <span className={styles.consoleLive}>
+                <span className={styles.liveDot} /> live
+              </span>
+            </div>
+
+            <div className={styles.prompt}>
+              <span className={styles.chevron}>&gt;</span>
+              <span className={styles.question}>
+                {typed}
+                {phase === "typing" && !reduce ? <span className={styles.cursor} /> : null}
+              </span>
+            </div>
+
+            <div className={styles.stage}>
+              <AnimatePresence mode="wait">
+                {phase === "analysing" ? (
+                  <motion.div
+                    key="analysing"
+                    className={styles.analysing}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <span>AI analysing</span>
+                    <span className={styles.shimmer} />
+                  </motion.div>
+                ) : null}
+
+                {phase === "result" ? (
+                  <motion.div
+                    key={`result-${index}`}
+                    className={styles.result}
+                    initial={reduce ? undefined : { opacity: 0, y: 10 }}
+                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.5, ease: ease.out }}
+                  >
+                    <div className={styles.resultHead}>
+                      <span className={styles.count}>{Math.round(count)}</span>
+                      <span className={styles.countLabel}>{current.countLabel}</span>
+                    </div>
+                    <div className={styles.metricRow}>
+                      <span className={styles.metric}>{current.metric}</span>
+                      <span className={styles.metricLabel}>{current.metricLabel}</span>
+                    </div>
+                    <div className={styles.actions}>
+                      {current.actions.map((action, ai) => (
+                        <motion.span
+                          key={action}
+                          className={ai === 0 ? styles.actionPrimary : styles.actionGhost}
+                          initial={reduce ? undefined : { opacity: 0, x: -8 }}
+                          animate={reduce ? undefined : { opacity: 1, x: 0 }}
+                          transition={{ duration: 0.4, delay: 0.15 + ai * 0.1, ease: ease.out }}
+                        >
+                          {action}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </SectionShell>
+  );
+}
