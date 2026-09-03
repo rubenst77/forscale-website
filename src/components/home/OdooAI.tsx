@@ -1,23 +1,162 @@
-import { odooCapabilities } from "@/content/site";
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { SectionShell } from "@/components/motion/SectionShell";
+import { odoo } from "@/content/home";
+import { ease } from "@/lib/motion/tokens";
+import { useInViewActive } from "@/lib/motion/useInViewActive";
 import styles from "./OdooAI.module.css";
 
+type Beat = "question" | "analysis" | "result";
+
+const demos = odoo.demos;
+const CONCEPT = ["Ask", "Analyse", "Act"] as const;
+
+function leadingCount(text: string): number {
+  const match = text.match(/^\d+/);
+  return match ? Math.min(Number(match[0]), 8) : 0;
+}
+
 export function OdooAI() {
+  const reduce = useReducedMotion();
+  const { ref, active } = useInViewActive(0.35);
+  const [demoIndex, setDemoIndex] = useState(0);
+  const [beat, setBeat] = useState<Beat>("question");
+
+  const current = demos[demoIndex];
+
+  useEffect(() => {
+    if (reduce) {
+      setBeat("result");
+      return;
+    }
+    if (!active) return;
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    setBeat("question");
+    timers.push(setTimeout(() => setBeat("analysis"), 1000));
+    timers.push(setTimeout(() => setBeat("result"), 1000 + 1400));
+    timers.push(
+      setTimeout(() => setDemoIndex((v) => (v + 1) % demos.length), 1000 + 1400 + 3400),
+    );
+
+    return () => timers.forEach(clearTimeout);
+  }, [demoIndex, active, reduce]);
+
+  const conceptActive = beat === "question" ? 0 : beat === "analysis" ? 1 : 2;
+  const executed = current.action === "executed";
+  const ticks = executed ? leadingCount(current.result.headline) : 0;
+
   return (
-    <section id="odoo" className={styles.section} aria-labelledby="odoo-heading">
-      <div className={`container ${styles.grid}`}>
-        <div>
-          <h2 id="odoo-heading">Make Odoo work smarter.</h2>
-          <p>
-            AI sits inside the processes you already run — not as a separate chatbot
-            beside the business.
-          </p>
+    <SectionShell
+      id="odoo"
+      eyebrow={odoo.eyebrow}
+      titleLines={[...odoo.titleLines]}
+      sub={odoo.sub}
+      headingId="odoo-heading"
+    >
+      <div className={styles.panelWrap} ref={ref}>
+        <div className={styles.panel} aria-hidden>
+          <div className={styles.bar}>
+            <span className={styles.brand}>
+              <span className={styles.brandMark} />
+              Odoo
+              <span className={styles.brandTag}>AI</span>
+            </span>
+            <span className={styles.concept}>
+              {CONCEPT.map((word, i) => (
+                <span
+                  key={word}
+                  className={`${styles.conceptWord} ${i === conceptActive ? styles.conceptOn : ""}`}
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
+          </div>
+
+          <div className={styles.body}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={demoIndex}
+                initial={reduce ? undefined : { opacity: 0 }}
+                animate={reduce ? undefined : { opacity: 1 }}
+                exit={reduce ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.35 }}
+              >
+                <div className={styles.prompt}>
+                  <span className={styles.chevron}>&gt;</span>
+                  <span className={styles.question}>{current.question}</span>
+                </div>
+
+                <div className={styles.stage}>
+                  <AnimatePresence mode="wait">
+                    {beat === "analysis" ? (
+                      <motion.div
+                        key="analysis"
+                        className={styles.analysis}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <span className={styles.dots}>
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                        {current.analysis}
+                      </motion.div>
+                    ) : null}
+
+                    {beat === "result" ? (
+                      <motion.div
+                        key="result"
+                        className={styles.result}
+                        initial={reduce ? undefined : { opacity: 0, y: 10 }}
+                        animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, ease: ease.out }}
+                      >
+                        <div className={`${styles.resultHead} ${executed ? styles.executed : ""}`}>
+                          {executed ? <span className={styles.bigTick}>&check;</span> : null}
+                          <span className={styles.resultHeadline}>{current.result.headline}</span>
+                        </div>
+                        <p className={styles.resultDetail}>{current.result.detail}</p>
+
+                        {executed && ticks > 0 ? (
+                          <div className={styles.tickRow}>
+                            {Array.from({ length: ticks }).map((_, i) => (
+                              <motion.span
+                                key={i}
+                                className={styles.tickChip}
+                                initial={reduce ? undefined : { opacity: 0, scale: 0.5 }}
+                                animate={reduce ? undefined : { opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.3, delay: 0.2 + i * 0.08, ease: ease.out }}
+                              >
+                                &check;
+                              </motion.span>
+                            ))}
+                          </div>
+                        ) : null}
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-        <ul className={styles.list}>
-          {odooCapabilities.map((item) => (
-            <li key={item}>{item}</li>
+
+        <div className={styles.tracker}>
+          {demos.map((_, i) => (
+            <span
+              key={i}
+              className={`${styles.trackerDot} ${i === demoIndex ? styles.trackerOn : ""}`}
+            />
           ))}
-        </ul>
+        </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
