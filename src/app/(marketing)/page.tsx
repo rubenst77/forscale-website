@@ -1,4 +1,5 @@
 import { AiIntegration } from "@/components/home/AiIntegration";
+import { Automation } from "@/components/home/Automation";
 import { DataDashboards } from "@/components/home/DataDashboards";
 import { Hero } from "@/components/home/Hero";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <WhatWeBuild />
       <AiIntegration />
       <DataDashboards />
+      <Automation />
     </>
   );
 }
