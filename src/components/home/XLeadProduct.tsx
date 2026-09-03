@@ -1,54 +1,80 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { MagneticCta } from "@/components/motion/MagneticCta";
+import { Reveal } from "@/components/motion/Reveal";
+import { SectionShell } from "@/components/motion/SectionShell";
+import { xlead } from "@/content/home";
+import { fadeUp, staggerParent } from "@/lib/motion/variants";
 import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import styles from "./XLeadProduct.module.css";
 
 export function XLeadProduct() {
+  const reduce = useReducedMotion();
+
   return (
-    <section id="xlead" className={styles.section} aria-labelledby="xlead-heading">
-      <div className={`container ${styles.grid}`}>
-        <div>
-          <h2 id="xlead-heading">XLead by ForScale</h2>
-          <p>
-            Our platform for intelligent lead generation and prospecting. Built
-            in-house — evidence that ForScale ships real software, not only
-            advisory work.
-          </p>
-          <a
-            href={XLEAD_SITE_URL}
-            className="btn btn-outline"
-            rel="noopener noreferrer"
-            target="_blank"
+    <SectionShell
+      id="xlead"
+      eyebrow={xlead.eyebrow}
+      titleLines={[...xlead.titleLines]}
+      headingId="xlead-heading"
+    >
+      <div className={styles.layout}>
+        <div className={styles.copy}>
+          <Reveal as="p" className={styles.secondary}>
+            {xlead.secondary}
+          </Reveal>
+          <Reveal as="p" className={styles.sub} delay={0.05}>
+            {xlead.sub}
+          </Reveal>
+
+          <motion.ol
+            className={styles.steps}
+            variants={reduce ? undefined : staggerParent(0.12, 0.1)}
+            initial={reduce ? undefined : "hidden"}
+            whileInView={reduce ? undefined : "visible"}
+            viewport={{ once: true, margin: "-12% 0px" }}
           >
-            Explore XLead
-          </a>
+            {xlead.steps.map((step) => (
+              <motion.li
+                key={step.id}
+                className={styles.step}
+                variants={reduce ? undefined : fadeUp}
+              >
+                <span className={styles.stepLabel}>{step.label}</span>
+                <span className={styles.stepTitle}>{step.title}</span>
+                <span className={styles.stepFields}>
+                  {step.fields.map((field) => (
+                    <span key={field} className={styles.fieldChip}>
+                      {field}
+                    </span>
+                  ))}
+                </span>
+              </motion.li>
+            ))}
+          </motion.ol>
+
+          <Reveal className={styles.ctaWrap} delay={0.1}>
+            <MagneticCta>
+              <a
+                href={XLEAD_SITE_URL}
+                className="btn btn-book"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {xlead.cta} &rarr;
+              </a>
+            </MagneticCta>
+          </Reveal>
         </div>
 
-        <div className={styles.mock} aria-hidden>
-          <div className={styles.mockBar}>
-            <span>XLEAD</span>
-            <span>Search · Export</span>
+        <Reveal className={styles.reserved} delay={0.15}>
+          <div className={styles.reservedInner} aria-hidden>
+            <span className={styles.wordmark}>XLead</span>
+            <span className={styles.byline}>by ForScale</span>
           </div>
-          <div className={styles.mockRow}>
-            <b>Company</b>
-            <b>Role</b>
-            <b>Contact</b>
-          </div>
-          <div className={styles.mockRow}>
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={styles.mockRow}>
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={styles.mockRow}>
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </SectionShell>
   );
 }

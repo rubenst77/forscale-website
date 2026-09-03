@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { IntelligentWebsites } from "@/components/home/IntelligentWebsites";
 import { OdooAI } from "@/components/home/OdooAI";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
+import { XLeadProduct } from "@/components/home/XLeadProduct";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildForScalePageMetadata({
@@ -32,6 +33,7 @@ export default function HomePage() {
       <Automation />
       <IntelligentWebsites />
       <OdooAI />
+      <XLeadProduct />
     </>
   );
 }

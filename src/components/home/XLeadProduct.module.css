@@ -1,69 +1,143 @@
-.section {
-  padding: var(--section-y) 0;
+.layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: stretch;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.secondary {
+  font-size: 1.35rem;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  color: var(--accent-ink);
+}
+
+.sub {
+  max-width: 34rem;
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.steps {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--line);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+.step:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
-.grid h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
-.grid p {
-  max-width: 30rem;
-  margin: 1rem 0 1.5rem;
-  color: var(--ink-soft);
-}
-
-.mock {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--dark);
-  color: var(--on-dark);
-}
-
-.mockBar {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid var(--on-dark-line);
+.stepLabel {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-}
-
-.mockRow {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 0.9fr;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--on-dark-line);
-}
-
-.mockRow b {
-  color: var(--on-dark-muted);
-  font-size: 0.68rem;
-  font-weight: 450;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--accent-ink);
 }
 
-.mockRow i {
-  display: block;
-  height: 8px;
-  background: var(--on-dark-line);
+.stepTitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-@media (max-width: 800px) {
-  .grid {
+.stepFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fieldChip {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--bg-paper);
+}
+
+.ctaWrap {
+  margin-top: 2rem;
+}
+
+/* Reserved space for the real product UI */
+.reserved {
+  display: flex;
+}
+
+.reservedInner {
+  position: relative;
+  flex: 1;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 80% 20%, var(--accent-wash) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-subtle) 100%);
+}
+
+.reservedInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(21, 22, 21, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 75%);
+}
+
+.wordmark {
+  position: relative;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  opacity: 0.14;
+}
+
+.byline {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .layout {
     grid-template-columns: 1fr;
+  }
+
+  .reservedInner {
+    min-height: 15rem;
   }
 }
