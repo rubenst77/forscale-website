@@ -5,7 +5,7 @@ import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { xlead } from "@/content/home";
-import { fadeUp, staggerParent } from "@/lib/motion/variants";
+import { slideFromLeft, slideFromRight, staggerParent } from "@/lib/motion/variants";
 import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import styles from "./XLeadProduct.module.css";
 
@@ -21,7 +21,7 @@ export function XLeadProduct() {
     >
       <div className={styles.layout}>
         <div className={styles.copy}>
-          <Reveal as="p" className={styles.secondary}>
+          <Reveal as="p" className={styles.secondary} variants={slideFromLeft}>
             {xlead.secondary}
           </Reveal>
           <Reveal as="p" className={styles.sub} delay={0.05}>
@@ -39,7 +39,7 @@ export function XLeadProduct() {
               <motion.li
                 key={step.id}
                 className={styles.step}
-                variants={reduce ? undefined : fadeUp}
+                variants={reduce ? undefined : slideFromLeft}
               >
                 <span className={styles.stepLabel}>{step.label}</span>
                 <span className={styles.stepTitle}>{step.title}</span>
@@ -62,13 +62,13 @@ export function XLeadProduct() {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                {xlead.cta} &rarr;
+                {xlead.cta}
               </a>
             </MagneticCta>
           </Reveal>
         </div>
 
-        <Reveal className={styles.reserved} delay={0.15}>
+        <Reveal className={styles.reserved} delay={0.15} variants={slideFromRight}>
           <div className={styles.reservedInner} aria-hidden>
             <span className={styles.wordmark}>XLead</span>
             <span className={styles.byline}>by ForScale</span>

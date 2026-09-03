@@ -3,9 +3,12 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { SectionShell } from "@/components/motion/SectionShell";
+import { Tick } from "@/components/motion/Tick";
 import { odoo } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
+import { blurIn } from "@/lib/motion/variants";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
+import { Reveal } from "@/components/motion/Reveal";
 import styles from "./OdooAI.module.css";
 
 type Beat = "question" | "analysis" | "result";
@@ -53,8 +56,10 @@ export function OdooAI() {
       titleLines={[...odoo.titleLines]}
       sub={odoo.sub}
       headingId="odoo-heading"
+      tone="dark"
     >
-      <div className={styles.panelWrap} ref={ref}>
+      <Reveal className={styles.panelWrap} variants={blurIn}>
+      <div ref={ref}>
         <div className={styles.panel} aria-hidden>
           <div className={styles.bar}>
             <span className={styles.brand}>
@@ -117,7 +122,11 @@ export function OdooAI() {
                         transition={{ duration: 0.45, ease: ease.out }}
                       >
                         <div className={`${styles.resultHead} ${executed ? styles.executed : ""}`}>
-                          {executed ? <span className={styles.bigTick}>&check;</span> : null}
+                          {executed ? (
+                            <span className={styles.bigTick}>
+                              <Tick size={26} />
+                            </span>
+                          ) : null}
                           <span className={styles.resultHeadline}>{current.result.headline}</span>
                         </div>
                         <p className={styles.resultDetail}>{current.result.detail}</p>
@@ -132,7 +141,7 @@ export function OdooAI() {
                                 animate={reduce ? undefined : { opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.3, delay: 0.2 + i * 0.08, ease: ease.out }}
                               >
-                                &check;
+                                <Tick size={20} />
                               </motion.span>
                             ))}
                           </div>
@@ -155,6 +164,7 @@ export function OdooAI() {
           ))}
         </div>
       </div>
+      </Reveal>
     </SectionShell>
   );
 }

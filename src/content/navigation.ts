@@ -33,7 +33,7 @@ export const solutionLinks: NavLink[] = [
 
 export const primaryNav: NavLink[] = [
   { href: "/#odoo", label: "Odoo + AI" },
-  { href: "/#xlead", label: "XLead" },
+  { href: product.url, label: "XLead", external: true },
   { href: "/blog", label: "Blog" },
   ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
 ];

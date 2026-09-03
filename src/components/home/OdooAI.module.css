@@ -146,14 +146,8 @@
 
 .bigTick {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 99px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.85rem;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .resultDetail {
@@ -172,14 +166,7 @@
 
 .tickChip {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: rgba(232, 103, 74, 0.16);
-  color: var(--accent-soft);
-  font-size: 0.72rem;
+  color: var(--accent);
 }
 
 .tracker {

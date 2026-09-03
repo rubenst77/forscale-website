@@ -3,9 +3,12 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { SectionShell } from "@/components/motion/SectionShell";
+import { Tick } from "@/components/motion/Tick";
 import { websites } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
+import { clipScale, slideFromRight } from "@/lib/motion/variants";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
+import { Reveal } from "@/components/motion/Reveal";
 import styles from "./IntelligentWebsites.module.css";
 
 const TOTAL_STEPS = 10;
@@ -48,6 +51,7 @@ export function IntelligentWebsites() {
       titleLines={[...websites.titleLines]}
       sub={websites.sub}
       headingId="websites-heading"
+      tone="wash"
     >
       <ul className={styles.chips}>
         {websites.capabilities.map((cap) => (
@@ -58,6 +62,7 @@ export function IntelligentWebsites() {
       </ul>
 
       <div className={styles.demo} ref={ref} aria-hidden>
+        <Reveal variants={clipScale}>
         <div className={styles.browser}>
           <div className={styles.chrome}>
             <span className={styles.dot} />
@@ -133,7 +138,9 @@ export function IntelligentWebsites() {
             </AnimatePresence>
           </div>
         </div>
+        </Reveal>
 
+        <Reveal variants={slideFromRight} delay={0.08}>
         <div className={styles.rail}>
           <span className={styles.railLabel}>System</span>
           <ul className={styles.log}>
@@ -143,13 +150,14 @@ export function IntelligentWebsites() {
                 className={`${styles.logItem} ${i < logCount ? styles.logItemOn : ""}`}
               >
                 <span className={styles.tick} aria-hidden>
-                  &check;
+                  <Tick size={18} />
                 </span>
                 {entry}
               </li>
             ))}
           </ul>
         </div>
+        </Reveal>
       </div>
     </SectionShell>
   );

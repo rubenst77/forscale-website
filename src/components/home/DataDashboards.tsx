@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { dataDashboards } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
+import { scaleIn, slideFromLeft } from "@/lib/motion/variants";
 import { useCountUp } from "@/lib/motion/useCountUp";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
 import styles from "./DataDashboards.module.css";
@@ -63,9 +64,10 @@ export function DataDashboards() {
       titleLines={[...dataDashboards.titleLines]}
       sub={dataDashboards.sub}
       headingId="data-heading"
+      tone="wash"
     >
       <div className={styles.layout} ref={ref}>
-        <Reveal className={styles.capabilities} as="div">
+        <Reveal className={styles.capabilities} as="div" variants={slideFromLeft}>
           <ul className={styles.capList}>
             {dataDashboards.capabilities.map((cap) => (
               <li key={cap} className={styles.capItem}>
@@ -76,7 +78,7 @@ export function DataDashboards() {
           </ul>
         </Reveal>
 
-        <Reveal className={styles.panelWrap} as="div" delay={0.1}>
+        <Reveal className={styles.panelWrap} as="div" delay={0.1} variants={scaleIn}>
           <div className={styles.panel} aria-hidden>
             <div className={styles.panelHead}>
               <span className={styles.panelTitle}>Company performance</span>

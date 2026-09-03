@@ -50,7 +50,9 @@ export function SiteFooter() {
           <p>{company.country}</p>
         </div>
         <div className={styles.contacts}>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <a href={`mailto:${company.email}`} className={styles.email}>
+            {company.email}
+          </a>
           <a href={company.siteUrl}>{company.siteUrl.replace(/^https?:\/\//, "")}</a>
           <a href={product.url} rel="noopener noreferrer" target="_blank">
             {product.url.replace(/^https?:\/\//, "")}

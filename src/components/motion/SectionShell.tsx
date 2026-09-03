@@ -9,7 +9,7 @@ type SectionShellProps = {
   titleLines: ReactNode[];
   sub?: ReactNode;
   children?: ReactNode;
-  tone?: "light" | "dark" | "coral";
+  tone?: "light" | "dark" | "coral" | "wash" | "coralSolid";
   align?: "left" | "center";
   headingId?: string;
   className?: string;
@@ -38,7 +38,6 @@ export function SectionShell({
         <div className={`${styles.header} ${headerClassName ?? ""}`}>
           {eyebrow ? (
             <Reveal className={styles.eyebrow} as="span">
-              <span className={styles.eyebrowDot} aria-hidden />
               {eyebrow}
             </Reveal>
           ) : null}

@@ -2,21 +2,8 @@
   position: relative;
   padding-block: calc(var(--section-y) * 1.15);
   overflow: hidden;
-  background:
-    radial-gradient(90% 70% at 50% 0%, var(--accent-wash) 0%, transparent 62%),
-    var(--bg);
-}
-
-.section::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -30%;
-  width: min(48rem, 90vw);
-  height: 48rem;
-  transform: translateX(-50%);
-  background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 68%);
-  pointer-events: none;
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 .inner {
@@ -32,12 +19,22 @@
   font-weight: 520;
   letter-spacing: -0.05em;
   line-height: 1.02;
+  color: var(--on-accent);
+}
+
+.titleLine {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  margin-right: 0.28em;
 }
 
 .sub {
   max-width: 42rem;
   margin: 1.5rem auto 0;
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 1.1rem;
   line-height: 1.62;
 }
@@ -58,38 +55,50 @@
   min-height: 58px;
   padding-inline: 1.85rem;
   font-size: 1rem;
-  box-shadow: 0 18px 40px -18px var(--accent);
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    background 160ms ease;
+  color: var(--accent-ink) !important;
+  background: var(--bg-paper) !important;
+  box-shadow: 0 18px 40px -18px rgba(21, 22, 21, 0.35);
 }
 
 .button:hover {
-  box-shadow: 0 24px 52px -20px var(--accent);
+  background: #fff !important;
+  box-shadow: 0 24px 52px -20px rgba(21, 22, 21, 0.4);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding-inline: 1.4rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-btn);
+  color: var(--on-accent);
+  font-size: 0.95rem;
+  font-weight: 520;
+}
+
+.secondary:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .note {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .agenda {
   margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
 }
 
 .agendaLabel {
   display: block;
   margin-bottom: 1.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .agendaList {
@@ -107,14 +116,14 @@
   align-items: center;
   gap: 0.55rem;
   font-size: 0.95rem;
-  color: var(--ink-soft);
+  color: var(--on-accent);
 }
 
 .agendaDot {
   width: 6px;
   height: 6px;
   border-radius: 99px;
-  background: var(--accent);
+  background: var(--on-accent);
 }
 
 @media (max-width: 560px) {

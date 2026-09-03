@@ -191,7 +191,7 @@ export const odoo = {
     },
     {
       question: "Change the expected closing date of these opportunities to September 30.",
-      analysis: "Updating records · 7 opportunities · close date \u2192 Sep 30",
+      analysis: "Updating records · 7 opportunities · close date to Sep 30",
       result: { headline: "7 opportunities updated.", detail: "Pipeline forecast recalculated" },
       action: "executed",
     },

@@ -53,3 +53,51 @@ export const drawPath: Variants = {
     transition: { pathLength: { duration: dur.slow, ease: easeOut }, opacity: { duration: 0.2 } },
   },
 };
+
+export const slideFromLeft: Variants = {
+  hidden: { opacity: 0, x: -36 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: dur.slow, ease: easeOut },
+  },
+};
+
+export const slideFromRight: Variants = {
+  hidden: { opacity: 0, x: 40 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: dur.slow, ease: easeOut },
+  },
+};
+
+export const blurIn: Variants = {
+  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: dur.slow, ease: easeOut },
+  },
+};
+
+export const riseScale: Variants = {
+  hidden: { opacity: 0, y: 28, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: dur.slow, ease: easeOut },
+  },
+};
+
+export const clipScale: Variants = {
+  hidden: { opacity: 0, scale: 0.96, clipPath: "inset(8% 6% 10% 6%)" },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    clipPath: "inset(0% 0% 0% 0%)",
+    transition: { duration: dur.slow, ease: easeOut },
+  },
+};

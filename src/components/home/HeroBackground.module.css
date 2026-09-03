@@ -32,20 +32,17 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      100deg,
-      var(--bg) 0%,
-      var(--bg) 24%,
-      rgba(248, 248, 245, 0.72) 40%,
-      rgba(248, 248, 245, 0.28) 54%,
-      rgba(248, 248, 245, 0) 70%
+    radial-gradient(
+      ellipse 85% 75% at 18% 46%,
+      rgba(232, 103, 74, 0.18) 0%,
+      transparent 68%
     ),
     linear-gradient(
-      180deg,
-      rgba(248, 248, 245, 0.5) 0%,
-      rgba(248, 248, 245, 0) 22%,
-      rgba(248, 248, 245, 0) 82%,
-      rgba(248, 248, 245, 0.4) 100%
+      100deg,
+      rgba(253, 240, 235, 0.28) 0%,
+      rgba(253, 240, 235, 0.12) 26%,
+      rgba(248, 248, 245, 0.04) 48%,
+      transparent 66%
     );
 }
 
@@ -62,12 +59,16 @@
 
   .scrim {
     background:
+      radial-gradient(
+        ellipse 90% 55% at 50% 8%,
+        rgba(232, 103, 74, 0.16) 0%,
+        transparent 58%
+      ),
       linear-gradient(
         180deg,
-        rgba(248, 248, 245, 0.62) 0%,
-        rgba(248, 248, 245, 0.32) 34%,
-        rgba(248, 248, 245, 0.55) 62%,
-        var(--bg) 100%
+        rgba(253, 240, 235, 0.28) 0%,
+        rgba(253, 240, 235, 0.1) 36%,
+        rgba(248, 248, 245, 0.22) 100%
       );
   }
 }

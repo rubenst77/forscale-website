@@ -1,22 +1,71 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { BookingButton } from "@/components/layout/BookingButton";
-import { AnimatedHeadline } from "@/components/motion/AnimatedHeadline";
+import { CONTACT_EMAIL } from "@/config/booking";
 import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { finalCta } from "@/content/home";
+import { fadeUp, riseScale, staggerParent } from "@/lib/motion/variants";
 import styles from "./FinalCta.module.css";
 
-export function FinalCta() {
+function WordHeadline({
+  lines,
+  id,
+}: {
+  lines: readonly string[];
+  id: string;
+}) {
+  const reduce = useReducedMotion();
+
+  if (reduce) {
+    return (
+      <h2 id={id} className={styles.title}>
+        {lines.map((line) => (
+          <span key={line} className={styles.titleLine}>
+            {line}
+          </span>
+        ))}
+      </h2>
+    );
+  }
+
   return (
-    <section className={styles.section} aria-labelledby="cta-heading">
+    <motion.h2
+      id={id}
+      className={styles.title}
+      variants={staggerParent(0.05, 0.06)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.5 }}
+    >
+      {lines.map((line) => (
+        <span key={line} className={styles.titleLine}>
+          {line.split(" ").map((word) => (
+            <motion.span key={`${line}-${word}`} className={styles.word} variants={fadeUp}>
+              {word}
+            </motion.span>
+          ))}
+        </span>
+      ))}
+    </motion.h2>
+  );
+}
+
+export function FinalCta() {
+  const reduce = useReducedMotion();
+
+  return (
+    <motion.section
+      className={styles.section}
+      aria-labelledby="cta-heading"
+      variants={reduce ? undefined : riseScale}
+      initial={reduce ? undefined : "hidden"}
+      whileInView={reduce ? undefined : "visible"}
+      viewport={{ once: true, amount: 0.35 }}
+    >
       <div className={`container ${styles.inner}`}>
-        <AnimatedHeadline
-          as="h2"
-          id="cta-heading"
-          className={styles.title}
-          lines={[...finalCta.titleLines]}
-        />
+        <WordHeadline lines={finalCta.titleLines} id="cta-heading" />
         <Reveal as="p" className={styles.sub} delay={0.1}>
           {finalCta.sub}
         </Reveal>
@@ -24,9 +73,12 @@ export function FinalCta() {
         <Reveal className={styles.ctaWrap} delay={0.18}>
           <MagneticCta className={styles.magnetic}>
             <BookingButton className={styles.button}>
-              {finalCta.primaryCta} &rarr;
+              {finalCta.primaryCta}
             </BookingButton>
           </MagneticCta>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.secondary}>
+            {CONTACT_EMAIL}
+          </a>
           <span className={styles.note}>{finalCta.note}</span>
         </Reveal>
 
@@ -42,6 +94,6 @@ export function FinalCta() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </motion.section>
   );
 }

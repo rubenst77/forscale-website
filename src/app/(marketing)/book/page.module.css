@@ -22,3 +22,19 @@
   gap: 0.75rem;
   margin-top: 2rem;
 }
+
+.emailLine {
+  margin-top: 1.75rem;
+  font-size: 1.05rem;
+}
+
+.email {
+  color: var(--accent-ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.email:hover {
+  color: var(--accent-hover);
+}

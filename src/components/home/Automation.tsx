@@ -53,7 +53,8 @@ export function Automation() {
               initial={false}
               animate={{
                 opacity: activeStep >= i ? 1 : 0.4,
-                y: activeStep === i && activeStep !== 0 ? -4 : 0,
+                y: activeStep === i && activeStep !== 0 ? -6 : 0,
+                rotateX: !reduce && activeStep === i && activeStep !== 0 ? 6 : 0,
               }}
               transition={{ duration: 0.4, ease: ease.out }}
             >

@@ -6,6 +6,7 @@ import { SectionShell } from "@/components/motion/SectionShell";
 import { Reveal } from "@/components/motion/Reveal";
 import { aiIntegration } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
+import { slideFromLeft, slideFromRight, staggerParent } from "@/lib/motion/variants";
 import { useCountUp } from "@/lib/motion/useCountUp";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
 import styles from "./AiIntegration.module.css";
@@ -67,18 +68,26 @@ export function AiIntegration() {
       headingId="ai-heading"
     >
       <div className={styles.layout} ref={ref}>
-        <Reveal className={styles.capabilities} as="div">
-          <ul className={styles.capList}>
-            {aiIntegration.capabilities.map((cap) => (
-              <li key={cap} className={styles.capItem}>
-                <span className={styles.capDot} aria-hidden />
-                {cap}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <motion.ul
+          className={`${styles.capabilities} ${styles.capList}`}
+          variants={reduce ? undefined : staggerParent(0.07)}
+          initial={reduce ? undefined : "hidden"}
+          whileInView={reduce ? undefined : "visible"}
+          viewport={{ once: true, margin: "-12% 0px" }}
+        >
+          {aiIntegration.capabilities.map((cap) => (
+            <motion.li
+              key={cap}
+              className={styles.capItem}
+              variants={reduce ? undefined : slideFromLeft}
+            >
+              <span className={styles.capDot} aria-hidden />
+              {cap}
+            </motion.li>
+          ))}
+        </motion.ul>
 
-        <Reveal className={styles.consoleWrap} as="div" delay={0.1}>
+        <Reveal className={styles.consoleWrap} as="div" delay={0.1} variants={slideFromRight}>
           <div className={styles.console} aria-hidden>
             <div className={styles.consoleBar}>
               <span className={styles.consoleLabel}>Ask your business</span>

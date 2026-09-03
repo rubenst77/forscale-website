@@ -1,5 +1,5 @@
 import { BookingButton } from "@/components/layout/BookingButton";
-import { CONTACT_EMAIL, isExternalBookingUrl } from "@/config/booking";
+import { CONTACT_EMAIL } from "@/config/booking";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 import styles from "./page.module.css";
 
@@ -11,31 +11,24 @@ export const metadata = buildForScalePageMetadata({
 });
 
 export default function BookPage() {
-  const external = isExternalBookingUrl();
-
   return (
     <section className={styles.page}>
       <div className="container">
         <h1>Book a free consultation</h1>
         <p>
-          We will review your current systems, workflows and opportunities — Odoo,
-          the website, the tools around them — and be specific about where AI is
-          actually useful.
+          We will review your current systems, workflows and opportunities. That
+          includes Odoo, the website and the tools around them, and we will be
+          specific about where AI is actually useful.
         </p>
         <div className={styles.actions}>
-          {external ? (
-            <BookingButton>Open scheduler</BookingButton>
-          ) : (
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-book">
-              Email {CONTACT_EMAIL}
-            </a>
-          )}
-          {external ? (
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-outline">
-              Or email {CONTACT_EMAIL}
-            </a>
-          ) : null}
+          <BookingButton>Book a free consultation</BookingButton>
         </div>
+        <p className={styles.emailLine}>
+          Prefer email?{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
       </div>
     </section>
   );

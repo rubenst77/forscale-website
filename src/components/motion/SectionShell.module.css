@@ -8,6 +8,11 @@
   background: var(--bg);
 }
 
+.wash {
+  color: var(--ink);
+  background: var(--accent-wash);
+}
+
 .dark {
   color: var(--on-dark);
   background: var(--dark);
@@ -16,6 +21,11 @@
 .coral {
   color: var(--ink);
   background: var(--accent-wash);
+}
+
+.coralSolid {
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 .header {
@@ -29,27 +39,38 @@
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
+  display: inline-block;
   margin-bottom: 1.15rem;
   color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 0.4rem;
+  background: var(--accent);
 }
 
 .dark .eyebrow {
   color: var(--accent-soft);
 }
 
-.eyebrowDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--accent);
+.dark .eyebrow::after {
+  background: var(--accent-soft);
+}
+
+.coralSolid .eyebrow {
+  color: var(--on-accent);
+}
+
+.coralSolid .eyebrow::after {
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .title {
@@ -74,4 +95,12 @@
 
 .dark .sub {
   color: var(--on-dark-muted);
+}
+
+.coralSolid .title {
+  color: var(--on-accent);
+}
+
+.coralSolid .sub {
+  color: rgba(255, 255, 255, 0.88);
 }

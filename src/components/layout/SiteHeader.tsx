@@ -1,12 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type MouseEvent } from "react";
 import { BookingButton } from "./BookingButton";
-import { headerNav } from "@/content/navigation";
+import { headerNav, type NavLink } from "@/content/navigation";
 import styles from "./SiteHeader.module.css";
 
+function NavItem({
+  item,
+  onClick,
+}: {
+  item: NavLink;
+  onClick?: () => void;
+}) {
+  if (item.external) {
+    return (
+      <a
+        href={item.href}
+        rel="noopener noreferrer"
+        target="_blank"
+        onClick={onClick}
+      >
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={item.href} onClick={onClick}>
+      {item.label}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -44,6 +73,14 @@ export function SiteHeader() {
 
   const close = () => setOpen(false);
 
+  const onLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    close();
+    if (pathname === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <header
@@ -54,16 +91,14 @@ export function SiteHeader() {
         </a>
 
         <div className={`container-wide ${styles.bar}`}>
-          <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={close}>
+          <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={onLogoClick}>
             ForScale
           </Link>
 
           <div className={styles.right}>
             <nav className={styles.desktopNav} aria-label="Primary">
               {headerNav.map((item) => (
-                <Link key={`${item.href}-${item.label}`} href={item.href}>
-                  {item.label}
-                </Link>
+                <NavItem key={`${item.href}-${item.label}`} item={item} />
               ))}
             </nav>
 
@@ -91,9 +126,7 @@ export function SiteHeader() {
       >
         <nav className={`container-wide ${styles.mobileNav}`} aria-label="Mobile">
           {headerNav.map((item) => (
-            <Link key={`${item.href}-${item.label}`} href={item.href} onClick={close}>
-              {item.label}
-            </Link>
+            <NavItem key={`${item.href}-${item.label}`} item={item} onClick={close} />
           ))}
           <BookingButton className={styles.mobileCta}>Book a Meeting</BookingButton>
         </nav>
