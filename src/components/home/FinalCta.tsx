@@ -73,19 +73,23 @@ export function FinalCta() {
     >
       <div className="container">
         <div className={styles.panel}>
-          <WordHeadline lines={finalCta.titleLines} id="cta-heading" />
-          <Reveal as="p" className={styles.sub} delay={0.1}>
-            {finalCta.sub}
-          </Reveal>
+          <div className={styles.panelHeader}>
+            <WordHeadline lines={finalCta.titleLines} id="cta-heading" />
+            <Reveal as="p" className={styles.sub} delay={0.1}>
+              {finalCta.sub}
+            </Reveal>
+          </div>
 
-          <Reveal className={styles.ctaWrap} delay={0.18}>
+          <Reveal className={styles.ctaBlock} delay={0.18}>
             <MagneticCta className={styles.magnetic}>
               <BookingButton>{finalCta.primaryCta}</BookingButton>
             </MagneticCta>
-            <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
-              {CONTACT_EMAIL}
-            </a>
-            <span className={styles.note}>{finalCta.note}</span>
+            <div className={styles.ctaMeta}>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
+                {CONTACT_EMAIL}
+              </a>
+              <span className={styles.note}>{finalCta.note}</span>
+            </div>
           </Reveal>
 
           <Reveal className={styles.agenda} delay={0.24}>
