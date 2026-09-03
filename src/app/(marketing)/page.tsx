@@ -2,6 +2,7 @@ import { AiIntegration } from "@/components/home/AiIntegration";
 import { Automation } from "@/components/home/Automation";
 import { DataDashboards } from "@/components/home/DataDashboards";
 import { Hero } from "@/components/home/Hero";
+import { IntelligentWebsites } from "@/components/home/IntelligentWebsites";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 
@@ -28,6 +29,7 @@ export default function HomePage() {
       <AiIntegration />
       <DataDashboards />
       <Automation />
+      <IntelligentWebsites />
     </>
   );
 }
