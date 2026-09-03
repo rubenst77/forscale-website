@@ -10,19 +10,18 @@ export function Hero() {
       <div className={`container-wide ${styles.content}`}>
         <div className={styles.copy}>
           <h1 id="hero-heading" className={styles.headline}>
-            <span className={styles.line}>Implement AI</span>
-            <span className={styles.line}>in your</span>
+            <span className={styles.line}>AI that works</span>
+            <span className={styles.line}>inside your</span>
             <span className={`${styles.line} ${styles.lineAccent}`}>business.</span>
           </h1>
           <p className={styles.lead}>
-            We implement intelligent systems, smart websites and AI-driven
-            automations that help businesses work better, convert more leads and
-            connect their operations.
+            We build intelligent systems that connect your data, automate work
+            and create better digital experiences for your customers and teams.
           </p>
           <div className={styles.actions}>
             <BookingButton>Book a free consultation</BookingButton>
             <a href="#solutions" className="btn btn-outline">
-              Explore solutions
+              See what we build
             </a>
           </div>
         </div>
