@@ -10,18 +10,14 @@ type Options = {
 
 /**
  * Animates a number from 0 to `target` once `start` becomes true.
- * Respects reduced motion by jumping straight to the target.
+ * Respects reduced motion by returning the target directly.
  */
 export function useCountUp(target: number, { duration = 1.1, start = true }: Options = {}) {
   const reduce = useReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!start) return;
-    if (reduce) {
-      setValue(target);
-      return;
-    }
+    if (reduce || !start) return;
 
     let raf = 0;
     let startTime: number | null = null;
@@ -43,5 +39,5 @@ export function useCountUp(target: number, { duration = 1.1, start = true }: Opt
     return () => cancelAnimationFrame(raf);
   }, [target, duration, start, reduce]);
 
-  return value;
+  return reduce ? target : value;
 }

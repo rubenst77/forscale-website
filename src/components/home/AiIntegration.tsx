@@ -22,20 +22,21 @@ export function AiIntegration() {
   const [typed, setTyped] = useState("");
 
   const current = demo[index];
-  const count = useCountUp(current.count, { start: phase === "result" });
+  const effectivePhase: Phase = reduce ? "result" : phase;
+  const effectiveTyped = reduce ? current.question : typed;
+  const count = useCountUp(current.count, { start: effectivePhase === "result" });
 
   useEffect(() => {
-    if (reduce) {
-      setPhase("result");
-      setTyped(demo[0].question);
-      return;
-    }
-    if (!active) return;
+    if (reduce || !active) return;
 
     const question = current.question;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    setPhase("typing");
-    setTyped("");
+    timers.push(
+      setTimeout(() => {
+        setPhase("typing");
+        setTyped("");
+      }, 0),
+    );
 
     let i = 0;
     const typer = setInterval(() => {
@@ -89,14 +90,14 @@ export function AiIntegration() {
             <div className={styles.prompt}>
               <span className={styles.chevron}>&gt;</span>
               <span className={styles.question}>
-                {typed}
-                {phase === "typing" && !reduce ? <span className={styles.cursor} /> : null}
+                {effectiveTyped}
+                {effectivePhase === "typing" && !reduce ? <span className={styles.cursor} /> : null}
               </span>
             </div>
 
             <div className={styles.stage}>
               <AnimatePresence mode="wait">
-                {phase === "analysing" ? (
+                {effectivePhase === "analysing" ? (
                   <motion.div
                     key="analysing"
                     className={styles.analysing}
@@ -110,7 +111,7 @@ export function AiIntegration() {
                   </motion.div>
                 ) : null}
 
-                {phase === "result" ? (
+                {effectivePhase === "result" ? (
                   <motion.div
                     key={`result-${index}`}
                     className={styles.result}

@@ -27,14 +27,10 @@ export function OdooAI() {
   const current = demos[demoIndex];
 
   useEffect(() => {
-    if (reduce) {
-      setBeat("result");
-      return;
-    }
-    if (!active) return;
+    if (reduce || !active) return;
 
     const timers: ReturnType<typeof setTimeout>[] = [];
-    setBeat("question");
+    timers.push(setTimeout(() => setBeat("question"), 0));
     timers.push(setTimeout(() => setBeat("analysis"), 1000));
     timers.push(setTimeout(() => setBeat("result"), 1000 + 1400));
     timers.push(
@@ -44,7 +40,9 @@ export function OdooAI() {
     return () => timers.forEach(clearTimeout);
   }, [demoIndex, active, reduce]);
 
-  const conceptActive = beat === "question" ? 0 : beat === "analysis" ? 1 : 2;
+  const effectiveBeat: Beat = reduce ? "result" : beat;
+  const conceptActive =
+    effectiveBeat === "question" ? 0 : effectiveBeat === "analysis" ? 1 : 2;
   const executed = current.action === "executed";
   const ticks = executed ? leadingCount(current.result.headline) : 0;
 
@@ -92,7 +90,7 @@ export function OdooAI() {
 
                 <div className={styles.stage}>
                   <AnimatePresence mode="wait">
-                    {beat === "analysis" ? (
+                    {effectiveBeat === "analysis" ? (
                       <motion.div
                         key="analysis"
                         className={styles.analysis}
@@ -110,7 +108,7 @@ export function OdooAI() {
                       </motion.div>
                     ) : null}
 
-                    {beat === "result" ? (
+                    {effectiveBeat === "result" ? (
                       <motion.div
                         key="result"
                         className={styles.result}

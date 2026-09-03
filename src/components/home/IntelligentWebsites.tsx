@@ -16,15 +16,11 @@ export function IntelligentWebsites() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (reduce) {
-      setStep(TOTAL_STEPS);
-      return;
-    }
-    if (!active) return;
+    if (reduce || !active) return;
 
     let timers: ReturnType<typeof setTimeout>[] = [];
     const run = () => {
-      setStep(0);
+      timers.push(setTimeout(() => setStep(0), 0));
       for (let i = 1; i <= TOTAL_STEPS; i += 1) {
         timers.push(setTimeout(() => setStep(i), i * 620));
       }
@@ -39,10 +35,11 @@ export function IntelligentWebsites() {
     };
   }, [active, reduce]);
 
-  const selected = step >= 1;
-  const showForm = step >= 2;
-  const filledFields = showForm ? Math.min(step - 1, websites.form.length) : 0;
-  const logCount = step >= 7 ? Math.min(step - 6, websites.systemLog.length) : 0;
+  const activeStep = reduce ? TOTAL_STEPS : step;
+  const selected = activeStep >= 1;
+  const showForm = activeStep >= 2;
+  const filledFields = showForm ? Math.min(activeStep - 1, websites.form.length) : 0;
+  const logCount = activeStep >= 7 ? Math.min(activeStep - 6, websites.systemLog.length) : 0;
 
   return (
     <SectionShell

@@ -16,33 +16,26 @@ export function Automation() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (reduce) {
-      setStep(flow.length);
-      return;
-    }
-    if (!active) return;
+    if (reduce || !active) return;
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    setStep(0);
-    for (let i = 1; i <= flow.length; i += 1) {
-      timers.push(setTimeout(() => setStep(i), i * 1150));
-    }
-    // hold on the completed state, then restart
-    timers.push(
-      setTimeout(() => setStep(0), (flow.length + 1) * 1150 + 2200),
-    );
-    const loop = setInterval(() => {
-      setStep(0);
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const run = () => {
+      timers.push(setTimeout(() => setStep(0), 0));
       for (let i = 1; i <= flow.length; i += 1) {
         timers.push(setTimeout(() => setStep(i), i * 1150));
       }
-    }, (flow.length + 1) * 1150 + 2600);
+    };
+    run();
+    const loop = setInterval(run, (flow.length + 1) * 1150 + 2600);
 
     return () => {
       timers.forEach(clearTimeout);
+      timers = [];
       clearInterval(loop);
     };
   }, [active, reduce]);
+
+  const activeStep = reduce ? flow.length : step;
 
   return (
     <SectionShell
@@ -56,11 +49,11 @@ export function Automation() {
         {flow.map((module, i) => (
           <Fragment key={module.id}>
             <motion.div
-              className={`${styles.module} ${step >= i + 1 || (step === 0 && i === 0) ? styles.on : ""}`}
+              className={`${styles.module} ${activeStep >= i + 1 || (activeStep === 0 && i === 0) ? styles.on : ""}`}
               initial={false}
               animate={{
-                opacity: step >= i ? 1 : 0.4,
-                y: step === i && step !== 0 ? -4 : 0,
+                opacity: activeStep >= i ? 1 : 0.4,
+                y: activeStep === i && activeStep !== 0 ? -4 : 0,
               }}
               transition={{ duration: 0.4, ease: ease.out }}
             >
@@ -72,12 +65,12 @@ export function Automation() {
             {i < flow.length - 1 ? (
               <div className={styles.connector}>
                 <span className={styles.track} />
-                <span className={`${styles.fill} ${step > i ? styles.fillOn : ""}`} />
+                <span className={`${styles.fill} ${activeStep > i ? styles.fillOn : ""}`} />
                 {!reduce ? (
                   <motion.span
                     className={styles.token}
                     initial={false}
-                    animate={step > i ? { x: "100%", opacity: [0, 1, 1, 0] } : { x: "0%", opacity: 0 }}
+                    animate={activeStep > i ? { x: "100%", opacity: [0, 1, 1, 0] } : { x: "0%", opacity: 0 }}
                     transition={{ duration: 0.55, ease: ease.out }}
                   />
                 ) : null}
