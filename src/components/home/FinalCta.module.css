@@ -1,15 +1,23 @@
 .section {
   position: relative;
-  padding-block: calc(var(--section-y) * 1.15);
+  padding-block: calc(var(--section-y) * 1.1);
   overflow: hidden;
-  color: var(--on-accent);
-  background: var(--accent);
+  color: var(--ink);
+  background: var(--bg);
 }
 
-.inner {
+.panel {
   position: relative;
-  z-index: 1;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 3.5rem);
   text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(253, 240, 235, 0.55) 0%, transparent 58%),
+    var(--bg-paper);
+  box-shadow: 0 28px 70px -40px rgba(21, 22, 21, 0.12);
 }
 
 .title {
@@ -19,11 +27,15 @@
   font-weight: 520;
   letter-spacing: -0.05em;
   line-height: 1.02;
-  color: var(--on-accent);
+  color: var(--ink);
 }
 
 .titleLine {
   display: block;
+}
+
+.titleAccent {
+  color: var(--accent-ink);
 }
 
 .word {
@@ -34,7 +46,7 @@
 .sub {
   max-width: 42rem;
   margin: 1.5rem auto 0;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
   font-size: 1.1rem;
   line-height: 1.62;
 }
@@ -43,7 +55,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
   margin-top: 2.5rem;
 }
 
@@ -51,61 +63,41 @@
   display: inline-flex;
 }
 
-.button {
-  min-height: 58px;
-  padding-inline: 1.85rem;
-  font-size: 1rem;
-  color: var(--accent-ink) !important;
-  background: var(--bg-paper) !important;
-  box-shadow: 0 18px 40px -18px rgba(21, 22, 21, 0.35);
+.email {
+  color: var(--accent-ink);
+  font-size: 1.05rem;
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.button:hover {
-  background: #fff !important;
-  box-shadow: 0 24px 52px -20px rgba(21, 22, 21, 0.4);
-}
-
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 50px;
-  padding-inline: 1.4rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  border-radius: var(--radius-btn);
-  color: var(--on-accent);
-  font-size: 0.95rem;
-  font-weight: 520;
-}
-
-.secondary:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+.email:hover {
+  color: var(--accent-hover);
 }
 
 .note {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
 }
 
 .agenda {
-  margin-top: 3rem;
-  padding-top: 0.5rem;
+  margin-top: 2.75rem;
+  padding-top: 0.25rem;
 }
 
 .agendaLabel {
   display: block;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
 }
 
 .agendaList {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem 1.5rem;
+  gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -114,22 +106,30 @@
 .agendaItem {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-size: 0.95rem;
-  color: var(--on-accent);
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  background: var(--bg-subtle);
 }
 
 .agendaDot {
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 99px;
-  background: var(--on-accent);
+  background: var(--accent);
 }
 
 @media (max-width: 560px) {
+  .panel {
+    padding: 2rem 1.35rem;
+  }
+
   .agendaList {
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
   }
 }

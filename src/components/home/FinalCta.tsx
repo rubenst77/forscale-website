@@ -17,12 +17,16 @@ function WordHeadline({
   id: string;
 }) {
   const reduce = useReducedMotion();
+  const lastLineIndex = lines.length - 1;
 
   if (reduce) {
     return (
       <h2 id={id} className={styles.title}>
-        {lines.map((line) => (
-          <span key={line} className={styles.titleLine}>
+        {lines.map((line, i) => (
+          <span
+            key={line}
+            className={`${styles.titleLine} ${i === lastLineIndex ? styles.titleAccent : ""}`}
+          >
             {line}
           </span>
         ))}
@@ -39,8 +43,11 @@ function WordHeadline({
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
     >
-      {lines.map((line) => (
-        <span key={line} className={styles.titleLine}>
+      {lines.map((line, i) => (
+        <span
+          key={line}
+          className={`${styles.titleLine} ${i === lastLineIndex ? styles.titleAccent : ""}`}
+        >
           {line.split(" ").map((word) => (
             <motion.span key={`${line}-${word}`} className={styles.word} variants={fadeUp}>
               {word}
@@ -64,35 +71,35 @@ export function FinalCta() {
       whileInView={reduce ? undefined : "visible"}
       viewport={{ once: true, amount: 0.35 }}
     >
-      <div className={`container ${styles.inner}`}>
-        <WordHeadline lines={finalCta.titleLines} id="cta-heading" />
-        <Reveal as="p" className={styles.sub} delay={0.1}>
-          {finalCta.sub}
-        </Reveal>
+      <div className="container">
+        <div className={styles.panel}>
+          <WordHeadline lines={finalCta.titleLines} id="cta-heading" />
+          <Reveal as="p" className={styles.sub} delay={0.1}>
+            {finalCta.sub}
+          </Reveal>
 
-        <Reveal className={styles.ctaWrap} delay={0.18}>
-          <MagneticCta className={styles.magnetic}>
-            <BookingButton className={styles.button}>
-              {finalCta.primaryCta}
-            </BookingButton>
-          </MagneticCta>
-          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.secondary}>
-            {CONTACT_EMAIL}
-          </a>
-          <span className={styles.note}>{finalCta.note}</span>
-        </Reveal>
+          <Reveal className={styles.ctaWrap} delay={0.18}>
+            <MagneticCta className={styles.magnetic}>
+              <BookingButton>{finalCta.primaryCta}</BookingButton>
+            </MagneticCta>
+            <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
+              {CONTACT_EMAIL}
+            </a>
+            <span className={styles.note}>{finalCta.note}</span>
+          </Reveal>
 
-        <Reveal className={styles.agenda} delay={0.24}>
-          <span className={styles.agendaLabel}>During the meeting we can look at</span>
-          <ul className={styles.agendaList}>
-            {finalCta.agenda.map((item) => (
-              <li key={item} className={styles.agendaItem}>
-                <span className={styles.agendaDot} aria-hidden />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <Reveal className={styles.agenda} delay={0.24}>
+            <span className={styles.agendaLabel}>During the meeting we can look at</span>
+            <ul className={styles.agendaList}>
+              {finalCta.agenda.map((item) => (
+                <li key={item} className={styles.agendaItem}>
+                  <span className={styles.agendaDot} aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </motion.section>
   );
