@@ -4,8 +4,10 @@ export const FORSCALE_SITE_URL = "https://forscale.ai";
 /** Canonical product domain for XLEAD (blog canonicals, product links). */
 export const XLEAD_SITE_URL = "https://xlead.app";
 
-/** Add LinkedIn / Crunchbase URLs here when profiles are live. */
-export const FORSCALE_SAME_AS: string[] = [XLEAD_SITE_URL];
+/** Official ForScale profiles only (LinkedIn, Crunchbase). Not product URLs. */
+export const FORSCALE_SAME_AS: string[] = [
+  // "https://www.linkedin.com/company/your-page",
+];
 
 export const FORSCALE_LOGO_URL = `${FORSCALE_SITE_URL}/icon.svg`;
 
