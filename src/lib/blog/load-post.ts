@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { buildArticleJsonLd } from "./json-ld";
+import { getBlogCardImage } from "./card-images";
 import { extractNeedsSourceFlags, parseFaqFromMarkdown } from "./parse-faq";
 import { getPostDir, getRegistryPath, postExists } from "./paths";
 import { getArticleEntry, loadRegistry } from "./registry";
@@ -60,6 +61,7 @@ export function getPostJsonLd(slug: string): object | null {
     author,
     site: reg.site,
     faq: post.faq,
+    image: getBlogCardImage(post.registry.slug, post.registry.cluster),
   });
 }
 

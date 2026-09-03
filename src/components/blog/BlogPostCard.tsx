@@ -18,7 +18,7 @@ export function BlogPostCard({ post }: Props) {
         <div className={styles.cardImage}>
           <Image
             src={src}
-            alt=""
+            alt={post.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
             className={styles.cardImagePhoto}

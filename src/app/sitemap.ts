@@ -1,22 +1,32 @@
 import type { MetadataRoute } from "next";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
 import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
+import { getRequestHostname, isXleadHostname } from "@/lib/seo/host";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const hostname = await getRequestHostname();
 
-  const forscalePages: MetadataRoute.Sitemap = [
-    { url: `${FORSCALE_SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${FORSCALE_SITE_URL}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+  if (isXleadHostname(hostname)) {
+    return buildXleadSitemap();
+  }
+
+  return buildForScaleSitemap();
+}
+
+function buildForScaleSitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${FORSCALE_SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${FORSCALE_SITE_URL}/book`, changeFrequency: "monthly", priority: 0.8 },
   ];
+}
 
+function buildXleadSitemap(): MetadataRoute.Sitemap {
   const xleadBlog: MetadataRoute.Sitemap = [
-    { url: `${XLEAD_SITE_URL}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${XLEAD_SITE_URL}/blog`, changeFrequency: "daily", priority: 0.95 },
   ];
 
   const clusters = (loadRegistry().clusters ?? []).map((c) => ({
     url: `${XLEAD_SITE_URL}/blog/cluster/${c.id}`,
-    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.75,
   }));
@@ -28,5 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.slug === "xlead-vs-apollo" ? 0.95 : 0.85,
   }));
 
-  return [...forscalePages, ...xleadBlog, ...clusters, ...posts];
+  return [...xleadBlog, ...clusters, ...posts];
 }

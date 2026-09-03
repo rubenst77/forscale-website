@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
+import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import { buildPublicPageMetadata } from "@/lib/seo/page-metadata";
 import styles from "./blog.module.css";
 
@@ -25,6 +27,21 @@ export default function BlogIndexPage() {
 
   return (
     <main className={styles.pageMain}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "XLEAD blog",
+          url: `${XLEAD_SITE_URL}/blog`,
+          description:
+            "B2B lead data comparisons, Apollo alternatives, and guides on where contact databases get their data.",
+          publisher: {
+            "@type": "Organization",
+            name: "XLEAD by ForScale",
+            url: XLEAD_SITE_URL,
+          },
+        }}
+      />
       <header className={styles.pageHeader}>
         <h1 className={styles.indexTitle}>XLEAD blog</h1>
         <p className={styles.indexLead}>

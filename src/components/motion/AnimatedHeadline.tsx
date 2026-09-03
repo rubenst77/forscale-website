@@ -40,28 +40,22 @@ export function AnimatedHeadline({
   }
 
   return (
-    <motion.span
-      className={className}
-      style={{ display: "block" }}
-      variants={staggerParent(stagger, delayChildren)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-12% 0px" }}
-      // Render as the requested tag while keeping motion on a span-based element
-      role="heading"
-      aria-level={typeof as === "string" && /^h[1-6]$/.test(as) ? Number(as[1]) : undefined}
-      id={id}
-    >
-      {lines.map((line, i) => (
-        <span key={i} className={styles.mask}>
-          <motion.span
-            variants={maskUp}
-            className={`${styles.line} ${lineClassName ?? ""}`}
-          >
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </motion.span>
+    <Tag id={id} className={className}>
+      <motion.span
+        style={{ display: "block" }}
+        variants={staggerParent(stagger, delayChildren)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-12% 0px" }}
+      >
+        {lines.map((line, i) => (
+          <span key={i} className={styles.mask}>
+            <motion.span variants={maskUp} className={`${styles.line} ${lineClassName ?? ""}`}>
+              {line}
+            </motion.span>
+          </span>
+        ))}
+      </motion.span>
+    </Tag>
   );
 }

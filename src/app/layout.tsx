@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
-import { getPostJsonLd } from "@/lib/blog/load-post";
-import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  FORSCALE_SITE_URL,
+} from "@/lib/seo/constants";
 import { buildSiteJsonLd } from "@/lib/seo/site-json-ld";
 import "./globals.css";
 
@@ -21,44 +24,65 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(FORSCALE_SITE_URL),
   title: {
-    default: "ForScale | AI systems for SMEs",
+    default: DEFAULT_TITLE,
     template: "%s",
   },
-  description:
-    "ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs. Practical systems, not generic consulting.",
-  robots: { index: true, follow: true },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: "ForScale",
+  authors: [{ name: "ForScale", url: FORSCALE_SITE_URL }],
+  creator: "ForScale",
+  publisher: "ForScale",
+  category: "technology",
+  keywords: [
+    "ForScale",
+    "AI for SMEs",
+    "Odoo AI",
+    "business automation",
+    "intelligent websites",
+    "data dashboards",
+    "XLEAD",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: FORSCALE_SITE_URL,
+    siteName: "ForScale",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
 };
 
-function getArticleJsonLdFromPath(pathname: string): object | null {
-  const match = pathname.match(/^\/blog\/([^/]+)\/?$/);
-  if (!match || match[1] === "cluster") return null;
-  return getPostJsonLd(match[1]);
-}
+export const viewport: Viewport = {
+  themeColor: "#151615",
+};
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = (await headers()).get("x-pathname") ?? "";
-  const siteJsonLd = buildSiteJsonLd();
-  const articleJsonLd = getArticleJsonLdFromPath(pathname);
-
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
-        />
-        {articleJsonLd ? (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-          />
-        ) : null}
-      </head>
-      <body className={geistSans.className}>{children}</body>
+      <body className={geistSans.className}>
+        <JsonLd data={buildSiteJsonLd()} />
+        {children}
+      </body>
     </html>
   );
 }

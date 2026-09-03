@@ -60,6 +60,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Company",
     links: [
       { href: "/#odoo", label: "Odoo + AI" },
+      { href: "/#faq", label: "FAQ" },
       { href: "/book", label: "Contact" },
       ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
     ],

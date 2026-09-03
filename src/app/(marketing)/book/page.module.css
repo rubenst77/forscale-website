@@ -16,6 +16,18 @@
   color: var(--ink-soft);
 }
 
+.topics {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.topics li + li {
+  margin-top: 0.35rem;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

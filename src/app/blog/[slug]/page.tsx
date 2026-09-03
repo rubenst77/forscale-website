@@ -5,6 +5,7 @@ import { ArticleHero } from "@/components/blog/ArticleHero";
 import { DraftBanner } from "@/components/blog/DraftBanner";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   estimateReadingMinutes,
   stripArticleDisplayPreamble,
@@ -12,6 +13,7 @@ import {
 import {
   getAllSlugs,
   getDefaultCta,
+  getPostJsonLd,
   loadBlogPost,
 } from "@/lib/blog/load-post";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
@@ -62,8 +64,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   const bodyMarkdown = stripArticleDisplayPreamble(post.bodyMarkdown);
   const readingMinutes = estimateReadingMinutes(post.bodyMarkdown);
 
+  const articleJsonLd = getPostJsonLd(slug);
+
   return (
     <article className={styles.articlePage}>
+        {articleJsonLd ? <JsonLd data={articleJsonLd} /> : null}
         <Link href="/blog" className={styles.back}>
           ← All articles
         </Link>

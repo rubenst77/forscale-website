@@ -8,8 +8,9 @@ export function buildArticleJsonLd(params: {
   author: BlogAuthor;
   site: string;
   faq: FaqItem[];
+  image?: string;
 }): object {
-  const { registry, seoTitle, metaDescription, author, site, faq } = params;
+  const { registry, seoTitle, metaDescription, author, site, faq, image } = params;
   const base = site.replace(/\/$/, "") || XLEAD_SITE_URL;
   const url = `${base}/blog/${registry.slug}`;
   const authorId = `${base}#author-${author.name.replace(/\s+/g, "-").toLowerCase()}`;
@@ -69,6 +70,7 @@ export function buildArticleJsonLd(params: {
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       inLanguage: "en",
       keywords: registry.targetKeyword,
+      ...(image ? { image } : {}),
     },
   ];
 

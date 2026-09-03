@@ -3,17 +3,28 @@ import { Automation } from "@/components/home/Automation";
 import { DataDashboards } from "@/components/home/DataDashboards";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
+import { HomeFaq } from "@/components/home/HomeFaq";
 import { IntelligentWebsites } from "@/components/home/IntelligentWebsites";
 import { OdooAI } from "@/components/home/OdooAI";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { XLeadProduct } from "@/components/home/XLeadProduct";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo/constants";
+import { buildWebPageJsonLd } from "@/lib/seo/page-json-ld";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildForScalePageMetadata({
-  title: "ForScale | AI that works inside your business",
-  description:
-    "ForScale builds intelligent systems that connect your data, automate work and create better digital experiences for your customers and teams.",
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   path: "/",
+  keywords: [
+    "ForScale",
+    "AI for SMEs",
+    "Odoo AI integration",
+    "business automation",
+    "intelligent websites",
+    "data dashboards",
+  ],
 });
 
 export default function HomePage() {
@@ -35,7 +46,15 @@ export default function HomePage() {
       <IntelligentWebsites />
       <OdooAI />
       <XLeadProduct />
+      <HomeFaq />
       <FinalCta />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: "/",
+          name: DEFAULT_TITLE,
+          description: DEFAULT_DESCRIPTION,
+        })}
+      />
     </>
   );
 }

@@ -9,7 +9,7 @@ export const company = {
   siteUrl: FORSCALE_SITE_URL,
   tagline: "AI systems for SMEs",
   description:
-    "We integrate AI into Odoo, business workflows and intelligent websites. Practical systems, not generic consulting.",
+    "We integrate AI into Odoo, business workflows and intelligent websites for SMEs. Practical systems, not generic consulting.",
 } as const;
 
 export const product = {

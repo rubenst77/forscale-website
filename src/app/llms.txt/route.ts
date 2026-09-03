@@ -15,6 +15,7 @@ export function GET() {
     "## Primary pages",
     `- [ForScale](${FORSCALE_SITE_URL}): AI systems for SMEs. Odoo, automation, intelligent websites.`,
     `- [Book a consultation](${FORSCALE_SITE_URL}/book): Free consultation to review systems and workflows.`,
+    `- [FAQ](${FORSCALE_SITE_URL}/#faq): What ForScale builds, Odoo vs other stacks, XLEAD, and how consultations work.`,
     `- [XLEAD by ForScale](${XLEAD_SITE_URL}): B2B lead data product. Verified contacts, flat monthly pricing, Excel export.`,
     `- [XLEAD blog](${XLEAD_SITE_URL}/blog): Comparisons, Apollo alternatives, and B2B data sourcing guides.`,
     "",
