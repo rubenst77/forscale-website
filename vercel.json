@@ -2,5 +2,19 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "framework": "nextjs",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.forscale.ai" }],
+      "destination": "https://forscale.ai/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.forscale.ai" }],
+      "destination": "https://forscale.ai/:path*",
+      "statusCode": 308
+    }
+  ]
 }

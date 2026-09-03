@@ -218,3 +218,54 @@ export const finalCta = {
   note: "30-minute meeting · No commitment",
   agenda: ["Your current systems", "Your workflows", "Your data", "Your website", "Your automation opportunities"],
 } as const;
+
+type FaqItem = {
+  question: string;
+  answer: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+export const faq: {
+  eyebrow: string;
+  titleLines: readonly string[];
+  items: FaqItem[];
+} = {
+  eyebrow: "FAQ",
+  titleLines: ["Straight answers", "before we talk."],
+  items: [
+    {
+      question: "What does ForScale build?",
+      answer:
+        "ForScale builds AI systems that work inside your business: Odoo integration, workflow automation, data dashboards and intelligent websites for SMEs. Practical systems, not generic consulting.",
+      href: "/#solutions",
+      linkLabel: "See what we build",
+    },
+    {
+      question: "Do you only work with Odoo?",
+      answer:
+        "No. Odoo is a strong fit when you already use it, but we connect AI to the ERP, CRM, email and internal tools you already have.",
+      href: "/#odoo",
+      linkLabel: "Odoo + AI",
+    },
+    {
+      question: "What is XLEAD?",
+      answer:
+        "XLEAD is ForScale's B2B prospecting platform. It helps teams find companies, identify decision-makers and build structured sales pipelines.",
+      href: "https://xlead.app",
+      linkLabel: "Explore XLEAD",
+    },
+    {
+      question: "Who is ForScale for?",
+      answer:
+        "SMEs that want AI in their operations, not a strategy deck. If you have real systems, data and workflows, we can make them work together.",
+    },
+    {
+      question: "How does a consultation work?",
+      answer:
+        "A 30-minute meeting with no commitment. We look at your current systems, workflows, data and website, then discuss where AI, automation or better data would actually help.",
+      href: "/book",
+      linkLabel: "Book a free consultation",
+    },
+  ],
+} as const;

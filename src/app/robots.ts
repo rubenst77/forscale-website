@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
+import { getCanonicalSiteUrl } from "@/lib/seo/host";
 
 const ALLOWED_BOTS = [
   "*",
@@ -14,14 +14,17 @@ const ALLOWED_BOTS = [
   "anthropic-ai",
 ];
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const siteUrl = await getCanonicalSiteUrl();
+  const host = siteUrl.replace(/^https?:\/\//, "");
+
   return {
     rules: ALLOWED_BOTS.map((userAgent) => ({
       userAgent,
-      allow: "/",
+      allow: ["/", "/llms.txt"],
       disallow: ["/api/", "/app/", "/app"],
     })),
-    sitemap: `${FORSCALE_SITE_URL}/sitemap.xml`,
-    host: FORSCALE_SITE_URL.replace(/^https?:\/\//, ""),
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host,
   };
 }
