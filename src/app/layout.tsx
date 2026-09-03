@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
+  FORSCALE_OG_IMAGE,
   FORSCALE_SITE_URL,
 } from "@/lib/seo/constants";
 import { buildSiteJsonLd } from "@/lib/seo/site-json-ld";
@@ -60,11 +61,13 @@ export const metadata: Metadata = {
     siteName: "ForScale",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    images: [FORSCALE_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    images: [FORSCALE_OG_IMAGE.url],
   },
 };
 

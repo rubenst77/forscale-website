@@ -5,7 +5,7 @@ import { getBlogCardImage } from "./card-images";
 import { extractNeedsSourceFlags, parseFaqFromMarkdown } from "./parse-faq";
 import { getPostDir, getRegistryPath, postExists } from "./paths";
 import { getArticleEntry, loadRegistry } from "./registry";
-import type { BlogAuthor, BlogCta, BlogPostMeta, LoadedBlogPost } from "./types";
+import type { BlogCta, BlogPostMeta, LoadedBlogPost } from "./types";
 
 export function loadPostMeta(slug: string): BlogPostMeta {
   const metaPath = path.join(getPostDir(slug), "meta.json");
@@ -25,13 +25,6 @@ export function loadBlogPost(slug: string): LoadedBlogPost | null {
   const markdown = loadPostMarkdown(slug);
   const { bodyMarkdown, faq } = parseFaqFromMarkdown(markdown);
   const needsSourceFlags = extractNeedsSourceFlags(markdown);
-
-  const reg = loadRegistry();
-  const author: BlogAuthor = meta.author ?? reg.defaults?.author ?? {
-    name: "Ruben Silva",
-    role: "Programming Manager, ForScale",
-    credentials: "Computer Science",
-  };
 
   return {
     registry,

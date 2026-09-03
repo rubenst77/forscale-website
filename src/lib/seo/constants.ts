@@ -11,6 +11,13 @@ export const FORSCALE_LOGO_URL = `${FORSCALE_SITE_URL}/icon.svg`;
 
 export const XLEAD_LOGO_URL = `${XLEAD_SITE_URL}/icon-512.png`;
 
+export const FORSCALE_OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "ForScale — AI that works inside your business",
+} as const;
+
 export const DEFAULT_TITLE = "ForScale | AI that works inside your business";
 
 export const DEFAULT_DESCRIPTION =

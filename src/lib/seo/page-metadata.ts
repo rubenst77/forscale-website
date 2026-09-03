@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "./constants";
+import { FORSCALE_OG_IMAGE, FORSCALE_SITE_URL, XLEAD_SITE_URL } from "./constants";
 
 const googleBot = {
   index: true,
@@ -30,11 +30,13 @@ export function buildForScalePageMetadata(params: {
       siteName: "ForScale",
       title: params.title,
       description: params.description,
+      images: [FORSCALE_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: params.title,
       description: params.description,
+      images: [FORSCALE_OG_IMAGE.url],
     },
   };
 }
