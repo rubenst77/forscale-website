@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { Tick } from "@/components/motion/Tick";
-import { websites } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
 import { clipScale, fadeUp } from "@/lib/motion/variants";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
@@ -15,6 +15,7 @@ const TOTAL_STEPS = 10;
 
 export function IntelligentWebsites() {
   const reduce = useReducedMotion();
+  const { websites, ui } = useSiteCopy();
   const { ref, active } = useInViewActive(0.35);
   const [step, setStep] = useState(0);
 
@@ -46,7 +47,7 @@ export function IntelligentWebsites() {
 
   return (
     <SectionShell
-      demoNotice
+      notice={ui.demoNotice}
       id="websites"
       eyebrow={websites.eyebrow}
       titleLines={[...websites.titleLines]}
@@ -62,14 +63,14 @@ export function IntelligentWebsites() {
         ))}
       </ul>
 
-      <div className={styles.demo} ref={ref} aria-hidden lang="pt-PT">
+      <div className={styles.demo} ref={ref} aria-hidden>
         <Reveal variants={clipScale}>
         <div className={styles.browser}>
           <div className={styles.chrome}>
             <span className={styles.dot} />
             <span className={styles.dot} />
             <span className={styles.dot} />
-            <span className={styles.url}>empresa-demo.example</span>
+            <span className={styles.url}>{websites.url}</span>
           </div>
 
           <div className={styles.viewport}>
@@ -83,7 +84,7 @@ export function IntelligentWebsites() {
                   exit={reduce ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <p className={styles.screenTitle}>Como podemos ajudar?</p>
+                  <p className={styles.screenTitle}>{websites.intentTitle}</p>
                   <div className={styles.options}>
                     {websites.intentOptions.map((option, i) => (
                       <div
@@ -113,7 +114,7 @@ export function IntelligentWebsites() {
                   animate={reduce ? undefined : { opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: ease.out }}
                 >
-                  <p className={styles.screenTitle}>Conte-nos o que precisa.</p>
+                  <p className={styles.screenTitle}>{websites.formTitle}</p>
                   <div className={styles.form}>
                     {websites.form.map((field, i) => (
                       <div key={field.label} className={styles.field}>
@@ -143,14 +144,14 @@ export function IntelligentWebsites() {
 
         <Reveal variants={fadeUp} delay={0.08}>
         <div className={styles.rail}>
-          <span className={styles.railLabel}>Acompanhamento</span>
+          <span className={styles.railLabel}>{websites.railLabel}</span>
           <ul className={styles.log}>
             {websites.systemLog.map((entry, i) => (
               <li
                 key={entry}
                 className={`${styles.logItem} ${i < logCount ? styles.logItemOn : ""}`}
               >
-                <span className={styles.tick} aria-hidden lang="pt-PT">
+                <span className={styles.tick} aria-hidden>
                   <Tick size={18} />
                 </span>
                 {entry}

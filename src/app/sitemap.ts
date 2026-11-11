@@ -7,7 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const forscalePages: MetadataRoute.Sitemap = [
     { url: `${FORSCALE_SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${FORSCALE_SITE_URL}/pt`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${FORSCALE_SITE_URL}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${FORSCALE_SITE_URL}/pt/book`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const xleadBlog: MetadataRoute.Sitemap = [

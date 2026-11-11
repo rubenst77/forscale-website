@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { Reveal } from "@/components/motion/Reveal";
-import { aiIntegration } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
 import { fadeUp, slideFromLeft, staggerParent } from "@/lib/motion/variants";
 import { useCountUp } from "@/lib/motion/useCountUp";
@@ -13,10 +13,10 @@ import styles from "./AiIntegration.module.css";
 
 type Phase = "typing" | "analysing" | "result";
 
-const demo = aiIntegration.demo;
-
 export function AiIntegration() {
   const reduce = useReducedMotion();
+  const { aiIntegration, ui } = useSiteCopy();
+  const demo = aiIntegration.demo;
   const { ref, active } = useInViewActive(0.35);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("typing");
@@ -57,11 +57,11 @@ export function AiIntegration() {
       clearInterval(typer);
       timers.forEach(clearTimeout);
     };
-  }, [index, active, reduce, current.question]);
+  }, [index, active, reduce, current.question, demo.length]);
 
   return (
     <SectionShell
-      demoNotice
+      notice={ui.demoNotice}
       id="ai"
       eyebrow={aiIntegration.eyebrow}
       titleLines={[...aiIntegration.titleLines]}
@@ -89,11 +89,11 @@ export function AiIntegration() {
         </motion.ul>
 
         <Reveal className={styles.consoleWrap} as="div" delay={0.1} variants={fadeUp}>
-          <div className={styles.console} aria-hidden lang="pt-PT">
+          <div className={styles.console} aria-hidden>
             <div className={styles.consoleBar}>
-              <span className={styles.consoleLabel}>Exemplo de consulta</span>
+              <span className={styles.consoleLabel}>{aiIntegration.consoleLabel}</span>
               <span className={styles.consoleLive}>
-                <span className={styles.liveDot} /> demo
+                <span className={styles.liveDot} /> {aiIntegration.live}
               </span>
             </div>
 
@@ -116,7 +116,7 @@ export function AiIntegration() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <span>A preparar o exemplo</span>
+                    <span>{aiIntegration.preparing}</span>
                     <span className={styles.shimmer} />
                   </motion.div>
                 ) : null}

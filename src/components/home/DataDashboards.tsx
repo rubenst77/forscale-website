@@ -3,9 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionShell } from "@/components/motion/SectionShell";
-import { dataDashboards } from "@/content/home";
+import type { SiteCopy } from "@/content/locales";
 import { ease } from "@/lib/motion/tokens";
 import { scaleIn, slideFromLeft } from "@/lib/motion/variants";
 import { useCountUp } from "@/lib/motion/useCountUp";
@@ -17,7 +18,7 @@ const RevenueChart = dynamic(() => import("./RevenueChart"), {
   loading: () => <div className={styles.chartLoading} aria-hidden />,
 });
 
-type Metric = (typeof dataDashboards.metrics)[number];
+type Metric = SiteCopy["dataDashboards"]["metrics"][number];
 
 function formatMetric(value: number, metric: Metric) {
   const prefix = "prefix" in metric ? metric.prefix : "";
@@ -42,6 +43,7 @@ function MetricCard({ metric, active }: { metric: Metric; active: boolean }) {
 
 export function DataDashboards() {
   const reduce = useReducedMotion();
+  const { dataDashboards, ui } = useSiteCopy();
   const { ref, active } = useInViewActive(0.3);
   const [queryIndex, setQueryIndex] = useState(0);
   const queries = dataDashboards.queries;
@@ -59,7 +61,7 @@ export function DataDashboards() {
 
   return (
     <SectionShell
-      demoNotice
+      notice={ui.demoNotice}
       id="data"
       eyebrow={dataDashboards.eyebrow}
       titleLines={[...dataDashboards.titleLines]}
@@ -80,9 +82,9 @@ export function DataDashboards() {
         </Reveal>
 
         <Reveal className={styles.panelWrap} as="div" delay={0.1} variants={scaleIn}>
-          <div className={styles.panel} aria-hidden lang="pt-PT">
+          <div className={styles.panel} aria-hidden>
             <div className={styles.panelHead}>
-              <span className={styles.panelTitle}>Visão da atividade</span>
+              <span className={styles.panelTitle}>{dataDashboards.panelTitle}</span>
               <span className={styles.caption}>{dataDashboards.caption}</span>
             </div>
 
@@ -94,7 +96,7 @@ export function DataDashboards() {
 
             <div className={styles.chartBlock}>
               <div className={styles.chartHead}>
-                <span className={styles.chartLabel}>Faturação por mercado</span>
+                <span className={styles.chartLabel}>{dataDashboards.chartLabel}</span>
                 <span className={styles.yoy}>{dataDashboards.yoy}</span>
               </div>
               <RevenueChart
@@ -106,7 +108,7 @@ export function DataDashboards() {
 
             <div className={styles.ask}>
               <div className={styles.askPrompt}>
-                <span className={styles.askChevron}>Pergunta sobre a amostra</span>
+                <span className={styles.askChevron}>{dataDashboards.askLabel}</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={queryIndex}

@@ -1,4 +1,6 @@
 import { CONTACT_EMAIL } from "@/config/booking";
+import { getCopy } from "@/content/locales";
+import type { Locale } from "@/lib/i18n/paths";
 import {
   FORSCALE_LOGO_URL,
   FORSCALE_SAME_AS,
@@ -6,7 +8,8 @@ import {
   XLEAD_SITE_URL,
 } from "./constants";
 
-export function buildSiteJsonLd(): object {
+export function buildSiteJsonLd(locale: Locale = "en"): object {
+  const copy = getCopy(locale);
   const orgId = `${FORSCALE_SITE_URL}/#organization`;
   const websiteId = `${FORSCALE_SITE_URL}/#website`;
   const productId = `${XLEAD_SITE_URL}/#product`;
@@ -22,8 +25,7 @@ export function buildSiteJsonLd(): object {
       "@type": "ImageObject",
       url: FORSCALE_LOGO_URL,
     },
-    description:
-      "Websites, automações, dashboards e aplicações à medida para empresas em Portugal.",
+    description: copy.meta.organizationDescription,
   };
 
   if (FORSCALE_SAME_AS.length > 0) {
@@ -39,7 +41,7 @@ export function buildSiteJsonLd(): object {
         "@id": websiteId,
         name: "ForScale",
         url: FORSCALE_SITE_URL,
-        inLanguage: "pt-PT",
+        inLanguage: copy.htmlLang,
         publisher: { "@id": orgId },
       },
       {

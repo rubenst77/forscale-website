@@ -2,16 +2,16 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useEffect, useState } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { SectionShell } from "@/components/motion/SectionShell";
-import { automation } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
 import styles from "./Automation.module.css";
 
-const flow = automation.flow;
-
 export function Automation() {
   const reduce = useReducedMotion();
+  const { automation, ui } = useSiteCopy();
+  const flow = automation.flow;
   const { ref, active } = useInViewActive(0.35);
   const [step, setStep] = useState(0);
 
@@ -33,13 +33,13 @@ export function Automation() {
       timers = [];
       clearInterval(loop);
     };
-  }, [active, reduce]);
+  }, [active, reduce, flow.length]);
 
   const activeStep = reduce ? flow.length : step;
 
   return (
     <SectionShell
-      demoNotice
+      notice={ui.demoNotice}
       id="automation"
       eyebrow={automation.eyebrow}
       titleLines={[...automation.titleLines]}
@@ -83,7 +83,7 @@ export function Automation() {
       </div>
 
       <div className={styles.integrations}>
-        <span className={styles.integrationsLabel}>Integrações a avaliar conforme o seu sistema</span>
+        <span className={styles.integrationsLabel}>{automation.integrationsLabel}</span>
         <div className={`${styles.marquee} ${reduce ? styles.marqueeStatic : ""}`}>
           <div className={styles.marqueeTrack}>
             {[...automation.integrations, ...automation.integrations].map((name, i) => (

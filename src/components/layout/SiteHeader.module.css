@@ -89,6 +89,23 @@
   flex-shrink: 0;
 }
 
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+}
+
+.lang a {
+  color: var(--muted);
+}
+
+.langOn {
+  color: var(--accent-ink) !important;
+}
+
 .menuBtn {
   display: none;
   width: 44px;

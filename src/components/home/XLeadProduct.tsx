@@ -1,16 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionShell } from "@/components/motion/SectionShell";
-import { xlead } from "@/content/home";
 import { fadeUp, slideFromLeft, staggerParent } from "@/lib/motion/variants";
 import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import styles from "./XLeadProduct.module.css";
 
 export function XLeadProduct() {
   const reduce = useReducedMotion();
+  const { xlead } = useSiteCopy();
 
   return (
     <SectionShell
@@ -68,11 +70,31 @@ export function XLeadProduct() {
           </Reveal>
         </div>
 
-        <Reveal className={styles.reserved} delay={0.15} variants={fadeUp}>
-          <div className={styles.reservedInner} aria-hidden>
-            <span className={styles.wordmark}>XLead</span>
-            <span className={styles.byline}>by ForScale</span>
-          </div>
+        <Reveal className={styles.shot} delay={0.15} variants={fadeUp}>
+          <a
+            href={XLEAD_SITE_URL}
+            className={styles.shotLink}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span className={styles.chrome}>
+              <span className={styles.dots} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className={styles.chromeUrl}>xlead.app</span>
+            </span>
+            <span className={styles.viewport}>
+              <Image
+                src="/xlead-product.webp"
+                alt={xlead.imageAlt}
+                fill
+                sizes="(max-width: 900px) 100vw, 46rem"
+                className={styles.shotImage}
+              />
+            </span>
+          </a>
         </Reveal>
       </div>
     </SectionShell>

@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { Tick } from "@/components/motion/Tick";
-import { odoo } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
 import { blurIn } from "@/lib/motion/variants";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
@@ -13,9 +13,6 @@ import styles from "./OdooAI.module.css";
 
 type Beat = "question" | "analysis" | "result";
 
-const demos = odoo.demos;
-const CONCEPT = ["Ask", "Analyse", "Act"] as const;
-
 function leadingCount(text: string): number {
   const match = text.match(/^\d+/);
   return match ? Math.min(Number(match[0]), 8) : 0;
@@ -23,6 +20,8 @@ function leadingCount(text: string): number {
 
 export function OdooAI() {
   const reduce = useReducedMotion();
+  const { odoo, ui } = useSiteCopy();
+  const demos = odoo.demos;
   const { ref, active } = useInViewActive(0.35);
   const [demoIndex, setDemoIndex] = useState(0);
   const [beat, setBeat] = useState<Beat>("question");
@@ -41,7 +40,7 @@ export function OdooAI() {
     );
 
     return () => timers.forEach(clearTimeout);
-  }, [demoIndex, active, reduce]);
+  }, [demoIndex, active, reduce, demos.length]);
 
   const effectiveBeat: Beat = reduce ? "result" : beat;
   const conceptActive =
@@ -51,7 +50,7 @@ export function OdooAI() {
 
   return (
     <SectionShell
-      demoNotice
+      notice={ui.demoNotice}
       id="odoo"
       eyebrow={odoo.eyebrow}
       titleLines={[...odoo.titleLines]}
@@ -61,7 +60,7 @@ export function OdooAI() {
     >
       <Reveal className={styles.panelWrap} variants={blurIn}>
       <div ref={ref}>
-        <div className={styles.panel} aria-hidden lang="en">
+        <div className={styles.panel} aria-hidden>
           <div className={styles.bar}>
             <span className={styles.brand}>
               <span className={styles.brandMark} />
@@ -69,7 +68,7 @@ export function OdooAI() {
               <span className={styles.brandTag}>AI</span>
             </span>
             <span className={styles.concept}>
-              {CONCEPT.map((word, i) => (
+              {odoo.concept.map((word, i) => (
                 <span
                   key={word}
                   className={`${styles.conceptWord} ${i === conceptActive ? styles.conceptOn : ""}`}
