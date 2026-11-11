@@ -39,13 +39,14 @@ export function Automation() {
 
   return (
     <SectionShell
+      demoNotice
       id="automation"
       eyebrow={automation.eyebrow}
       titleLines={[...automation.titleLines]}
       sub={automation.sub}
       headingId="automation-heading"
     >
-      <div className={styles.flow} ref={ref} aria-hidden>
+      <div className={styles.flow} ref={ref} aria-hidden lang="pt-PT">
         {flow.map((module, i) => (
           <Fragment key={module.id}>
             <motion.div
@@ -82,7 +83,7 @@ export function Automation() {
       </div>
 
       <div className={styles.integrations}>
-        <span className={styles.integrationsLabel}>We adapt to your stack</span>
+        <span className={styles.integrationsLabel}>Integrações a avaliar conforme o seu sistema</span>
         <div className={`${styles.marquee} ${reduce ? styles.marqueeStatic : ""}`}>
           <div className={styles.marqueeTrack}>
             {[...automation.integrations, ...automation.integrations].map((name, i) => (

@@ -15,7 +15,7 @@ export function buildForScalePageMetadata(params: {
     robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: "pt_PT",
       url: canonical,
       siteName: "ForScale",
       title: params.title,

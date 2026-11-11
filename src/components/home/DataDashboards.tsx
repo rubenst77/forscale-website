@@ -59,6 +59,7 @@ export function DataDashboards() {
 
   return (
     <SectionShell
+      demoNotice
       id="data"
       eyebrow={dataDashboards.eyebrow}
       titleLines={[...dataDashboards.titleLines]}
@@ -79,9 +80,9 @@ export function DataDashboards() {
         </Reveal>
 
         <Reveal className={styles.panelWrap} as="div" delay={0.1} variants={scaleIn}>
-          <div className={styles.panel} aria-hidden>
+          <div className={styles.panel} aria-hidden lang="pt-PT">
             <div className={styles.panelHead}>
-              <span className={styles.panelTitle}>Company performance</span>
+              <span className={styles.panelTitle}>Visão da atividade</span>
               <span className={styles.caption}>{dataDashboards.caption}</span>
             </div>
 
@@ -93,7 +94,7 @@ export function DataDashboards() {
 
             <div className={styles.chartBlock}>
               <div className={styles.chartHead}>
-                <span className={styles.chartLabel}>Revenue by market</span>
+                <span className={styles.chartLabel}>Faturação por mercado</span>
                 <span className={styles.yoy}>{dataDashboards.yoy}</span>
               </div>
               <RevenueChart
@@ -105,7 +106,7 @@ export function DataDashboards() {
 
             <div className={styles.ask}>
               <div className={styles.askPrompt}>
-                <span className={styles.askChevron}>Ask your data</span>
+                <span className={styles.askChevron}>Pergunta sobre a amostra</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={queryIndex}

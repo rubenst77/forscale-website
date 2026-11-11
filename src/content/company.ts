@@ -7,9 +7,9 @@ export const company = {
   country: "Portugal",
   email: CONTACT_EMAIL,
   siteUrl: FORSCALE_SITE_URL,
-  tagline: "AI systems for SMEs",
+  tagline: "Soluções digitais para empresas em Portugal",
   description:
-    "We integrate AI into Odoo, business workflows and intelligent websites. Practical systems, not generic consulting.",
+    "Websites, automações, dashboards e aplicações à medida para facilitar o trabalho da sua equipa.",
 } as const;
 
 export const product = {

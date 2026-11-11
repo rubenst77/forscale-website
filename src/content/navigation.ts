@@ -11,57 +11,59 @@ export type NavLink = {
 export const solutionLinks: NavLink[] = [
   {
     href: "/#ai",
-    label: "AI Integration",
-    description: "AI connected to the software and data you already use.",
+    label: "Integrações e aplicações",
+    description: "Ferramentas e informação ajustadas ao seu processo.",
   },
   {
     href: "/#data",
-    label: "Data & Dashboards",
-    description: "Structured data and dashboards built around your business.",
+    label: "Dados e dashboards",
+    description: "Indicadores com fontes e regras de atualização claras.",
   },
   {
     href: "/#automation",
-    label: "Automation",
-    description: "Connect systems and automate repetitive processes.",
+    label: "Automação de processos",
+    description: "Ligar etapas repetitivas com exceções identificadas.",
   },
   {
     href: "/#websites",
-    label: "Intelligent Websites",
-    description: "Sites that qualify visitors and connect to the business.",
+    label: "Websites e contacto",
+    description: "Informação e percurso de pedido adequados ao negócio.",
   },
 ];
 
 export const primaryNav: NavLink[] = [
   { href: "/#odoo", label: "Odoo + AI" },
   { href: product.url, label: "XLead", external: true },
-  { href: "/blog", label: "Blog" },
-  ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
+  { href: "/blog", label: "Blog XLead" },
+  ...(hasCaseStudies() ? [{ href: "/work", label: "Projetos" }] : []),
 ];
 
 export const headerNav: NavLink[] = [
-  { href: "/#solutions", label: "Solutions" },
-  ...primaryNav,
+  { href: "/#solutions", label: "Serviços" },
+  { href: "/#demonstracoes", label: "Exemplos" },
+  { href: "/#como-trabalhamos", label: "Como trabalhamos" },
+  { href: product.url, label: "XLead", external: true },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
-    title: "Solutions",
-    links: [{ href: "/#solutions", label: "Overview" }, ...solutionLinks],
+    title: "Soluções",
+    links: [{ href: "/#solutions", label: "Visão geral" }, ...solutionLinks],
   },
   {
-    title: "Product",
+    title: "Produto",
     links: [
       { href: "/#xlead", label: "XLead by ForScale" },
-      { href: product.url, label: "Open XLead", external: true },
-      { href: "/blog", label: "Blog" },
+      { href: product.url, label: "Abrir XLead", external: true },
+      { href: "/blog", label: "Blog XLead" },
     ],
   },
   {
-    title: "Company",
+    title: "Empresa",
     links: [
       { href: "/#odoo", label: "Odoo + AI" },
-      { href: "/book", label: "Contact" },
-      ...(hasCaseStudies() ? [{ href: "/work", label: "Work" }] : []),
+      { href: "/book", label: "Contacto" },
+      ...(hasCaseStudies() ? [{ href: "/work", label: "Projetos" }] : []),
     ],
   },
 ];

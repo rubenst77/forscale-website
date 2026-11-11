@@ -2,17 +2,19 @@ import { AiIntegration } from "@/components/home/AiIntegration";
 import { Automation } from "@/components/home/Automation";
 import { DataDashboards } from "@/components/home/DataDashboards";
 import { FinalCta } from "@/components/home/FinalCta";
+import { ProcessDemos } from "@/components/home/ProcessDemos";
 import { Hero } from "@/components/home/Hero";
 import { IntelligentWebsites } from "@/components/home/IntelligentWebsites";
 import { OdooAI } from "@/components/home/OdooAI";
 import { WhatWeBuild } from "@/components/home/WhatWeBuild";
 import { XLeadProduct } from "@/components/home/XLeadProduct";
+import { WorkingTogether } from "@/components/home/WorkingTogether";
 import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildForScalePageMetadata({
-  title: "ForScale | AI that works inside your business",
+  title: "ForScale | Automação, websites e dashboards",
   description:
-    "ForScale builds intelligent systems that connect your data, automate work and create better digital experiences for your customers and teams.",
+    "Websites, automações, dashboards e aplicações à medida para empresas em Portugal. Conte-nos o processo que quer melhorar.",
   path: "/",
 });
 
@@ -29,12 +31,14 @@ export default function HomePage() {
       />
       <Hero />
       <WhatWeBuild />
+      <ProcessDemos />
       <AiIntegration />
       <DataDashboards />
       <Automation />
       <IntelligentWebsites />
-      <OdooAI />
-      <XLeadProduct />
+      <div lang="en"><OdooAI /></div>
+      <div lang="en"><XLeadProduct /></div>
+      <WorkingTogether />
       <FinalCta />
     </>
   );

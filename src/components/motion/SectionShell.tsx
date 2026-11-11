@@ -14,6 +14,7 @@ type SectionShellProps = {
   headingId?: string;
   className?: string;
   headerClassName?: string;
+  demoNotice?: boolean;
 };
 
 export function SectionShell({
@@ -27,6 +28,7 @@ export function SectionShell({
   headingId,
   className,
   headerClassName,
+  demoNotice = false,
 }: SectionShellProps) {
   return (
     <section
@@ -53,6 +55,7 @@ export function SectionShell({
             </Reveal>
           ) : null}
         </div>
+        {demoNotice ? <p className="demo-notice" lang="pt-PT">Exemplo ilustrativo com dados fictícios. Não representa um cliente ou um resultado medido.</p> : null}
         {children}
       </div>
     </section>

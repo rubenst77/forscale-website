@@ -5,7 +5,7 @@ import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionShell } from "@/components/motion/SectionShell";
 import { xlead } from "@/content/home";
-import { slideFromLeft, slideFromRight, staggerParent } from "@/lib/motion/variants";
+import { fadeUp, slideFromLeft, staggerParent } from "@/lib/motion/variants";
 import { XLEAD_SITE_URL } from "@/lib/seo/constants";
 import styles from "./XLeadProduct.module.css";
 
@@ -68,7 +68,7 @@ export function XLeadProduct() {
           </Reveal>
         </div>
 
-        <Reveal className={styles.reserved} delay={0.15} variants={slideFromRight}>
+        <Reveal className={styles.reserved} delay={0.15} variants={fadeUp}>
           <div className={styles.reservedInner} aria-hidden>
             <span className={styles.wordmark}>XLead</span>
             <span className={styles.byline}>by ForScale</span>

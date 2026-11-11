@@ -1,0 +1,12 @@
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; list-style:none; margin:2.5rem 0 0; padding:0; }
+.steps li { min-width:0; }
+.number { color:var(--accent-ink); font-size:.875rem; font-weight:600; }
+.steps h3 { font-size:1.3rem; line-height:1.25; margin:.7rem 0; letter-spacing:-.025em; }
+.steps p,.faq p { color:var(--ink-soft); line-height:1.65; }
+.faq { max-width:48rem; margin-top:3.5rem; }
+.faq h3 { font-size:1.3rem; margin-bottom:1rem; }
+.faq details { border-top:1px solid var(--line); }
+.faq details:last-child { border-bottom:1px solid var(--line); }
+.faq summary { cursor:pointer; padding:1.1rem .25rem; font-weight:550; }
+.faq p { padding:0 .25rem 1.2rem; }
+@media(max-width:760px) { .steps { grid-template-columns:1fr; gap:1.75rem; } }

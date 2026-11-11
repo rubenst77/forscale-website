@@ -21,11 +21,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(FORSCALE_SITE_URL),
   title: {
-    default: "ForScale | AI systems for SMEs",
+    default: "ForScale | Soluções digitais para empresas",
     template: "%s",
   },
   description:
-    "ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs. Practical systems, not generic consulting.",
+    "Websites, automações, dashboards e aplicações à medida para empresas em Portugal.",
   robots: { index: true, follow: true },
 };
 
@@ -45,7 +45,7 @@ export default async function RootLayout({
   const articleJsonLd = getArticleJsonLdFromPath(pathname);
 
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="pt-PT" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -7,7 +7,7 @@ export default function BlogLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={styles.shell} data-blog-shell>
+    <div className={styles.shell} data-blog-shell lang="en">
       <header className={styles.siteHeader}>
         <div className={styles.headerInner}>
           <Link href="https://xlead.app" className={styles.brand}>

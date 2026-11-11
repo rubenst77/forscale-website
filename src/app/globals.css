@@ -40,7 +40,7 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   color: var(--ink);
   font-family: var(--font-sans);
@@ -122,6 +122,14 @@ p {
   font-family: var(--font-mono);
 }
 
+.demo-notice {
+  margin-top: 1.5rem;
+  padding: .85rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: .875rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -147,12 +155,17 @@ p {
 
 .btn-book {
   color: var(--on-accent);
-  background: var(--accent);
+  background: var(--accent-ink);
 }
 
 .btn-book:hover {
   color: var(--on-accent);
-  background: var(--accent-hover);
+  background: #90311e;
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
 }
 
 .btn-outline {

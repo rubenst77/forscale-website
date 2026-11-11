@@ -51,6 +51,7 @@ export function OdooAI() {
 
   return (
     <SectionShell
+      demoNotice
       id="odoo"
       eyebrow={odoo.eyebrow}
       titleLines={[...odoo.titleLines]}
@@ -60,7 +61,7 @@ export function OdooAI() {
     >
       <Reveal className={styles.panelWrap} variants={blurIn}>
       <div ref={ref}>
-        <div className={styles.panel} aria-hidden>
+        <div className={styles.panel} aria-hidden lang="en">
           <div className={styles.bar}>
             <span className={styles.brand}>
               <span className={styles.brandMark} />

@@ -23,7 +23,7 @@ export function buildSiteJsonLd(): object {
       url: FORSCALE_LOGO_URL,
     },
     description:
-      "ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs.",
+      "Websites, automações, dashboards e aplicações à medida para empresas em Portugal.",
   };
 
   if (FORSCALE_SAME_AS.length > 0) {
@@ -39,7 +39,7 @@ export function buildSiteJsonLd(): object {
         "@id": websiteId,
         name: "ForScale",
         url: FORSCALE_SITE_URL,
-        inLanguage: "en",
+        inLanguage: "pt-PT",
         publisher: { "@id": orgId },
       },
       {

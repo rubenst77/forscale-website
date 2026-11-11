@@ -6,7 +6,7 @@ import { SectionShell } from "@/components/motion/SectionShell";
 import { Reveal } from "@/components/motion/Reveal";
 import { aiIntegration } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
-import { slideFromLeft, slideFromRight, staggerParent } from "@/lib/motion/variants";
+import { fadeUp, slideFromLeft, staggerParent } from "@/lib/motion/variants";
 import { useCountUp } from "@/lib/motion/useCountUp";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
 import styles from "./AiIntegration.module.css";
@@ -61,6 +61,7 @@ export function AiIntegration() {
 
   return (
     <SectionShell
+      demoNotice
       id="ai"
       eyebrow={aiIntegration.eyebrow}
       titleLines={[...aiIntegration.titleLines]}
@@ -87,12 +88,12 @@ export function AiIntegration() {
           ))}
         </motion.ul>
 
-        <Reveal className={styles.consoleWrap} as="div" delay={0.1} variants={slideFromRight}>
-          <div className={styles.console} aria-hidden>
+        <Reveal className={styles.consoleWrap} as="div" delay={0.1} variants={fadeUp}>
+          <div className={styles.console} aria-hidden lang="pt-PT">
             <div className={styles.consoleBar}>
-              <span className={styles.consoleLabel}>Ask your business</span>
+              <span className={styles.consoleLabel}>Exemplo de consulta</span>
               <span className={styles.consoleLive}>
-                <span className={styles.liveDot} /> live
+                <span className={styles.liveDot} /> demo
               </span>
             </div>
 
@@ -115,7 +116,7 @@ export function AiIntegration() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <span>AI analysing</span>
+                    <span>A preparar o exemplo</span>
                     <span className={styles.shimmer} />
                   </motion.div>
                 ) : null}

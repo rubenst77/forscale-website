@@ -6,7 +6,7 @@ import { SectionShell } from "@/components/motion/SectionShell";
 import { Tick } from "@/components/motion/Tick";
 import { websites } from "@/content/home";
 import { ease } from "@/lib/motion/tokens";
-import { clipScale, slideFromRight } from "@/lib/motion/variants";
+import { clipScale, fadeUp } from "@/lib/motion/variants";
 import { useInViewActive } from "@/lib/motion/useInViewActive";
 import { Reveal } from "@/components/motion/Reveal";
 import styles from "./IntelligentWebsites.module.css";
@@ -46,6 +46,7 @@ export function IntelligentWebsites() {
 
   return (
     <SectionShell
+      demoNotice
       id="websites"
       eyebrow={websites.eyebrow}
       titleLines={[...websites.titleLines]}
@@ -61,14 +62,14 @@ export function IntelligentWebsites() {
         ))}
       </ul>
 
-      <div className={styles.demo} ref={ref} aria-hidden>
+      <div className={styles.demo} ref={ref} aria-hidden lang="pt-PT">
         <Reveal variants={clipScale}>
         <div className={styles.browser}>
           <div className={styles.chrome}>
             <span className={styles.dot} />
             <span className={styles.dot} />
             <span className={styles.dot} />
-            <span className={styles.url}>yoursite.com</span>
+            <span className={styles.url}>empresa-demo.example</span>
           </div>
 
           <div className={styles.viewport}>
@@ -82,7 +83,7 @@ export function IntelligentWebsites() {
                   exit={reduce ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <p className={styles.screenTitle}>What are you looking for?</p>
+                  <p className={styles.screenTitle}>Como podemos ajudar?</p>
                   <div className={styles.options}>
                     {websites.intentOptions.map((option, i) => (
                       <div
@@ -112,7 +113,7 @@ export function IntelligentWebsites() {
                   animate={reduce ? undefined : { opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: ease.out }}
                 >
-                  <p className={styles.screenTitle}>Tell us about your project.</p>
+                  <p className={styles.screenTitle}>Conte-nos o que precisa.</p>
                   <div className={styles.form}>
                     {websites.form.map((field, i) => (
                       <div key={field.label} className={styles.field}>
@@ -140,16 +141,16 @@ export function IntelligentWebsites() {
         </div>
         </Reveal>
 
-        <Reveal variants={slideFromRight} delay={0.08}>
+        <Reveal variants={fadeUp} delay={0.08}>
         <div className={styles.rail}>
-          <span className={styles.railLabel}>System</span>
+          <span className={styles.railLabel}>Acompanhamento</span>
           <ul className={styles.log}>
             {websites.systemLog.map((entry, i) => (
               <li
                 key={entry}
                 className={`${styles.logItem} ${i < logCount ? styles.logItemOn : ""}`}
               >
-                <span className={styles.tick} aria-hidden>
+                <span className={styles.tick} aria-hidden lang="pt-PT">
                   <Tick size={18} />
                 </span>
                 {entry}

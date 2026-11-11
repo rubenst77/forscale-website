@@ -8,6 +8,7 @@ type Props = {
   variant?: Variant;
   size?: "md" | "sm";
   className?: string;
+  href?: string;
 };
 
 export function BookingButton({
@@ -15,21 +16,22 @@ export function BookingButton({
   variant = "book",
   size = "md",
   className,
+  href = BOOKING_URL,
 }: Props) {
   const classes = ["btn", `btn-${variant}`, size === "sm" ? "btn-sm" : "", className]
     .filter(Boolean)
     .join(" ");
 
-  if (isExternalBookingUrl(BOOKING_URL)) {
+  if (isExternalBookingUrl(href)) {
     return (
-      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={BOOKING_URL} className={classes}>
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );

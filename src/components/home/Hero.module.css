@@ -3,7 +3,7 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 90svh;
+  min-height: 82svh;
   margin-top: calc(-1 * var(--header-height));
   padding-block: calc(var(--header-height) + 1rem) 2rem;
   overflow: hidden;
@@ -14,7 +14,7 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  min-height: calc(90svh - var(--header-height) - 3rem);
+  min-height: calc(82svh - var(--header-height) - 3rem);
   transform: translateY(-1.5%);
 }
 
@@ -34,11 +34,22 @@
 .line {
   display: block;
   color: var(--ink);
-  font-size: clamp(3rem, 5.6vw, 4.9rem);
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
   font-weight: 560;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: lineIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contactNote {
+  max-width: 33rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.contactNote a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
 
 .line:nth-child(1) {
@@ -61,9 +72,6 @@
   color: var(--ink-soft);
   font-size: 1.15rem;
   line-height: 1.65;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
 }
 
 .actions {
@@ -71,9 +79,6 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2.25rem;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
 }
 
 .actions :global(.btn) {
@@ -121,7 +126,7 @@
   }
 
   .line {
-    font-size: clamp(2.6rem, 10vw, 3.6rem);
+    font-size: clamp(2.25rem, 8.2vw, 3.25rem);
   }
 
   .lead {

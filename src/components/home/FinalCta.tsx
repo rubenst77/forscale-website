@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/config/booking";
 import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { finalCta } from "@/content/home";
-import { fadeUp, riseScale, staggerParent } from "@/lib/motion/variants";
+import { riseScale } from "@/lib/motion/variants";
 import styles from "./FinalCta.module.css";
 
 function WordHeadline({
@@ -16,46 +16,18 @@ function WordHeadline({
   lines: readonly string[];
   id: string;
 }) {
-  const reduce = useReducedMotion();
   const lastLineIndex = lines.length - 1;
-
-  if (reduce) {
-    return (
-      <h2 id={id} className={styles.title}>
-        {lines.map((line, i) => (
-          <span
-            key={line}
-            className={`${styles.titleLine} ${i === lastLineIndex ? styles.titleAccent : ""}`}
-          >
-            {line}
-          </span>
-        ))}
-      </h2>
-    );
-  }
-
   return (
-    <motion.h2
-      id={id}
-      className={styles.title}
-      variants={staggerParent(0.05, 0.06)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-    >
+    <h2 id={id} className={styles.title}>
       {lines.map((line, i) => (
         <span
           key={line}
           className={`${styles.titleLine} ${i === lastLineIndex ? styles.titleAccent : ""}`}
         >
-          {line.split(" ").map((word) => (
-            <motion.span key={`${line}-${word}`} className={styles.word} variants={fadeUp}>
-              {word}
-            </motion.span>
-          ))}
+          {line}{" "}
         </span>
       ))}
-    </motion.h2>
+    </h2>
   );
 }
 
@@ -82,7 +54,7 @@ export function FinalCta() {
 
           <Reveal className={styles.ctaBlock} delay={0.18}>
             <MagneticCta className={styles.magnetic}>
-              <BookingButton>{finalCta.primaryCta}</BookingButton>
+              <BookingButton href="/book">{finalCta.primaryCta}</BookingButton>
             </MagneticCta>
             <div className={styles.ctaMeta}>
               <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
@@ -93,7 +65,7 @@ export function FinalCta() {
           </Reveal>
 
           <Reveal className={styles.agenda} delay={0.24}>
-            <span className={styles.agendaLabel}>During the meeting we can look at</span>
+            <span className={styles.agendaLabel}>Na conversa podemos olhar para</span>
             <ul className={styles.agendaList}>
               {finalCta.agenda.map((item) => (
                 <li key={item} className={styles.agendaItem}>

@@ -87,23 +87,23 @@ export function SiteHeader() {
         className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.menuOpen : ""}`}
       >
         <a href="#main" className="skip-link">
-          Skip to content
+          Saltar para o conteúdo
         </a>
 
         <div className={`container-wide ${styles.bar}`}>
-          <Link href="/" className={styles.logo} aria-label="ForScale home" onClick={onLogoClick}>
+          <Link href="/" className={styles.logo} aria-label="Página inicial ForScale" onClick={onLogoClick}>
             ForScale
           </Link>
 
           <div className={styles.right}>
-            <nav className={styles.desktopNav} aria-label="Primary">
+            <nav className={styles.desktopNav} aria-label="Principal">
               {headerNav.map((item) => (
                 <NavItem key={`${item.href}-${item.label}`} item={item} />
               ))}
             </nav>
 
             <div className={styles.actions}>
-              <BookingButton size="sm">Book a Meeting</BookingButton>
+              <BookingButton size="sm" href="/book">Falar connosco</BookingButton>
               <button
                 type="button"
                 className={styles.menuBtn}
@@ -111,7 +111,7 @@ export function SiteHeader() {
                 aria-controls="mobile-nav"
                 onClick={() => setOpen((value) => !value)}
               >
-                <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+                <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
                 <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
               </button>
             </div>
@@ -124,11 +124,11 @@ export function SiteHeader() {
         className={`${styles.mobile} ${open ? styles.mobileOpen : ""}`}
         aria-hidden={!open}
       >
-        <nav className={`container-wide ${styles.mobileNav}`} aria-label="Mobile">
+        <nav className={`container-wide ${styles.mobileNav}`} aria-label="Telemóvel">
           {headerNav.map((item) => (
             <NavItem key={`${item.href}-${item.label}`} item={item} onClick={close} />
           ))}
-          <BookingButton className={styles.mobileCta}>Book a Meeting</BookingButton>
+          <BookingButton className={styles.mobileCta} href="/book">Falar connosco</BookingButton>
         </nav>
       </div>
     </>

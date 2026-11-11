@@ -38,10 +38,14 @@
 /* Console */
 .consoleWrap {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .console {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius-frame);
   background:
@@ -102,6 +106,8 @@
 
 .question {
   color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cursor {
@@ -154,6 +160,7 @@
 
 .resultHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.6rem;
 }
@@ -173,6 +180,7 @@
 
 .metricRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.6rem;
   margin-top: 0.6rem;

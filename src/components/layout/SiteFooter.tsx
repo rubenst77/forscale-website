@@ -16,7 +16,7 @@ export function SiteFooter() {
           </Link>
           <p className={styles.tag}>{company.tagline}</p>
           <p className={styles.blurb}>{company.description}</p>
-          <BookingButton size="sm">Book a Meeting</BookingButton>
+          <BookingButton size="sm" href="/book">Falar connosco</BookingButton>
         </div>
 
         {footerColumns.map((column) => (

@@ -38,3 +38,11 @@
 .email:hover {
   color: var(--accent-hover);
 }
+
+.subheading {
+  margin-top: 2.5rem;
+  font-size: 1.4rem;
+  font-weight: 550;
+}
+
+.email { overflow-wrap: anywhere; }
