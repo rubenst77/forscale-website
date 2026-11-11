@@ -81,55 +81,66 @@
   margin-top: 2rem;
 }
 
-/* Reserved space for the real product UI */
-.reserved {
+.shot {
   display: flex;
+  min-height: 22rem;
 }
 
-.reservedInner {
-  position: relative;
-  flex: 1;
-  min-height: 22rem;
+.shotLink {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
+  min-height: 22rem;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-frame);
-  overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 82% 12%, rgba(232, 103, 74, 0.22) 0%, transparent 58%),
-    var(--accent-wash);
+  background: #120c0c;
+  box-shadow: 0 28px 70px -42px rgba(21, 22, 21, 0.35);
+  color: inherit;
+  text-decoration: none;
 }
 
-.reservedInner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(21, 22, 21, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 75%);
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 2.35rem;
+  padding: 0 0.85rem;
+  background: #1c1412;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.wordmark {
-  position: relative;
-  font-size: clamp(2.5rem, 6vw, 3.75rem);
-  font-weight: 560;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-  opacity: 0.14;
+.dots {
+  display: inline-flex;
+  gap: 0.32rem;
 }
 
-.byline {
-  position: relative;
-  font-family: var(--font-mono);
+.dots span {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #6a534c;
+}
+
+.dots span:first-child {
+  background: #e8674a;
+}
+
+.chromeUrl {
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  opacity: 0.6;
+  letter-spacing: 0.01em;
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+}
+
+.shotImage {
+  object-fit: cover;
+  object-position: left center;
 }
 
 @media (max-width: 900px) {
@@ -137,7 +148,12 @@
     grid-template-columns: 1fr;
   }
 
-  .reservedInner {
-    min-height: 15rem;
+  .shot,
+  .shotLink {
+    min-height: 16rem;
+  }
+
+  .viewport {
+    min-height: 13rem;
   }
 }

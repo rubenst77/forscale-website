@@ -1,11 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { BookingButton } from "@/components/layout/BookingButton";
 import { CONTACT_EMAIL } from "@/config/booking";
 import { MagneticCta } from "@/components/motion/MagneticCta";
 import { Reveal } from "@/components/motion/Reveal";
-import { finalCta } from "@/content/home";
 import { riseScale } from "@/lib/motion/variants";
 import styles from "./FinalCta.module.css";
 
@@ -33,6 +33,7 @@ function WordHeadline({
 
 export function FinalCta() {
   const reduce = useReducedMotion();
+  const { finalCta } = useSiteCopy();
 
   return (
     <motion.section
@@ -54,7 +55,7 @@ export function FinalCta() {
 
           <Reveal className={styles.ctaBlock} delay={0.18}>
             <MagneticCta className={styles.magnetic}>
-              <BookingButton href="/book">{finalCta.primaryCta}</BookingButton>
+              <BookingButton>{finalCta.primaryCta}</BookingButton>
             </MagneticCta>
             <div className={styles.ctaMeta}>
               <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
@@ -65,7 +66,7 @@ export function FinalCta() {
           </Reveal>
 
           <Reveal className={styles.agenda} delay={0.24}>
-            <span className={styles.agendaLabel}>Na conversa podemos olhar para</span>
+            <span className={styles.agendaLabel}>{finalCta.agendaLabel}</span>
             <ul className={styles.agendaList}>
               {finalCta.agenda.map((item) => (
                 <li key={item} className={styles.agendaItem}>

@@ -3,15 +3,35 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
+import { localizeHref, pathForLocale } from "@/lib/i18n/paths";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { BookingButton } from "./BookingButton";
-import { headerNav, type NavLink } from "@/content/navigation";
+import type { NavItem } from "@/content/locales/types";
 import styles from "./SiteHeader.module.css";
+
+function LanguageSwitch({ pathname }: { pathname: string }) {
+  const copy = useSiteCopy();
+  const enHref = `/locale?set=en&next=${encodeURIComponent(pathForLocale(pathname, "en"))}`;
+  const ptHref = `/locale?set=pt&next=${encodeURIComponent(pathForLocale(pathname, "pt"))}`;
+
+  return (
+    <div className={styles.lang} aria-label={copy.ui.langLabel}>
+      <a href={ptHref} hrefLang="pt-PT" aria-current={copy.locale === "pt" ? "true" : undefined} className={copy.locale === "pt" ? styles.langOn : undefined}>
+        PT
+      </a>
+      <a href={enHref} hrefLang="en" aria-current={copy.locale === "en" ? "true" : undefined} className={copy.locale === "en" ? styles.langOn : undefined}>
+        EN
+      </a>
+    </div>
+  );
+}
 
 function NavItem({
   item,
   onClick,
 }: {
-  item: NavLink;
+  item: NavItem;
   onClick?: () => void;
 }) {
   if (item.external) {
@@ -35,7 +55,9 @@ function NavItem({
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const copy = useSiteCopy();
+  const homePath = pathForLocale("/", copy.locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -75,11 +97,16 @@ export function SiteHeader() {
 
   const onLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     close();
-    if (pathname === "/") {
+    if (pathname === homePath) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  const nav = copy.headerNav.map((item) => ({
+    ...item,
+    href: localizeHref(copy.locale, item.href),
+  }));
 
   return (
     <>
@@ -87,23 +114,24 @@ export function SiteHeader() {
         className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.menuOpen : ""}`}
       >
         <a href="#main" className="skip-link">
-          Saltar para o conteúdo
+          {copy.ui.skip}
         </a>
 
         <div className={`container-wide ${styles.bar}`}>
-          <Link href="/" className={styles.logo} aria-label="Página inicial ForScale" onClick={onLogoClick}>
-            ForScale
+          <Link href={homePath} className={styles.logo} aria-label={copy.ui.logoLabel} onClick={onLogoClick}>
+            <BrandLockup />
           </Link>
 
           <div className={styles.right}>
-            <nav className={styles.desktopNav} aria-label="Principal">
-              {headerNav.map((item) => (
+            <nav className={styles.desktopNav} aria-label={copy.ui.primaryNav}>
+              {nav.map((item) => (
                 <NavItem key={`${item.href}-${item.label}`} item={item} />
               ))}
             </nav>
 
             <div className={styles.actions}>
-              <BookingButton size="sm" href="/book">Falar connosco</BookingButton>
+              <LanguageSwitch pathname={pathname} />
+              <BookingButton size="sm">{copy.ui.headerCta}</BookingButton>
               <button
                 type="button"
                 className={styles.menuBtn}
@@ -111,7 +139,7 @@ export function SiteHeader() {
                 aria-controls="mobile-nav"
                 onClick={() => setOpen((value) => !value)}
               >
-                <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
+                <span className="sr-only">{open ? copy.ui.closeMenu : copy.ui.openMenu}</span>
                 <span className={`${styles.menuIcon} ${open ? styles.menuIconOpen : ""}`} aria-hidden />
               </button>
             </div>
@@ -124,11 +152,11 @@ export function SiteHeader() {
         className={`${styles.mobile} ${open ? styles.mobileOpen : ""}`}
         aria-hidden={!open}
       >
-        <nav className={`container-wide ${styles.mobileNav}`} aria-label="Telemóvel">
-          {headerNav.map((item) => (
+        <nav className={`container-wide ${styles.mobileNav}`} aria-label={copy.ui.mobileNav}>
+          {nav.map((item) => (
             <NavItem key={`${item.href}-${item.label}`} item={item} onClick={close} />
           ))}
-          <BookingButton className={styles.mobileCta} href="/book">Falar connosco</BookingButton>
+          <BookingButton className={styles.mobileCta}>{copy.ui.headerCta}</BookingButton>
         </nav>
       </div>
     </>

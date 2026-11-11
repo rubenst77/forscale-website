@@ -1,10 +1,17 @@
 import Link from "next/link";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { getCopy } from "@/content/locales";
+import { getRequestLocale } from "@/lib/i18n/request";
+import { pathForLocale } from "@/lib/i18n/paths";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const locale = await getRequestLocale();
+  const copy = getCopy(locale);
+
   return (
-    <>
+    <LocaleProvider copy={copy}>
       <SiteHeader />
       <main
         id="main"
@@ -16,18 +23,18 @@ export default function NotFound() {
         }}
       >
         <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 4rem)", letterSpacing: "-0.05em", fontWeight: 500 }}>
-          Page not found
+          {locale === "pt" ? "Página não encontrada" : "Page not found"}
         </h1>
         <p style={{ marginTop: "1rem", color: "var(--ink-soft)" }}>
-          That URL is not on this site.
+          {locale === "pt" ? "Este endereço não existe neste site." : "That URL is not on this site."}
         </p>
         <p style={{ marginTop: "1.5rem" }}>
-          <Link href="/" className="btn btn-book">
-            Back to ForScale
+          <Link href={pathForLocale("/", locale)} className="btn btn-book">
+            {locale === "pt" ? "Voltar à ForScale" : "Back to ForScale"}
           </Link>
         </p>
       </main>
       <SiteFooter />
-    </>
+    </LocaleProvider>
   );
 }

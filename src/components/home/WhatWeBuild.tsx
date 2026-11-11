@@ -1,13 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { SectionShell } from "@/components/motion/SectionShell";
-import { whatWeBuild } from "@/content/home";
 import { riseScale, staggerParent } from "@/lib/motion/variants";
 import styles from "./WhatWeBuild.module.css";
 
 export function WhatWeBuild() {
   const reduce = useReducedMotion();
+  const { whatWeBuild } = useSiteCopy();
 
   return (
     <SectionShell

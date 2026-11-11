@@ -1,25 +1,31 @@
+"use client";
+
 import Link from "next/link";
-import { BookingButton } from "./BookingButton";
+import { useSiteCopy } from "@/components/i18n/LocaleProvider";
+import { localizeHref, pathForLocale } from "@/lib/i18n/paths";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { company, product } from "@/content/company";
-import { footerColumns } from "@/content/navigation";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const copy = useSiteCopy();
 
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.top}`}>
         <div className={styles.brandCol}>
-          <Link href="/" className={styles.brand}>
-            {company.name}
+          <Link href={pathForLocale("/", copy.locale)} className={styles.brand}>
+            <BrandLockup tone="dark" />
           </Link>
-          <p className={styles.tag}>{company.tagline}</p>
-          <p className={styles.blurb}>{company.description}</p>
-          <BookingButton size="sm" href="/book">Falar connosco</BookingButton>
+          <p className={styles.tag}>{copy.company.tagline}</p>
+          <p className={styles.blurb}>{copy.company.description}</p>
+          <Link href={pathForLocale("/book", copy.locale)} className="btn btn-book btn-sm">
+            {copy.ui.footerCta}
+          </Link>
         </div>
 
-        {footerColumns.map((column) => (
+        {copy.footerColumns.map((column) => (
           <nav key={column.title} className={styles.col} aria-label={column.title}>
             <p className={styles.colTitle}>{column.title}</p>
             {column.links.map((item) =>
@@ -33,7 +39,7 @@ export function SiteFooter() {
                   {item.label}
                 </a>
               ) : (
-                <Link key={`${item.href}-${item.label}`} href={item.href}>
+                <Link key={`${item.href}-${item.label}`} href={localizeHref(copy.locale, item.href)}>
                   {item.label}
                 </Link>
               ),
