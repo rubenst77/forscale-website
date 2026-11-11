@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { localizeHref, pathForLocale } from "@/lib/i18n/paths";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { company, product } from "@/content/company";
 import styles from "./SiteFooter.module.css";
 
@@ -15,7 +16,7 @@ export function SiteFooter() {
       <div className={`container ${styles.top}`}>
         <div className={styles.brandCol}>
           <Link href={pathForLocale("/", copy.locale)} className={styles.brand}>
-            {company.name}
+            <BrandLockup tone="dark" />
           </Link>
           <p className={styles.tag}>{copy.company.tagline}</p>
           <p className={styles.blurb}>{copy.company.description}</p>

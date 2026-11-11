@@ -12,10 +12,9 @@
 }
 
 .brand {
-  color: var(--on-dark);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  display: inline-flex;
+  width: fit-content;
+  color: inherit;
 }
 
 .tag {

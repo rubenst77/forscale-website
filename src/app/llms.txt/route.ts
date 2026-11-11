@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     "# ForScale",
     "",
-    "> ForScale integrates AI into Odoo, business workflows and intelligent websites for SMEs.",
+    "> ForScale builds websites, automations, dashboards and custom applications for companies.",
     "",
     "## Primary pages",
     `- [ForScale](${FORSCALE_SITE_URL}): Websites, automations, dashboards and custom applications. English is the default.`,

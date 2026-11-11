@@ -1,0 +1,38 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+}
+
+.mark {
+  display: block;
+  width: 1.85rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.dark {
+  color: var(--on-dark);
+}
+
+@media (max-width: 420px) {
+  .lockup {
+    gap: 0.45rem;
+  }
+
+  .mark {
+    width: 1.55rem;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+}

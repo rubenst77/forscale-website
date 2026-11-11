@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { useSiteCopy } from "@/components/i18n/LocaleProvider";
 import { localizeHref, pathForLocale } from "@/lib/i18n/paths";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { BookingButton } from "./BookingButton";
 import type { NavItem } from "@/content/locales/types";
 import styles from "./SiteHeader.module.css";
@@ -118,7 +119,7 @@ export function SiteHeader() {
 
         <div className={`container-wide ${styles.bar}`}>
           <Link href={homePath} className={styles.logo} aria-label={copy.ui.logoLabel} onClick={onLogoClick}>
-            ForScale
+            <BrandLockup />
           </Link>
 
           <div className={styles.right}>
