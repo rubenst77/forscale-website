@@ -32,14 +32,29 @@ export const homeMeta = {
 };
 
 export const home = {
-  lineOne: "Inteligência artificial e tecnologia",
+  lineOne: "Inteligência artificial",
   lineTwo: "para empresas",
-  lead: "Desenvolvemos soluções para abrir novos mercados, melhorar processos e dar à sua empresa uma presença digital à altura do seu trabalho.",
+  lead: "Consultoria e soluções digitais à medida da sua empresa.",
   primary: "Agendar reunião",
-  secondary: "Conhecer as soluções",
-  finalTitle: "Vamos falar sobre a sua empresa.",
-  finalText:
-    "Em 30 minutos, podemos analisar uma oportunidade comercial, um processo interno ou um projeto digital. Traga um exemplo do que tem em mente. Vemos consigo por onde começar.",
+  pillars: "Três pilares operacionais",
+  chapters: [
+    { service: "comercial", anchor: "capitulo-comercial", label: "Consultoria comercial" },
+    { service: "eficiencia-operacional", anchor: "capitulo-eficiencia", label: "Eficiência operacional" },
+    { service: "presenca-digital", anchor: "capitulo-presenca", label: "Presença digital" },
+  ] as const,
+  xlead: { name: "XLead", stages: ["Empresas", "Contactos", "Listas comerciais"] },
+  agent: {
+    name: "Agente de IA",
+    sources: ["Documentos", "Aplicações", "Dados internos"],
+    actions: ["Consultar informação", "Preparar respostas", "Atualizar registos"],
+  },
+  methodTitle: "Da primeira conversa à implementação",
+  steps: [
+    { title: "Diagnóstico", text: "Começamos por conhecer a sua operação. Analisamos os processos, as ferramentas e a informação que circula entre equipas para identificar onde faz sentido aplicar inteligência artificial." },
+    { title: "Implementação", text: "Desenvolvemos a solução, integramo-la nos sistemas da empresa e testamo-la com as pessoas que a vão utilizar." },
+    { title: "Formação", text: "Trabalhamos com a sua equipa sobre situações reais do dia a dia, para que saiba utilizar a solução com autonomia e reconhecer quando é preciso intervir." },
+  ],
+  finalTitle: "Que processo gostaria de melhorar na sua empresa?",
   proofTitle: "Trabalho desenvolvido com os nossos clientes",
   proofLink: "Ver portefólio",
 };
@@ -57,10 +72,10 @@ export const services: ServiceCopy[] = [
     path: "/solucoes/comercial",
     index: "01",
     navLabel: "Comercial",
-    homeTitle: "Comercial",
+    homeTitle: "Angariação de novos clientes",
     homeText:
-      "Identificamos empresas com perfil para se tornarem clientes e ajudamos a sua equipa a preparar e acompanhar cada contacto.",
-    homeLink: "Conhecer a área comercial",
+      "Definimos consigo os mercados a explorar e o perfil das empresas que pretende conquistar. Com a XLead, a nossa plataforma de prospeção B2B, reunimos a pesquisa de empresas, a identificação de contactos e a organização de listas comerciais num só lugar.",
+    homeLink: "Conhecer a consultoria comercial",
     metaTitle: "Prospeção B2B e desenvolvimento comercial • ForScale",
     metaDescription:
       "Identifique mercados, pesquise empresas e decisores e organize a carteira e o acompanhamento comercial com a ForScale.",
@@ -107,10 +122,10 @@ export const services: ServiceCopy[] = [
     path: "/solucoes/eficiencia-operacional",
     index: "02",
     navLabel: "Eficiência operacional",
-    homeTitle: "Eficiência operacional",
+    homeTitle: "Automatização de processos e agentes de IA",
     homeText:
-      "Ligamos as ferramentas que a sua equipa já utiliza e criamos agentes de IA para tratar documentos, organizar pedidos e preparar respostas.",
-    homeLink: "Conhecer a área de eficiência operacional",
+      "Automatizamos tarefas repetitivas e ligamos as ferramentas que a sua equipa já utiliza. Desenvolvemos agentes de inteligência artificial para consultar documentação interna, organizar informação e apoiar o trabalho diário de diferentes departamentos.",
+    homeLink: "Explorar soluções de automatização",
     metaTitle: "Automação de processos e agentes de IA • ForScale",
     metaDescription:
       "Ligue as ferramentas da sua empresa, automatize tarefas e prepare a equipa para utilizar agentes de IA no trabalho diário.",
@@ -174,10 +189,10 @@ export const services: ServiceCopy[] = [
     path: "/solucoes/presenca-digital-aplicacoes",
     index: "03",
     navLabel: "Presença digital e aplicações",
-    homeTitle: "Presença digital e aplicações",
+    homeTitle: "Websites à medida da sua empresa",
     homeText:
-      "Criamos websites que apresentam o seu negócio e aplicações que permitem aos seus clientes e equipas pedir, consultar e acompanhar serviços online.",
-    homeLink: "Conhecer os websites e aplicações",
+      "Criamos websites que apresentam a sua empresa, dão destaque aos seus serviços e tornam o contacto simples. Da estrutura das páginas ao design e ao desenvolvimento, cada decisão parte do que os seus clientes precisam de encontrar.",
+    homeLink: "Conhecer a área de presença digital",
     metaTitle: "Websites profissionais e aplicações para empresas • ForScale",
     metaDescription:
       "Websites, portais de cliente e aplicações internas concebidos a partir dos serviços e dos processos da sua empresa.",

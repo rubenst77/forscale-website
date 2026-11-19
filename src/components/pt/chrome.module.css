@@ -2,9 +2,59 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(248, 248, 245, 0.94);
+  color: #171b1c;
+  background: rgba(247, 246, 243, 0.55);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
+  transition:
+    background-color 160ms linear,
+    color 160ms linear,
+    border-color 160ms linear;
+}
+
+.onPlum,
+.onInk {
+  color: #f6f1ee;
+  border-bottom-color: rgba(246, 241, 238, 0.16);
+}
+
+.onPlum {
+  background: rgba(58, 36, 48, 0.88);
+}
+
+.onInk {
+  color: #f4f3ef;
+  background: rgba(20, 22, 20, 0.88);
+}
+
+.onPlum .desktop,
+.onInk .desktop,
+.onPlum .solutionBtn,
+.onInk .solutionBtn,
+.onPlum .lang,
+.onInk .lang,
+.onPlum .menuBtn,
+.onInk .menuBtn {
+  color: inherit;
+}
+
+.onPlum .logo > span,
+.onInk .logo > span {
+  color: inherit;
+}
+
+.onPlum .desktop > a[aria-current="page"],
+.onInk .desktop > a[aria-current="page"],
+.onPlum .current,
+.onInk .current,
+.onPlum .lang a[aria-current="true"],
+.onInk .lang a[aria-current="true"] {
+  color: inherit;
+}
+
+.onPlum .menuBtn,
+.onInk .menuBtn {
+  border-color: rgba(246, 241, 238, 0.35);
 }
 
 .bar {
@@ -13,6 +63,13 @@
   justify-content: space-between;
   gap: 0.75rem;
   min-height: var(--header-height);
+}
+
+@media (min-width: 981px) {
+  .bar.homeBar {
+    width: auto;
+    margin-inline: clamp(2rem, 3vw, 5rem);
+  }
 }
 
 .logo {

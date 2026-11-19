@@ -9,6 +9,20 @@ import { pathForLocale } from "@/lib/i18n/paths";
 import { MeetLink } from "./MeetLink";
 import styles from "./chrome.module.css";
 
+function readHeaderTone(): "light" | "plum" | "ink" {
+  const top = 72;
+  const staticStage =
+    window.matchMedia("(max-width: 980px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tone: "light" | "plum" | "ink" = "light";
+  document.querySelectorAll<HTMLElement>("[data-header]").forEach((node) => {
+    if (!staticStage && node.dataset.headerActive === "false") return;
+    const rect = node.getBoundingClientRect();
+    const value = node.dataset.header;
+    if (rect.top < top && rect.bottom > top - 4 && (value === "plum" || value === "ink")) tone = value;
+  });
+  return tone;
+}
+
 function isCurrent(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -69,14 +83,41 @@ export function PtHeader() {
   };
 
   const solutionsCurrent = pathname.startsWith("/solucoes");
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    let frame = 0;
+    const apply = () => {
+      const tone = readHeaderTone();
+      el.classList.toggle(styles.onPlum, tone === "plum");
+      el.classList.toggle(styles.onInk, tone === "ink");
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(apply);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("fs-surface", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("fs-surface", schedule);
+      el.classList.remove(styles.onPlum, styles.onInk);
+    };
+  }, [pathname]);
 
   return (
     <>
-      <header className={styles.header}>
+      <header ref={headerRef} className={styles.header}>
         <a href="#main" className="skip-link">
           Saltar para o conteúdo
         </a>
-        <div className={`container-wide ${styles.bar}`}>
+        <div className={`container-wide ${styles.bar} ${pathname === "/" ? styles.homeBar : ""}`}>
           <Link href="/" className={styles.logo} aria-label="ForScale, página inicial" onClick={onLogoClick}>
             <BrandLockup />
           </Link>

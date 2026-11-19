@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# local preview of the coral fold, not for publish
+/preview
+
 # production
 /build
 
