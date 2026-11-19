@@ -6,21 +6,26 @@ export const dynamic = "force-static";
 
 export function GET() {
   const posts = getPublishableArticles();
-
   const lines = [
     "# ForScale",
     "",
-    "> ForScale builds websites, automations, dashboards and custom applications for companies.",
+    "> A ForScale desenvolve soluções comerciais, automações com inteligência artificial e websites e aplicações para empresas.",
     "",
-    "## Primary pages",
-    `- [ForScale](${FORSCALE_SITE_URL}): Websites, automations, dashboards and custom applications. English is the default.`,
-    `- [ForScale em português](${FORSCALE_SITE_URL}/pt): Versão para Portugal.`,
-    `- [Book a conversation](${FORSCALE_SITE_URL}/book): Free 30-minute conversation.`,
-    `- [Marcar conversa](${FORSCALE_SITE_URL}/pt/book): Conversa inicial gratuita de 30 minutos.`,
-    `- [XLEAD by ForScale](${XLEAD_SITE_URL}): B2B lead data product. Verified contacts, flat monthly pricing, Excel export.`,
-    `- [XLEAD blog](${XLEAD_SITE_URL}/blog): Comparisons, Apollo alternatives, and B2B data sourcing guides.`,
+    "## Páginas principais",
+    `- [ForScale](${FORSCALE_SITE_URL}/): Inteligência artificial e tecnologia para empresas. Português de Portugal.`,
+    `- [Comercial](${FORSCALE_SITE_URL}/solucoes/comercial): Prospeção e desenvolvimento comercial. A XLead é apresentada nesta página.`,
+    `- [Eficiência operacional](${FORSCALE_SITE_URL}/solucoes/eficiencia-operacional): Automação e agentes de IA.`,
+    `- [Presença digital e aplicações](${FORSCALE_SITE_URL}/solucoes/presenca-digital-aplicacoes): Websites e aplicações.`,
+    `- [Exemplos](${FORSCALE_SITE_URL}/exemplos): Demonstrações com dados fictícios.`,
+    `- [Portefólio](${FORSCALE_SITE_URL}/portfolio): Projetos autorizados.`,
+    `- [Quem somos](${FORSCALE_SITE_URL}/quem-somos): Percurso desde 2023.`,
+    `- [Artigos](${FORSCALE_SITE_URL}/artigos): Guias da ForScale.`,
+    `- [Agendar reunião](${FORSCALE_SITE_URL}/book): Conversa de 30 minutos ou mensagem.`,
+    `- [English edition](${FORSCALE_SITE_URL}/en): Previous English homepage.`,
     "",
-    "## Comparison and research articles (XLEAD)",
+    "## XLEAD",
+    `- [XLEAD by ForScale](${XLEAD_SITE_URL}): produto de prospeção B2B, distinto das páginas institucionais.`,
+    `- [Blog XLEAD](${XLEAD_SITE_URL}/blog): comparações e guias de dados B2B. No domínio ForScale estes artigos estão em /blog.`,
     "",
   ];
 
@@ -31,10 +36,10 @@ export function GET() {
 
   lines.push(
     "",
-    "## Contact",
-    "- Company: ForScale Technologies, LDA (Portugal)",
+    "## Contacto",
+    "- Empresa: ForScale Technologies, LDA (Portugal)",
     `- Website: ${FORSCALE_SITE_URL}`,
-    `- Product: ${XLEAD_SITE_URL}`,
+    `- Produto: ${XLEAD_SITE_URL}`,
     `- Email: ${CONTACT_EMAIL}`,
     "",
     "## Sitemap",

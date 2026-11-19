@@ -1,4 +1,7 @@
 :root {
+  --meet: #ff783e;
+  --meet-ink: #171b1c;
+  --meet-hover: #ff8a4f;
   --bg: #f8f8f5;
   --bg-paper: #ffffff;
   --bg-subtle: #f1f1ed;
@@ -163,6 +166,27 @@ p {
   background: #90311e;
 }
 
+.btn-meet {
+  color: var(--meet-ink);
+  background: var(--meet);
+  font-weight: 560;
+}
+
+.btn-meet:hover {
+  color: var(--meet-ink);
+  background: var(--meet-hover);
+}
+
+.meet-arrow {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.btn-meet:hover .meet-arrow,
+.btn-meet:focus-visible .meet-arrow {
+  transform: translateX(3px);
+}
+
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 4px;
@@ -229,5 +253,10 @@ body:has([data-blog-shell]) a {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .btn-meet:hover .meet-arrow,
+  .btn-meet:focus-visible .meet-arrow {
+    transform: none;
   }
 }

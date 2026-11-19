@@ -25,7 +25,10 @@ export function buildSiteJsonLd(locale: Locale = "en"): object {
       "@type": "ImageObject",
       url: FORSCALE_LOGO_URL,
     },
-    description: copy.meta.organizationDescription,
+    description:
+      locale === "pt"
+        ? "Desenvolvimento comercial, inteligência artificial aplicada às operações e presença digital para empresas."
+        : copy.meta.organizationDescription,
   };
 
   if (FORSCALE_SAME_AS.length > 0) {

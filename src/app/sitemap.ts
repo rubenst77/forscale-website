@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { publicPtPaths } from "@/content/pt/site";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
 import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
 
@@ -6,18 +7,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const forscalePages: MetadataRoute.Sitemap = [
-    { url: `${FORSCALE_SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${FORSCALE_SITE_URL}/pt`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${FORSCALE_SITE_URL}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${FORSCALE_SITE_URL}/pt/book`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    ...publicPtPaths.map((path) => ({
+      url: `${FORSCALE_SITE_URL}${path === "/" ? "/" : path}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: path === "/" ? 1 : 0.7,
+    })),
+    { url: `${FORSCALE_SITE_URL}/en`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${FORSCALE_SITE_URL}/en/book`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
   ];
 
   const xleadBlog: MetadataRoute.Sitemap = [
     { url: `${XLEAD_SITE_URL}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
   ];
 
-  const clusters = (loadRegistry().clusters ?? []).map((c) => ({
-    url: `${XLEAD_SITE_URL}/blog/cluster/${c.id}`,
+  const clusters = (loadRegistry().clusters ?? []).map((cluster) => ({
+    url: `${XLEAD_SITE_URL}/blog/cluster/${cluster.id}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.75,

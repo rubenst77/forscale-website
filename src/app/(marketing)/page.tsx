@@ -1,16 +1,14 @@
-import { HomePage } from "@/components/home/HomePage";
-import { getCopy } from "@/content/locales";
-import { buildForScalePageMetadata } from "@/lib/seo/page-metadata";
+import { HomeView } from "@/components/pt/HomeView";
+import { homeMeta } from "@/content/pt/site";
+import { buildPtMetadata } from "@/lib/seo/pt";
 
-const copy = getCopy("en");
-
-export const metadata = buildForScalePageMetadata({
-  title: copy.meta.homeTitle,
-  description: copy.meta.homeDescription,
+export const metadata = buildPtMetadata({
+  title: homeMeta.title,
+  description: homeMeta.description,
   path: "/",
-  locale: "en",
+  image: "/hero-abstract.png",
 });
 
 export default function Page() {
-  return <HomePage />;
+  return <HomeView />;
 }

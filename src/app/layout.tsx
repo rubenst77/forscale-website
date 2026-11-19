@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { getPostJsonLd } from "@/lib/blog/load-post";
 import { getCopy } from "@/content/locales";
+import { getRequestLocale } from "@/lib/i18n/request";
 import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
 import { buildSiteJsonLd } from "@/lib/seo/site-json-ld";
 import "./globals.css";
@@ -43,7 +44,7 @@ export default async function RootLayout({
 }>) {
   const headerStore = await headers();
   const pathname = headerStore.get("x-pathname") ?? "";
-  const locale = headerStore.get("x-locale") === "pt" ? "pt" : "en";
+  const locale = await getRequestLocale();
   const copy = getCopy(locale);
   const siteJsonLd = buildSiteJsonLd(locale);
   const articleJsonLd = getArticleJsonLdFromPath(pathname);

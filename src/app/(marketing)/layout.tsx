@@ -1,6 +1,8 @@
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PtFooter } from "@/components/pt/PtFooter";
+import { PtHeader } from "@/components/pt/PtHeader";
 import { getCopy } from "@/content/locales";
 import { getRequestLocale } from "@/lib/i18n/request";
 
@@ -9,13 +11,24 @@ export default async function MarketingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const copy = getCopy(await getRequestLocale());
+  const locale = await getRequestLocale();
+
+  if (locale === "en") {
+    const copy = getCopy("en");
+    return (
+      <LocaleProvider copy={copy}>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+      </LocaleProvider>
+    );
+  }
 
   return (
-    <LocaleProvider copy={copy}>
-      <SiteHeader />
+    <>
+      <PtHeader />
       <main id="main">{children}</main>
-      <SiteFooter />
-    </LocaleProvider>
+      <PtFooter />
+    </>
   );
 }
