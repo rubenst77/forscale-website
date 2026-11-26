@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publicPtPaths } from "@/content/pt/site";
+import { hasCaseStudies } from "@/content/work";
 import { getPublishableArticles, loadRegistry } from "@/lib/blog/registry";
 import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
 
@@ -7,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const forscalePages: MetadataRoute.Sitemap = [
-    ...publicPtPaths.map((path) => ({
+    ...publicPtPaths.filter((path) => path !== "/portfolio" || hasCaseStudies()).map((path) => ({
       url: `${FORSCALE_SITE_URL}${path === "/" ? "/" : path}`,
       lastModified: now,
       changeFrequency: "weekly" as const,

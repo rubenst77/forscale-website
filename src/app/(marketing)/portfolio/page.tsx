@@ -7,10 +7,19 @@ import { bookHref } from "@/lib/contact/validate";
 import { buildPtMetadata } from "@/lib/seo/pt";
 import styles from "@/components/pt/page.module.css";
 
+const hasPublishedProjects = caseStudies.length > 0;
+const demonstrations = {
+  title: "Demonstrações de soluções • ForScale",
+  description: "Experimente demonstrações com dados fictícios e veja como as soluções podem funcionar na sua empresa.",
+  heading: "Veja como pode funcionar",
+  intro: "Experimente demonstrações com dados fictícios: acompanhar um pedido, organizar contactos ou reunir informação num relatório.",
+};
+
 export const metadata = buildPtMetadata({
-  title: portfolioPage.title,
-  description: portfolioPage.description,
+  title: hasPublishedProjects ? portfolioPage.title : demonstrations.title,
+  description: hasPublishedProjects ? portfolioPage.description : demonstrations.description,
   path: "/portfolio",
+  index: hasPublishedProjects,
 });
 
 function isPillar(value: string | undefined): value is CasePillar {
@@ -29,8 +38,8 @@ export default async function Page({
 
   return (
     <article className={`container-wide ${styles.page}`}>
-      <h1 className={styles.h1}>{portfolioPage.h1}</h1>
-      <p className={styles.lead}>{portfolioPage.intro}</p>
+      <h1 className={styles.h1}>{hasPublishedProjects ? portfolioPage.h1 : demonstrations.heading}</h1>
+      <p className={styles.lead}>{hasPublishedProjects ? portfolioPage.intro : demonstrations.intro}</p>
       {pillars.length > 1 ? (
         <nav className={styles.filters} aria-label="Filtrar projetos">
           <Link href="/portfolio" aria-current={active ? undefined : "true"}>
@@ -63,7 +72,8 @@ export default async function Page({
         </div>
       ) : null}
       <div className={styles.actions}>
-        <MeetLink href={bookHref()}>{portfolioPage.cta}</MeetLink>
+        {!hasPublishedProjects ? <Link href="/exemplos" className="btn btn-outline">Experimentar demonstrações</Link> : null}
+        <MeetLink href={bookHref()}>{hasPublishedProjects ? portfolioPage.cta : "Falar sobre o meu projeto"}</MeetLink>
       </div>
     </article>
   );
