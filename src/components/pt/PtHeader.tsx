@@ -9,16 +9,18 @@ import { pathForLocale } from "@/lib/i18n/paths";
 import { MeetLink } from "./MeetLink";
 import styles from "./chrome.module.css";
 
-function readHeaderTone(): "light" | "plum" | "ink" {
+function readHeaderTone(): "light" | "dark" {
   const top = 72;
   const staticStage =
     window.matchMedia("(max-width: 980px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tone: "light" | "plum" | "ink" = "light";
+  let tone: "light" | "dark" = "light";
   document.querySelectorAll<HTMLElement>("[data-header]").forEach((node) => {
     if (!staticStage && node.dataset.headerActive === "false") return;
     const rect = node.getBoundingClientRect();
     const value = node.dataset.header;
-    if (rect.top < top && rect.bottom > top - 4 && (value === "plum" || value === "ink")) tone = value;
+    if (rect.top < top && rect.bottom > top - 4 && (value === "dark" || value === "plum" || value === "ink")) {
+      tone = "dark";
+    }
   });
   return tone;
 }
@@ -91,8 +93,7 @@ export function PtHeader() {
     let frame = 0;
     const apply = () => {
       const tone = readHeaderTone();
-      el.classList.toggle(styles.onPlum, tone === "plum");
-      el.classList.toggle(styles.onInk, tone === "ink");
+      el.classList.toggle(styles.onDark, tone === "dark");
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -107,7 +108,7 @@ export function PtHeader() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("fs-surface", schedule);
-      el.classList.remove(styles.onPlum, styles.onInk);
+      el.classList.remove(styles.onDark);
     };
   }, [pathname]);
 

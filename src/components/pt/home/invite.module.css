@@ -1,0 +1,26 @@
+.final {
+  background: #111312;
+  color: #f4f1ea;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2rem;
+  width: min(100% - 8vw, 90rem);
+  min-height: 78svh;
+  margin-inline: auto;
+  padding: calc(var(--header-height) + 4rem) 0 4.5rem;
+}
+
+.inner h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(3rem, 6.4vw, 6.4rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.94;
+}

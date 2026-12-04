@@ -42,11 +42,22 @@ export const home = {
     { service: "eficiencia-operacional", anchor: "capitulo-eficiencia", label: "Eficiência operacional" },
     { service: "presenca-digital", anchor: "capitulo-presenca", label: "Presença digital" },
   ] as const,
-  xlead: { name: "XLead", stages: ["Empresas", "Contactos", "Listas comerciais"] },
-  agent: {
-    name: "Agente de IA",
-    sources: ["Documentos", "Aplicações", "Dados internos"],
-    actions: ["Consultar informação", "Preparar respostas", "Atualizar registos"],
+  story: {
+    illustrative: "Exemplo ilustrativo",
+    xlead: ["Pesquisa de empresas", "Identificação de contactos", "Listas comerciais"],
+    flowFrom: "Informação recebida",
+    flowTo: "Ação preparada",
+    flowStatus: "Pronta para revisão",
+    flowNote: "A pessoa confirma antes de a tarefa seguir.",
+    presence: {
+      kicker: "Demonstração ilustrativa",
+      title: "O essencial, à primeira vista.",
+      text: "Um site claro e um pedido que a equipa consegue acompanhar.",
+      action: "Pedido de contacto",
+      app: "Pedidos",
+      item: "Novo contacto",
+      nav: ["Início", "Serviços", "Contacto"],
+    },
   },
   methodTitle: "Da primeira conversa à implementação",
   steps: [

@@ -13,48 +13,59 @@
 }
 
 .onPlum,
-.onInk {
-  color: #f6f1ee;
-  border-bottom-color: rgba(246, 241, 238, 0.16);
+.onInk,
+.onDark {
+  color: #f4f1ea;
+  border-bottom-color: rgba(244, 241, 234, 0.14);
 }
 
 .onPlum {
   background: rgba(58, 36, 48, 0.88);
 }
 
-.onInk {
-  color: #f4f3ef;
-  background: rgba(20, 22, 20, 0.88);
+.onInk,
+.onDark {
+  color: #f4f1ea;
+  background: rgba(17, 19, 18, 0.9);
 }
 
 .onPlum .desktop,
 .onInk .desktop,
+.onDark .desktop,
 .onPlum .solutionBtn,
 .onInk .solutionBtn,
+.onDark .solutionBtn,
 .onPlum .lang,
 .onInk .lang,
+.onDark .lang,
 .onPlum .menuBtn,
-.onInk .menuBtn {
+.onInk .menuBtn,
+.onDark .menuBtn {
   color: inherit;
 }
 
 .onPlum .logo > span,
-.onInk .logo > span {
+.onInk .logo > span,
+.onDark .logo > span {
   color: inherit;
 }
 
 .onPlum .desktop > a[aria-current="page"],
 .onInk .desktop > a[aria-current="page"],
+.onDark .desktop > a[aria-current="page"],
 .onPlum .current,
 .onInk .current,
+.onDark .current,
 .onPlum .lang a[aria-current="true"],
-.onInk .lang a[aria-current="true"] {
+.onInk .lang a[aria-current="true"],
+.onDark .lang a[aria-current="true"] {
   color: inherit;
 }
 
 .onPlum .menuBtn,
-.onInk .menuBtn {
-  border-color: rgba(246, 241, 238, 0.35);
+.onInk .menuBtn,
+.onDark .menuBtn {
+  border-color: rgba(244, 241, 234, 0.35);
 }
 
 .bar {
@@ -96,6 +107,29 @@
   cursor: pointer;
 }
 
+.desktop > a::after,
+.solutionBtn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms ease;
+}
+
+.desktop > a:hover::after,
+.desktop > a:focus-visible::after,
+.desktop > a[aria-current="page"]::after,
+.solutionBtn:hover::after,
+.solutionBtn:focus-visible::after,
+.current::after {
+  transform: scaleX(1);
+}
+
 .desktop > a[aria-current="page"],
 .current {
   color: var(--ink);
@@ -107,16 +141,14 @@
 
 .panel {
   position: absolute;
-  top: calc(100% + 0.55rem);
+  top: calc(100% + 0.7rem);
   left: 0;
   z-index: 5;
   display: grid;
-  min-width: 17.5rem;
-  padding: 0.4rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 18px 40px rgba(21, 22, 21, 0.08);
+  min-width: 18rem;
+  padding: 0.35rem 0;
+  background: #f4f1ea;
+  border: 1px solid rgba(17, 19, 18, 0.12);
 }
 
 .panel[hidden] {
@@ -133,7 +165,7 @@
 }
 
 .panel a span {
-  color: var(--muted);
+  color: #d8583c;
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
