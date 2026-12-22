@@ -57,7 +57,7 @@ function drawPaths(stage: HTMLElement) {
 
 export function ProcessStage() {
   const root = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const timelineRef = useRef<ReturnType<typeof gsap.timeline> | null>(null);
   const [ready, setReady] = useState(false);
   const motion = useSyncExternalStore(
     subscribeReduced,
