@@ -138,7 +138,7 @@
   }
 
   .layout {
-    min-height: clamp(520px, calc(100svh - var(--header-height)), 620px);
+    min-height: clamp(520px, calc(100svh - var(--header-height)), 560px);
   }
 }
 
