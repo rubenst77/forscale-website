@@ -29,7 +29,7 @@ const rows: { company: string; city: string; role: string; channels: ChannelIcon
   { company: "Empresa B", city: "Águeda", role: "Responsável de compras", channels: [MailIcon, ChatIcon, NetworkIcon] },
   { company: "Empresa C", city: "Ílhavo", role: "Fundadora", channels: [MailIcon, PhoneIcon, ChatIcon] },
   { company: "Empresa D", city: "Ovar", role: "Diretor de produção", channels: [MailIcon, NetworkIcon] },
-  { company: "Empresa E", city: "Albergaria-a-Velha", role: "Gerente", channels: [PhoneIcon, NetworkIcon] },
+  { company: "Empresa E", city: "Estarreja", role: "Gerente", channels: [PhoneIcon, NetworkIcon] },
 ];
 
 const list = [
@@ -64,7 +64,7 @@ export function XLeadInterface() {
         </p>
       </aside>
 
-      <div className={styles.main}>
+      <div className={styles.main} data-main>
         <div className={styles.header}>
           <div>
             <small>Nova campanha</small>

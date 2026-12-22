@@ -19,12 +19,13 @@ export function XLeadStory({ children, className }: { children: ReactNode; class
         const steps = one('[data-story="steps"]');
         const results = one('[data-cam="results"]');
         const drawer = one("[data-drawer]");
+        const main = one("[data-main]");
         const rows = q<HTMLElement>("[data-row]");
         const selected = q<HTMLElement>("[data-row][data-selected]");
         const fields = q<HTMLElement>("[data-field]");
         const button = one("[data-button]");
         const lines = q<HTMLElement>("[data-step-line]");
-        if (!stage || !camera || !steps || !results || !drawer) return;
+        if (!stage || !camera || !steps || !results || !drawer || !main) return;
 
         // Centres the camera on a target while never showing beyond the interface edges.
         const focus = (selector: string, scale: number) => {
@@ -60,7 +61,7 @@ export function XLeadStory({ children, className }: { children: ReactNode; class
         });
 
         timeline
-          .fromTo(camera, { x: 0, y: 0, scale: 1 }, { ...focus('[data-cam="search"]', 1.22), duration: 18, immediateRender: false }, 5)
+          .fromTo(camera, { x: 0, y: 0, scale: 1 }, { ...focus('[data-cam="search"]', 1.28), duration: 18, immediateRender: false }, 5)
           .fromTo(results, { opacity: 1 }, { opacity: 0.4, duration: 8 }, 6);
 
         fields.forEach((field, index) => {
@@ -74,7 +75,7 @@ export function XLeadStory({ children, className }: { children: ReactNode; class
 
         timeline
           .fromTo(button, { scale: 1 }, { scale: 0.94, duration: 1.5, yoyo: true, repeat: 1 }, 25)
-          .to(camera, { ...focus('[data-cam="results"]', 1.18), duration: 13 }, 35)
+          .to(camera, { ...focus('[data-cam="results"]', 1.28), duration: 13 }, 35)
           .to(results, { opacity: 1, duration: 6 }, 36)
           .to(fields, { boxShadow: "0 0 0 0 rgba(232,112,47,0)", borderColor: "#dcdee4", duration: 4 }, 36);
 
@@ -102,6 +103,7 @@ export function XLeadStory({ children, className }: { children: ReactNode; class
 
         timeline
           .fromTo(drawer, { xPercent: 105, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 12 }, 78)
+          .fromTo(main, { "--push": 0 }, { "--push": 1, duration: 12 }, 78)
           .fromTo(q("[data-item]"), { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 5, stagger: 2 }, 83)
           .to({}, { duration: 6 }, 94);
       });

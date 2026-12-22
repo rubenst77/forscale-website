@@ -35,13 +35,13 @@ export function ShowcaseDesktop() {
         <div className={styles.strip}>
           {studio.projects.map((project) => (
             <div key={project.name}>
-              <div className={styles.thumb}>
-                <Image src={project.image} alt="" fill sizes="(max-width: 899px) 40vw, 20vw" />
-              </div>
               <span>
                 <strong>{project.name}</strong>
                 <small>{project.kind}</small>
               </span>
+              <div className={styles.thumb}>
+                <Image src={project.image} alt="" fill sizes="(max-width: 899px) 40vw, 20vw" />
+              </div>
             </div>
           ))}
         </div>
