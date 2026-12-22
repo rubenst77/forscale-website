@@ -14,29 +14,32 @@ function Restart({ onClick }: { onClick: () => void }) {
 }
 
 function EmailExample() {
-  const [quantity, setQuantity] = useState<number | null>(12);
+  const [complete, setComplete] = useState(true);
   const [ready, setReady] = useState(false);
-  const missing = quantity == null;
-  const result = missing
-    ? "Falta a quantidade. É preciso esclarecer este ponto antes de avançar."
+  const request = "Estante em carvalho, 2,40 m de largura, entrega em fevereiro.";
+  const result = !complete
+    ? "Falta a medida. É preciso esclarecer este ponto antes de avançar."
     : ready
-      ? "Pedido pronto para revisão. Referência ORC-1842, modelo demo, quantidade 12."
-      : "Email por confirmar. Referência ORC-1842, modelo demo, quantidade 12.";
+      ? `Pedido pronto para revisão. ${request}`
+      : `Dados por confirmar. ${request}`;
 
   return (
     <div className={styles.demo}>
-      <p>De: cliente.demo@empresa-exemplo.example</p>
-      <p>Precisamos do modelo demo. Referência ORC-1842. Quantidade: {quantity ?? "em falta"}.</p>
+      <p>De: cliente (exemplo ilustrativo)</p>
+      <p>
+        Precisamos de uma estante em carvalho para o escritório, com {complete ? "2,40 m de largura" : "a largura por indicar"}.
+        Gostaríamos de a receber em fevereiro.
+      </p>
       <div className={styles.choices}>
-        <button type="button" onClick={() => setReady(true)} disabled={missing}>
+        <button type="button" onClick={() => setReady(true)} disabled={!complete}>
           Confirmar dados
         </button>
-        <button type="button" onClick={() => { setQuantity(null); setReady(false); }}>
-          Retirar a quantidade
+        <button type="button" onClick={() => { setComplete(false); setReady(false); }}>
+          Retirar a medida
         </button>
         <Restart
           onClick={() => {
-            setQuantity(12);
+            setComplete(true);
             setReady(false);
           }}
         />
@@ -49,15 +52,16 @@ function EmailExample() {
 }
 
 const companies = [
-  { id: "a", sector: "Instaladores", country: "França", name: "Telhados Loire DEMO", role: "Compras", next: "Enviar apresentação", missing: "Email" },
-  { id: "b", sector: "Instaladores", country: "França", name: "Clima Norte DEMO", role: "Gerência", next: "Primeiro contacto", missing: "" },
-  { id: "c", sector: "Indústria", country: "Portugal", name: "Oficina Mondego DEMO", role: "Operações", next: "Pedir referência", missing: "Telefone" },
-  { id: "d", sector: "Indústria", country: "Portugal", name: "Peças Douro DEMO", role: "Direção", next: "Marcar conversa", missing: "" },
+  { id: "a", sector: "Metalomecânica", country: "Portugal", name: "Empresa A", role: "Compras", next: "Enviar apresentação", missing: "Email" },
+  { id: "b", sector: "Metalomecânica", country: "Portugal", name: "Empresa B", role: "Gerência", next: "Primeiro contacto", missing: "" },
+  { id: "c", sector: "Metalomecânica", country: "Espanha", name: "Empresa C", role: "Operações", next: "Marcar conversa", missing: "Telefone" },
+  { id: "d", sector: "Mobiliário", country: "Portugal", name: "Empresa D", role: "Direção", next: "Marcar conversa", missing: "" },
+  { id: "e", sector: "Mobiliário", country: "Espanha", name: "Empresa E", role: "Compras", next: "Primeiro contacto", missing: "" },
 ];
 
 function ListExample() {
-  const [sector, setSector] = useState("Instaladores");
-  const [country, setCountry] = useState("França");
+  const [sector, setSector] = useState("Metalomecânica");
+  const [country, setCountry] = useState("Portugal");
   const [picked, setPicked] = useState<string[]>([]);
   const visible = companies.filter((item) => item.sector === sector && item.country === country);
   const selected = companies.filter((item) => picked.includes(item.id));
@@ -72,18 +76,18 @@ function ListExample() {
         <label>
           Setor
           <select value={sector} onChange={(event) => setSector(event.target.value)}>
-            <option>Instaladores</option>
-            <option>Indústria</option>
+            <option>Metalomecânica</option>
+            <option>Mobiliário</option>
           </select>
         </label>
         <label>
           País
           <select value={country} onChange={(event) => setCountry(event.target.value)}>
-            <option>França</option>
             <option>Portugal</option>
+            <option>Espanha</option>
           </select>
         </label>
-        <Restart onClick={() => { setSector("Instaladores"); setCountry("França"); setPicked([]); }} />
+        <Restart onClick={() => { setSector("Metalomecânica"); setCountry("Portugal"); setPicked([]); }} />
       </div>
       <ul className={styles.list}>
         {visible.map((item) => (
@@ -147,7 +151,7 @@ function RequestExample() {
 
   return (
     <div className={styles.demo}>
-      <p>Empresa Exemplo DEMO · manutenção · pedido DEMO-42</p>
+      <p>Empresa A · pedido de manutenção</p>
       <div className={styles.choices}>
         <button type="button" onClick={() => setSent(true)}>
           Fazer pedido fictício
@@ -158,11 +162,11 @@ function RequestExample() {
         <div className={styles.grid2}>
           <div className={styles.record}>
             <strong>Confirmação do visitante</strong>
-            <p>Recebemos o pedido DEMO-42. Nada foi enviado para uma empresa real.</p>
+            <p>Recebemos o seu pedido de manutenção. Nada foi enviado para uma empresa real.</p>
           </div>
           <div className={styles.record}>
             <strong>Registo da equipa</strong>
-            <p>DEMO-42 · Empresa Exemplo DEMO · manutenção · por atribuir.</p>
+            <p>Empresa A · manutenção · por atribuir.</p>
           </div>
         </div>
       ) : (

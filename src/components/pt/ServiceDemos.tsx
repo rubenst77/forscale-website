@@ -5,33 +5,33 @@ import styles from "./page.module.css";
 
 const markets = [
   {
-    id: "franca",
-    label: "França · instaladores",
+    id: "aveiro",
+    label: "Aveiro · metalomecânica",
     summary: "Duas empresas fictícias. Uma ainda sem email confirmado.",
     rows: [
-      ["Instalador Norte DEMO", "Compras", "Primeiro contacto", "Email por confirmar"],
-      ["Oficina Atlântico DEMO", "Gerência", "Enviar apresentação", ""],
+      ["Empresa A", "Compras", "Primeiro contacto", "Email por confirmar"],
+      ["Empresa B", "Gerência", "Enviar apresentação", ""],
     ],
   },
   {
-    id: "portugal",
-    label: "Portugal · indústria",
+    id: "braga",
+    label: "Braga · têxtil",
     summary: "Duas empresas fictícias. Uma proposta por retomar.",
     rows: [
-      ["Metalurgia Tejo DEMO", "Operações", "Retomar proposta", "Telefone por confirmar"],
-      ["Componentes Lima DEMO", "Compras", "Reunião por marcar", ""],
+      ["Empresa C", "Operações", "Retomar proposta", "Telefone por confirmar"],
+      ["Empresa D", "Compras", "Reunião por marcar", ""],
     ],
   },
   {
     id: "espanha",
     label: "Espanha · distribuição",
     summary: "Uma empresa fictícia com o cargo ainda por confirmar.",
-    rows: [["Distribuição Sol DEMO", "Direção comercial", "Qualificar interesse", "Cargo por confirmar"]],
+    rows: [["Empresa E", "Direção comercial", "Qualificar interesse", "Cargo por confirmar"]],
   },
 ] as const;
 
 export function CommercialDemo() {
-  const [active, setActive] = useState<(typeof markets)[number]["id"]>("franca");
+  const [active, setActive] = useState<(typeof markets)[number]["id"]>("aveiro");
   const market = markets.find((item) => item.id === active) ?? markets[0];
 
   return (
@@ -71,19 +71,19 @@ const steps = [
     id: "receber",
     label: "Receber",
     title: "Email",
-    body: "Mensagem de cliente.demo@empresa-exemplo.example: precisamos de 12 unidades do modelo demo. Referência ORC-1842.",
+    body: "Bom dia, precisamos de uma estante em carvalho para o escritório, com 2,40 m de largura. Gostaríamos de a receber em fevereiro.",
   },
   {
     id: "organizar",
     label: "Organizar",
     title: "Ficha",
-    body: "Referência ORC-1842. Produto: modelo demo. Quantidade: 12. O mesmo pedido, agora num registo único.",
+    body: "Produto: estante em carvalho. Largura: 2,40 m. Prazo: fevereiro. O mesmo pedido, agora num registo único.",
   },
   {
     id: "rever",
     label: "Rever",
     title: "Painel de revisão",
-    body: "Pronto para revisão humana. Referência ORC-1842. Quantidade 12. Nenhuma ação foi executada sozinha.",
+    body: "Pronto para revisão humana: estante em carvalho, 2,40 m, fevereiro. Nenhuma ação foi executada sozinha.",
   },
 ] as const;
 
@@ -93,7 +93,7 @@ export function EfficiencyDemo() {
 
   return (
     <div className={styles.demo}>
-      <p className={styles.kicker}>Exemplo ilustrativo · referência ORC-1842 · quantidade 12</p>
+      <p className={styles.kicker}>Exemplo ilustrativo · pedido de orçamento</p>
       <div className={styles.choices} role="group" aria-label="Etapa do pedido">
         {steps.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === active} onClick={() => setActive(item.id)}>
@@ -120,12 +120,12 @@ const views = [
   {
     id: "cliente",
     label: "Vista do cliente",
-    body: "Recebemos o pedido DEMO-42 de manutenção da Empresa Exemplo DEMO. A equipa confirma o próximo passo.",
+    body: "Recebemos o seu pedido de manutenção. A equipa confirma o próximo passo.",
   },
   {
     id: "equipa",
     label: "Vista da equipa",
-    body: "Registo DEMO-42. Empresa Exemplo DEMO. Serviço: manutenção. Estado: por atribuir. É o mesmo pedido.",
+    body: "Novo pedido pelo website. Cliente: Empresa A. Serviço: manutenção. Estado: por atribuir. É o mesmo pedido.",
   },
 ] as const;
 
@@ -135,7 +135,7 @@ export function PresenceDemo() {
 
   return (
     <div className={styles.demo}>
-      <p className={styles.kicker}>Exemplo ilustrativo · pedido DEMO-42</p>
+      <p className={styles.kicker}>Exemplo ilustrativo · pedido de manutenção</p>
       <div className={styles.choices} role="group" aria-label="Vista do pedido">
         {views.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === active} onClick={() => setActive(item.id)}>

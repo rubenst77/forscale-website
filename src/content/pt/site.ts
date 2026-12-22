@@ -126,7 +126,7 @@ export const services: ServiceCopy[] = [
       {
         index: "01",
         title: "Encontrar potenciais clientes",
-        body: "Definimos consigo o perfil de empresa que procura. Pesquisamos por setor, região e dimensão e reunimos os contactos profissionais disponíveis numa lista que a sua equipa pode trabalhar. Se pretende vender a instaladores em França, por exemplo, a pesquisa começa por esses critérios.",
+        body: "Definimos consigo o perfil de empresa que procura. Pesquisamos por setor, região e dimensão e reunimos os contactos profissionais disponíveis numa lista que a sua equipa pode trabalhar. Se pretende chegar a empresas de metalomecânica na região de Aveiro, por exemplo, a pesquisa começa por esses critérios.",
       },
       {
         index: "02",
@@ -290,9 +290,9 @@ export const examplesPage = {
     {
       id: "operacoes",
       title: "Do email ao pedido de orçamento",
-      experience: "Abre um email de demonstração, confirma produto e quantidade, depois retira a quantidade.",
+      experience: "Abre um email de demonstração, confirma os dados do pedido e depois retira a medida.",
       outcome:
-        "Com dados completos o pedido fica pronto para revisão. Se faltar a quantidade, fica assinalado o que é preciso esclarecer.",
+        "Com dados completos o pedido fica pronto para revisão. Se faltar a medida, fica assinalado o que é preciso esclarecer.",
       pillar: "eficiencia-operacional" as const,
       pillarLabel: "Eficiência operacional",
     },
