@@ -28,7 +28,7 @@ export function buildPtMetadata(params: {
       siteName: "ForScale",
       title: params.title,
       description: params.description,
-      ...(params.image ? { images: [{ url: params.image, alt: "Composição da ForScale" }] } : {}),
+      ...(params.image ? { images: [{ url: params.image, alt: "Reunião de trabalho em torno de um portátil" }] } : {}),
     },
   };
 }

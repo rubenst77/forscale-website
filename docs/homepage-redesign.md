@@ -1,23 +1,43 @@
-# Homepage — Technology in Motion
+# Homepage
 
-A página inicial portuguesa parte de `origin/main` e substitui a sequência anterior (`HomeSequence` e `fold.module.css`).
+Página inicial portuguesa (`src/components/pt/home/`). A versão inglesa, o blog, a marcação e as páginas de serviço mantêm a sua estrutura.
 
-## Conceito
+## Sequência
 
-Papel quente, tinta e o coral do símbolo. Instrument Sans nos títulos da homepage. Geist no texto. O símbolo só aparece na abertura, em camadas, e não se repete nos capítulos.
+1. Hero com fotografia de reunião e um cartão de processo ilustrativo.
+2. Três áreas de trabalho, com ligação a cada capítulo.
+3. Desenvolvimento comercial: recriação da XLead em HTML e CSS (`demos/XLeadInterface.tsx`), com câmara ligada ao scroll (`XLeadStory.tsx`).
+4. Eficiência operacional: email, documento e formulário reunidos num registo pronto para revisão (`demos/ProcessStage.tsx`).
+5. Presença digital: website de um estúdio de arquitetura fictício, versão móvel própria e área de cliente (`demos/Showcase*.tsx`).
+6. Diagnóstico, implementação e formação.
+7. Convite para a consulta gratuita (`/book`).
 
-O scroll é curto: o hero tem 140vh e os três pilares 360vh, num palco sticky. Não há scroll-jack.
+Todas as demonstrações estão identificadas como ilustrativas. Não há clientes, métricas, emails ou dados reais. Os rótulos da XLead seguem as funções públicas do produto e o logótipo é o de xlead.app.
 
-## Capítulos
+## Tipografia e tema
 
-1. Comercial. A imagem real `xlead-product.webp` está numa moldura. O scroll percorre pesquisa de empresas, identificação de contactos e listas comerciais.
-2. Eficiência. A informação passa de uma superfície para uma ação pronta a rever. Não é um ecrã de gestão.
-3. Presença digital. Uma peça ilustrativa de website reenquadra-se e um pedido aparece ao lado. Não é um projeto de cliente.
-
-Todas as demonstrações dizem que são ilustrativas. Não há clientes, métricas nem referências inventadas.
+IBM Plex Sans em todas as páginas institucionais portuguesas (`src/components/pt/theme.ts`), com os tokens em `theme.module.css`. Newsreader só dentro do website demonstrativo.
 
 ## Movimento
 
-Desktop largo anima com o scroll, via `motion/react`. Até 980px, cada demonstração corre uma vez ao entrar no ecrã. Com `prefers-reduced-motion`, tudo fica no estado final, empilhado e legível.
+- CSS: entrada do hero, menu e microinterações.
+- GSAP com ScrollTrigger (`motion/gsap.ts`): entradas, câmara da XLead, timeline da automatização, composição da presença digital.
+- O HTML mostra o estado final; o GSAP define os estados iniciais. Sem JavaScript ou com `prefers-reduced-motion`, a página fica completa e parada.
+- Sem `pin` nem scroll-jacking: o único elemento fixo é o palco `position: sticky` da XLead em ecrãs com pelo menos 900 × 700.
 
-O cabeçalho passa a um único tom escuro quando o palco ou o convite final está por baixo.
+GSAP é distribuído sob a [licença "no charge" da GreenSock/Webflow](https://gsap.com/standard-license), que permite uso comercial.
+
+## Imagens
+
+Em `public/home/`. Fotografias da [Pexels](https://www.pexels.com/license/) (uso comercial, sem atribuição obrigatória). As pessoas não são clientes nem equipa da ForScale.
+
+| Ficheiro | ID Pexels |
+| --- | --- |
+| `hero.webp`, `og-home.jpg` | 7642116 |
+| `diagnostico.webp` | 3862603 |
+| `formacao.webp` | 3862627 |
+| `convite.webp` | 4484149 |
+| `studio-hero.webp` | 12437963 |
+| `studio-casa-1.webp` | 10981670 |
+| `studio-casa-2.webp` | 38344729 |
+| `studio-casa-3.webp` | 7031590 |

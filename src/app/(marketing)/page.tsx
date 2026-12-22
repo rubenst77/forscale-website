@@ -6,7 +6,7 @@ export const metadata = buildPtMetadata({
   title: homeMeta.title,
   description: homeMeta.description,
   path: "/",
-  image: "/hero-abstract.png",
+  image: "/home/og-home.jpg",
 });
 
 export default function Page() {
