@@ -36,36 +36,65 @@ export const home = {
   lineTwo: "para empresas",
   lead: "Consultoria e soluções digitais à medida da sua empresa.",
   primary: "Agendar reunião",
-  pillars: "Três pilares operacionais",
-  chapters: [
-    { service: "comercial", anchor: "capitulo-comercial", label: "Consultoria comercial" },
-    { service: "eficiencia-operacional", anchor: "capitulo-eficiencia", label: "Eficiência operacional" },
-    { service: "presenca-digital", anchor: "capitulo-presenca", label: "Presença digital" },
-  ] as const,
-  story: {
-    illustrative: "Exemplo ilustrativo",
-    xlead: ["Pesquisa de empresas", "Identificação de contactos", "Listas comerciais"],
-    flowFrom: "Informação recebida",
-    flowTo: "Ação preparada",
-    flowStatus: "Pronta para revisão",
-    flowNote: "A pessoa confirma antes de a tarefa seguir.",
-    presence: {
-      kicker: "Demonstração ilustrativa",
-      title: "O essencial, à primeira vista.",
-      text: "Um site claro e um pedido que a equipa consegue acompanhar.",
-      action: "Pedido de contacto",
-      app: "Pedidos",
-      item: "Novo contacto",
-      nav: ["Início", "Serviços", "Contacto"],
-    },
+  secondary: "Ver as três áreas",
+  heroImageAlt: "Três pessoas a analisar informação num portátil durante uma reunião de trabalho.",
+  heroCard: {
+    label: "Exemplo ilustrativo",
+    steps: [
+      { title: "Pedido recebido", detail: "Email" },
+      { title: "Dados identificados", detail: "Produto, medidas e prazo" },
+      { title: "Pronto para revisão", detail: "Equipa comercial" },
+    ],
   },
+  pillarsTitle: "Três áreas de trabalho",
+  pillars: [
+    {
+      service: "comercial",
+      anchor: "capitulo-comercial",
+      title: "Desenvolvimento comercial",
+      benefit: "Encontrar e acompanhar novos clientes.",
+    },
+    {
+      service: "eficiencia-operacional",
+      anchor: "capitulo-eficiencia",
+      title: "Eficiência operacional",
+      benefit: "Libertar a equipa de tarefas repetitivas.",
+    },
+    {
+      service: "presenca-digital",
+      anchor: "capitulo-presenca",
+      title: "Presença digital",
+      benefit: "Apresentar a empresa e facilitar o contacto.",
+    },
+  ] as const,
+  commercialSteps: [
+    { title: "Pesquisa de empresas", text: "Definimos consigo os mercados a explorar e o perfil das empresas que pretende conquistar." },
+    { title: "Identificação de contactos", text: "Na XLead, cada empresa fica ligada às pessoas e funções com quem faz sentido falar." },
+    { title: "Listas comerciais", text: "A sua equipa organiza os contactos, acompanha o estado de cada um e exporta quando precisar." },
+  ],
+  commercialNote: "Demonstração ilustrativa com empresas fictícias, baseada nas funções da XLead.",
+  automation: {
+    sources: [
+      { icon: "mail", kind: "Email", title: "Pedido de orçamento" },
+      { icon: "doc", kind: "Documento", title: "Medidas da estante" },
+      { icon: "app", kind: "Aplicação", title: "Formulário do site" },
+    ] as const,
+    note: "Demonstração ilustrativa. A pessoa confirma antes de o pedido seguir.",
+    replay: "Rever demonstração",
+  },
+  presenceNote: "Conceito demonstrativo criado pela ForScale. Não é um projeto de cliente.",
   methodTitle: "Da primeira conversa à implementação",
   steps: [
     { title: "Diagnóstico", text: "Começamos por conhecer a sua operação. Analisamos os processos, as ferramentas e a informação que circula entre equipas para identificar onde faz sentido aplicar inteligência artificial." },
     { title: "Implementação", text: "Desenvolvemos a solução, integramo-la nos sistemas da empresa e testamo-la com as pessoas que a vão utilizar." },
     { title: "Formação", text: "Trabalhamos com a sua equipa sobre situações reais do dia a dia, para que saiba utilizar a solução com autonomia e reconhecer quando é preciso intervir." },
   ],
-  finalTitle: "Que processo gostaria de melhorar na sua empresa?",
+  diagnosisImageAlt: "Duas pessoas a mapear um processo num quadro branco.",
+  trainingImageAlt: "Uma equipa reunida em torno de um portátil num laboratório de engenharia.",
+  inviteImageAlt: "Um profissional a consultar um tablet num armazém.",
+  finalTitle: "Descubra onde a inteligência artificial pode fazer a diferença na sua empresa.",
+  finalText: "Numa primeira reunião gratuita e sem compromisso, analisamos os seus processos e identificamos oportunidades concretas de melhoria.",
+  finalCta: "Agendar consulta gratuita",
   proofTitle: "Trabalho desenvolvido com os nossos clientes",
   proofLink: "Ver portefólio",
 };
@@ -249,24 +278,6 @@ export function getService(id: ServiceId): ServiceCopy {
   if (!service) throw new Error(`Missing service ${id}`);
   return service;
 }
-
-export const previews: Record<ServiceId, { kicker: string; title: string; lines: string[] }> = {
-  comercial: {
-    kicker: "Exemplo ilustrativo",
-    title: "Lista comercial",
-    lines: ["Instalador Norte DEMO · França", "Oficina Atlântico DEMO · França", "Decisor ainda por confirmar"],
-  },
-  "eficiencia-operacional": {
-    kicker: "Exemplo ilustrativo",
-    title: "Percurso de um pedido",
-    lines: ["Referência ORC-1842", "Quantidade 12", "Do email para a revisão"],
-  },
-  "presenca-digital": {
-    kicker: "Exemplo ilustrativo",
-    title: "Aplicação em uso",
-    lines: ["Pedido DEMO-42", "Vista do cliente", "Vista da equipa"],
-  },
-};
 
 export const examplesPage = {
   title: "Exemplos de automação e IA nas empresas • ForScale",

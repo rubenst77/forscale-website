@@ -1,0 +1,42 @@
+.chapter {
+  background: var(--fs-white);
+}
+
+.head {
+  row-gap: 1.5rem;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.label {
+  grid-column: 1 / -1;
+  margin-bottom: -0.5rem;
+  color: var(--fs-coral-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.title {
+  grid-column: 1 / span 9;
+}
+
+.lead {
+  grid-column: 1 / span 7;
+}
+
+.linkCell {
+  grid-column: 9 / -1;
+  align-self: end;
+  justify-self: end;
+}
+
+@media (max-width: 1199.98px) {
+  .title,
+  .lead,
+  .linkCell {
+    grid-column: 1 / -1;
+  }
+
+  .linkCell {
+    justify-self: start;
+  }
+}

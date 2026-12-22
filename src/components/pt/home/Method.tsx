@@ -1,36 +1,43 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import Image from "next/image";
+import theme from "@/components/pt/theme.module.css";
 import { home } from "@/content/pt/site";
-import { useMotionMode } from "./useMotionMode";
+import { ConnectionsPanel } from "./demos/ConnectionsPanel";
 import styles from "./method.module.css";
 
-export function Method() {
-  const ref = useRef<HTMLElement>(null);
-  const mode = useMotionMode();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
-  const scaleY = useTransform(scrollYProgress, [0, 1], [0.12, 1]);
-
+function Step({ index, className }: { index: number; className: string }) {
+  const step = home.steps[index];
   return (
-    <section ref={ref} className={styles.method} aria-labelledby="method-heading">
-      <div className={styles.grid}>
-        <div className={styles.intro}>
-          <h2 id="method-heading">{home.methodTitle}</h2>
+    <div className={`${styles.step} ${className}`}>
+      <span className={styles.number}>{index + 1}</span>
+      <h3 className={theme.h3}>{step.title}</h3>
+      <p>{step.text}</p>
+    </div>
+  );
+}
+
+export function Method() {
+  return (
+    <section className={theme.section} aria-labelledby="method-title">
+      <div className={`${theme.shell} ${theme.grid} ${styles.grid}`}>
+        <h2 id="method-title" className={`${theme.h2} ${styles.title}`} data-reveal="title">
+          {home.methodTitle}
+        </h2>
+
+        <div className={styles.first}>
+          <div className={styles.photo} data-reveal="photo">
+            <Image src="/home/diagnostico.webp" alt={home.diagnosisImageAlt} fill sizes="(max-width: 899px) 100vw, 55vw" />
+          </div>
+          <Step index={0} className={styles.stepFirst} />
         </div>
-        <div className={styles.track}>
-          <motion.i aria-hidden="true" style={mode === "static" ? undefined : { scaleY }} />
-          <ol>
-            {home.steps.map((step, index) => (
-              <li key={step.title}>
-                <span>0{index + 1}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+
+        <div className={styles.second}>
+          <ConnectionsPanel />
+          <Step index={1} className={styles.stepSecond} />
+        </div>
+
+        <Step index={2} className={styles.stepThird} />
+        <div className={`${styles.photo} ${styles.training}`} data-reveal="photo">
+          <Image src="/home/formacao.webp" alt={home.trainingImageAlt} fill sizes="(max-width: 899px) 100vw, 70vw" />
         </div>
       </div>
     </section>

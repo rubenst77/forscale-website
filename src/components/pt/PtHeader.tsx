@@ -4,38 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { BrandLockup } from "@/components/brand/BrandLockup";
-import { mainNav, services } from "@/content/pt/site";
+import { home, mainNav, services } from "@/content/pt/site";
 import { pathForLocale } from "@/lib/i18n/paths";
 import { MeetLink } from "./MeetLink";
 import styles from "./chrome.module.css";
-
-function readHeaderTone(): "light" | "dark" {
-  const top = 72;
-  const staticStage =
-    window.matchMedia("(max-width: 980px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tone: "light" | "dark" = "light";
-  document.querySelectorAll<HTMLElement>("[data-header]").forEach((node) => {
-    if (!staticStage && node.dataset.headerActive === "false") return;
-    const rect = node.getBoundingClientRect();
-    const value = node.dataset.header;
-    if (rect.top < top && rect.bottom > top - 4 && (value === "dark" || value === "plum" || value === "ink")) {
-      tone = "dark";
-    }
-  });
-  return tone;
-}
+import theme from "./theme.module.css";
 
 function isCurrent(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function benefitFor(id: string) {
+  return home.pillars.find((pillar) => pillar.service === id)?.benefit;
 }
 
 export function PtHeader() {
   const pathname = usePathname() || "/";
   const menuId = useId();
   const solutionsId = useId();
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const solutionsRef = useRef<HTMLDivElement>(null);
+  const solutionsButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [seenPath, setSeenPath] = useState(pathname);
@@ -48,31 +37,34 @@ export function PtHeader() {
   const ptHref = `/locale?set=pt&next=${encodeURIComponent(pathForLocale(pathname, "pt"))}`;
 
   useEffect(() => {
-    document.body.style.overflow = mobile ? "hidden" : "";
+    if (!mobile) return;
+    document.body.style.overflow = "hidden";
+    const wide = window.matchMedia("(min-width: 1040px)");
+    const onWide = () => wide.matches && setMobile(false);
+    wide.addEventListener("change", onWide);
     return () => {
       document.body.style.overflow = "";
+      wide.removeEventListener("change", onWide);
     };
   }, [mobile]);
 
   useEffect(() => {
     if (!open && !mobile) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        setMobile(false);
-        buttonRef.current?.focus();
-      }
-    };
-    const onPointer = (event: globalThis.MouseEvent) => {
-      const target = event.target as Node;
-      if (panelRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
+      if (event.key !== "Escape") return;
+      if (mobile) menuButtonRef.current?.focus();
+      else solutionsButtonRef.current?.focus();
       setOpen(false);
+      setMobile(false);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!solutionsRef.current?.contains(event.target as Node)) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("mousedown", onPointer);
+    window.addEventListener("pointerdown", onPointer);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("mousedown", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
     };
   }, [open, mobile]);
 
@@ -80,73 +72,71 @@ export function PtHeader() {
     setMobile(false);
     if (pathname === "/") {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     }
   };
 
-  const solutionsCurrent = pathname.startsWith("/solucoes");
-  const headerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    let frame = 0;
-    const apply = () => {
-      const tone = readHeaderTone();
-      el.classList.toggle(styles.onDark, tone === "dark");
-    };
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(apply);
-    };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("fs-surface", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("fs-surface", schedule);
-      el.classList.remove(styles.onDark);
-    };
-  }, [pathname]);
+  const closeAll = () => {
+    setOpen(false);
+    setMobile(false);
+  };
 
   return (
     <>
-      <header ref={headerRef} className={styles.header}>
+      <header className={styles.header}>
         <a href="#main" className="skip-link">
           Saltar para o conteúdo
         </a>
-        <div className={`container-wide ${styles.bar} ${pathname === "/" ? styles.homeBar : ""}`}>
+        <div className={`${pathname === "/" ? theme.shell : "container-wide"} ${styles.bar}`}>
           <Link href="/" className={styles.logo} aria-label="ForScale, página inicial" onClick={onLogoClick}>
             <BrandLockup />
           </Link>
 
           <nav className={styles.desktop} aria-label="Principal">
-            <div className={styles.solutions}>
+            <div
+              ref={solutionsRef}
+              className={styles.solutions}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+              }}
+            >
               <button
-                ref={buttonRef}
+                ref={solutionsButtonRef}
                 type="button"
-                className={`${styles.solutionBtn} ${solutionsCurrent ? styles.current : ""}`}
+                className={`${styles.navLink} ${styles.solutionBtn}`}
+                data-current={pathname.startsWith("/solucoes") || undefined}
                 aria-expanded={open}
                 aria-controls={solutionsId}
                 onClick={() => setOpen((value) => !value)}
               >
                 Soluções
+                <span className={styles.chevron} aria-hidden="true" />
               </button>
-              <div ref={panelRef} id={solutionsId} className={styles.panel} hidden={!open}>
+              <div id={solutionsId} className={styles.panel} data-open={open || undefined}>
                 {services.map((service) => (
-                  <Link key={service.path} href={service.path} aria-current={isCurrent(pathname, service.path) ? "page" : undefined}>
-                    <span>{service.index}</span>
-                    {service.navLabel}
+                  <Link
+                    key={service.path}
+                    href={service.path}
+                    className={styles.panelItem}
+                    aria-current={isCurrent(pathname, service.path) ? "page" : undefined}
+                    onClick={closeAll}
+                  >
+                    <strong>{service.navLabel}</strong>
+                    <span>{benefitFor(service.id)}</span>
                   </Link>
                 ))}
-                <Link href="/#pilares">Ver na página inicial</Link>
+                <Link href="/#pilares" className={styles.panelAll} onClick={closeAll}>
+                  Ver na página inicial <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
             {mainNav.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={styles.navLink}
+                aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             ))}
@@ -161,8 +151,12 @@ export function PtHeader() {
                 EN
               </a>
             </div>
-            <MeetLink className={styles.headerCta} />
+            <MeetLink className={`${styles.headerCta} ${styles.ctaLong}`} />
+            <MeetLink className={`${styles.headerCta} ${styles.ctaShort}`} label="Agendar reunião">
+              Agendar
+            </MeetLink>
             <button
+              ref={menuButtonRef}
               type="button"
               className={styles.menuBtn}
               aria-expanded={mobile}
@@ -170,34 +164,35 @@ export function PtHeader() {
               onClick={() => setMobile((value) => !value)}
             >
               <span className="sr-only">{mobile ? "Fechar menu" : "Abrir menu"}</span>
-              <span className={`${styles.menuIcon} ${mobile ? styles.menuIconOpen : ""}`} aria-hidden />
+              <span className={`${styles.menuIcon} ${mobile ? styles.menuIconOpen : ""}`} aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
       <div id={menuId} className={styles.mobile} hidden={!mobile}>
-        <nav className={`container-wide ${styles.mobileNav}`} aria-label="Telemóvel">
+        <nav className={`${theme.shell} ${styles.mobileNav}`} aria-label="Telemóvel">
           <p className={styles.mobileLabel}>Soluções</p>
           {services.map((service) => (
-            <Link key={service.path} href={service.path} onClick={() => setMobile(false)}>
+            <Link key={service.path} href={service.path} onClick={closeAll}>
               {service.navLabel}
             </Link>
           ))}
-          <Link href="/#pilares" onClick={() => setMobile(false)}>
+          <Link href="/#pilares" onClick={closeAll}>
             Ver na página inicial
           </Link>
+          <p className={styles.mobileLabel}>Empresa</p>
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setMobile(false)}>
+            <Link key={item.href} href={item.href} onClick={closeAll}>
               {item.label}
             </Link>
           ))}
           <div className={styles.mobileLang} aria-label="Idioma">
             <a href={ptHref} hrefLang="pt-PT" aria-current="true">
-              PT
+              Português
             </a>
             <a href={enHref} hrefLang="en">
-              EN
+              English
             </a>
           </div>
         </nav>

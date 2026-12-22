@@ -1,26 +1,25 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { company } from "@/content/company";
-import { mainNav, services } from "@/content/pt/site";
+import { home, mainNav, services } from "@/content/pt/site";
 import { CONTACT_EMAIL } from "@/config/booking";
-import { MeetLink } from "./MeetLink";
 import styles from "./chrome.module.css";
+import theme from "./theme.module.css";
 
 export function PtFooter() {
   const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
-      <div className={`container-wide ${styles.footerTop}`}>
-        <div>
+      <div className={`${theme.shell} ${styles.footerTop}`}>
+        <div className={styles.footerIntro}>
           <Link href="/" className={styles.footerBrand} aria-label="ForScale, página inicial">
             <BrandLockup tone="dark" />
           </Link>
-          <p className={styles.footerLegal}>{company.legalName}</p>
+          <p>{home.lead}</p>
           <a className={styles.footerMail} href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
-          <MeetLink className={styles.footerCta} />
         </div>
         <nav aria-label="Soluções">
           <p>Soluções</p>
@@ -45,7 +44,7 @@ export function PtFooter() {
           <Link href="/politica-de-cookies">Política de Cookies</Link>
         </nav>
       </div>
-      <div className={`container-wide ${styles.footerBottom}`}>
+      <div className={`${theme.shell} ${styles.footerBottom}`}>
         <p>
           © {year} {company.legalName}
         </p>

@@ -1,0 +1,378 @@
+.figure {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4.2fr);
+  align-items: center;
+  column-gap: clamp(36px, 6vw, 104px);
+  min-height: 34rem;
+  padding: clamp(20px, 2.8vw, 48px);
+  background: var(--fs-paper);
+  border: 1px solid var(--fs-line);
+  border-radius: 8px;
+}
+
+.wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wires path {
+  fill: none;
+  stroke: var(--fs-coral);
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+}
+
+.wires path:nth-child(2),
+.wires path:nth-child(3) {
+  stroke: #c4c4bd;
+  stroke-dasharray: none;
+}
+
+.sources,
+.message,
+.record {
+  position: relative;
+}
+
+.sources {
+  display: grid;
+  gap: clamp(16px, 4vh, 40px);
+}
+
+.source {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: var(--fs-white);
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+}
+
+.ring {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--fs-coral);
+  border-radius: 6px;
+  box-shadow: 0 16px 32px -20px rgba(181, 65, 42, 0.5);
+}
+
+.source:not(:first-child) .ring {
+  display: none;
+}
+
+.sourceIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--fs-mist);
+  border-radius: 4px;
+}
+
+.source small,
+.messageHead small {
+  display: block;
+  color: var(--fs-ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.source strong,
+.messageHead strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.message {
+  padding: clamp(18px, 1.8vw, 28px);
+  background: var(--fs-white);
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -40px rgba(22, 22, 22, 0.4);
+}
+
+.messageHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--fs-line);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-weight: 500;
+  background: var(--fs-mist);
+  border-radius: 50%;
+}
+
+.message p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.message p + p {
+  margin-top: 0.5rem;
+}
+
+.message mark {
+  padding: 0.05em 0.1em;
+  color: inherit;
+  background: linear-gradient(rgba(232, 103, 74, 0.22), rgba(232, 103, 74, 0.22)) no-repeat left / 100% 100%;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--fs-ink-2);
+  font-size: 0.8125rem;
+  border: 1px solid var(--fs-line);
+  border-radius: 4px;
+}
+
+.record {
+  overflow: hidden;
+  background: var(--fs-white);
+  border: 1px solid var(--fs-line-strong);
+  border-radius: 8px;
+  box-shadow: 0 36px 70px -44px rgba(22, 22, 22, 0.5);
+}
+
+.recordBar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 1.25rem;
+  color: var(--fs-on-dark);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--fs-dark);
+}
+
+.recordBar span + span {
+  color: var(--fs-on-dark-2);
+}
+
+.recordBody {
+  padding: 1.25rem;
+}
+
+.recordTitle {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.recordTitle strong {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.statusSlot {
+  display: grid;
+  justify-items: start;
+}
+
+.draft,
+.readyStatus {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 99px;
+}
+
+.draft {
+  visibility: hidden;
+  opacity: 0;
+  color: #76520a;
+  background: #fcf0d2;
+}
+
+.readyStatus {
+  color: #1d6a41;
+  background: #e2f3e9;
+}
+
+.record dl {
+  margin: 1.1rem 0 0;
+}
+
+.record dl > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.9rem;
+  border-top: 1px solid var(--fs-line);
+}
+
+.record dt {
+  color: var(--fs-ink-2);
+  font-size: 0.8125rem;
+}
+
+.record dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.record dd span {
+  display: inline-block;
+}
+
+.recordActions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.confirm,
+.edit {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.confirm {
+  color: var(--fs-white);
+  background: var(--fs-ink);
+}
+
+.edit {
+  border: 1px solid var(--fs-line-strong);
+}
+
+.chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 0 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: #fbe0d8;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fs-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1099.98px) and (min-width: 900px) {
+  .stage {
+    column-gap: 36px;
+    padding: 20px;
+  }
+
+  .source {
+    gap: 0.6rem;
+    padding: 0.75rem;
+  }
+
+  .sourceIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .message p {
+    font-size: 0.9375rem;
+  }
+
+  .record dl > div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .stage {
+    grid-template-columns: minmax(0, 34rem);
+    justify-content: center;
+    row-gap: 48px;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .sources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .source {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .source strong {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    hyphens: auto;
+  }
+
+  .source small {
+    font-size: 0.75rem;
+  }
+
+  .sourceIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .message p {
+    font-size: 1rem;
+  }
+}
