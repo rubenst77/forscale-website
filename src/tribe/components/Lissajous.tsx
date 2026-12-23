@@ -2,20 +2,134 @@
 
 import { useEffect, useRef } from "react";
 
-type LissajousProps = {
-  color?: string;
+const TAU = Math.PI * 2;
+
+type Point = [number, number];
+
+export type LissajousProps = {
+  shape?: "lissajous" | "circles" | "spiral" | "spiro" | "rose" | "arcs" | "orbits" | "hexagon" | "honeycomb";
   size?: number;
+  color?: string;
+  padding?: number;
   a?: number;
   b?: number;
+  delta?: number;
+  turns?: number;
+  rings?: number;
+  samples?: number;
+  animation?: "none" | "phase" | "scan" | "reveal" | "spin" | "pulse" | "draw" | "build";
+  duration?: number;
+  dither?: boolean;
+  ditherGap?: number;
+  ditherDot?: number;
+  contrast?: number;
+  uniformDots?: boolean;
+  grid?: boolean;
+  gridOpacity?: number;
+  gridDot?: number;
   className?: string;
+  ariaLabel?: string;
 };
 
+function lissajousPath(a: number, b: number, delta: number, samples: number, amplitude: number): Point[] {
+  const points: Point[] = [];
+  for (let i = 0; i <= samples; i += 1) {
+    const t = (i / samples) * TAU;
+    points.push([50 + amplitude * Math.sin(a * t + delta), 50 + amplitude * Math.sin(b * t)]);
+  }
+  return points;
+}
+
+function circlePath(radius: number, samples: number): Point[] {
+  const points: Point[] = [];
+  for (let i = 0; i <= samples; i += 1) {
+    const t = (i / samples) * TAU;
+    points.push([50 + radius * Math.cos(t), 50 + radius * Math.sin(t)]);
+  }
+  return points;
+}
+
+function ringRadii(count: number, amplitude: number, gap?: number) {
+  if (gap != null) return Array.from({ length: count }, (_, index) => Math.max(0, amplitude - index * gap));
+  return Array.from({ length: count }, (_, index) => (amplitude * (count - index)) / count);
+}
+
+function shapePaths(
+  shape: NonNullable<LissajousProps["shape"]>,
+  opts: { a: number; b: number; delta: number; turns: number; rings: number; samples: number; amplitude: number },
+): Point[][] {
+  if (shape === "circles") return ringRadii(opts.rings, opts.amplitude).map((radius) => circlePath(radius, opts.samples));
+  if (shape === "spiral") {
+    const points: Point[] = [];
+    const turns = opts.turns * TAU;
+    for (let i = 0; i <= opts.samples; i += 1) {
+      const t = i / opts.samples;
+      points.push([50 + t * opts.amplitude * Math.cos(t * turns), 50 + t * opts.amplitude * Math.sin(t * turns)]);
+    }
+    return [points];
+  }
+  return [lissajousPath(opts.a, opts.b, opts.delta, opts.samples, opts.amplitude)];
+}
+
+function revealWindows(
+  animation: NonNullable<LissajousProps["animation"]>,
+  elapsed: number,
+  pathIndex: number,
+  pathCount: number,
+  duration: number,
+  stagger: number,
+  reduced: boolean,
+): Array<[number, number]> {
+  if (reduced || animation === "phase" || animation === "none" || animation === "scan" || animation === "spin") return [[0, 1]];
+  if (animation === "reveal") {
+    const t = (elapsed % duration) / duration;
+    if (t < 0.45) {
+      const head = (t / 0.45) * 0.25;
+      return [
+        [0, head],
+        [0.5 - head, 0.5 + head],
+        [1 - head, 1],
+      ];
+    }
+    if (t < 0.55) return [[0, 1]];
+    const tail = ((t - 0.55) / 0.45) * 0.25;
+    return tail >= 0.25
+      ? []
+      : [
+          [tail, 0.5 - tail],
+          [0.5 + tail, 1 - tail],
+        ];
+  }
+  const local = elapsed - pathIndex * stagger;
+  if (local < 0) return [];
+  const t = (local % duration) / duration;
+  if (t < 0.45) return [[0, t / 0.45]];
+  if (t < 0.55) return [[0, 1]];
+  return [[(t - 0.55) / 0.45, 1]];
+}
+
 export function Lissajous({
-  color = "currentColor",
+  shape = "lissajous",
   size = 88,
+  color = "currentColor",
+  padding = 4,
   a = 3,
   b = 2,
+  delta = 0,
+  turns = 3,
+  rings = 3,
+  samples = 512,
+  animation = "none",
+  duration = 6000,
+  ditherGap = 9,
+  ditherDot = 3,
+  contrast = 5,
+  uniformDots = false,
+  grid = false,
+  gridOpacity = 0.15,
+  gridDot = 2,
   className = "",
+  ariaLabel = "Lissajous figure",
 }: LissajousProps) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -24,68 +138,137 @@ export function Lissajous({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(size * dpr);
-    canvas.height = Math.round(size * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const gap = 7;
-    const dot = 2.15;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pixel = Math.round(size * Math.max(1, Math.min(window.devicePixelRatio || 1, 2)));
+    canvas.width = pixel;
+    canvas.height = pixel;
+    const scale = pixel / 100;
+    const gap = ditherGap * scale;
+    const half = gap / 2;
+    const dot = ditherDot * scale;
+    const gridRadius = (uniformDots ? ditherDot : gridDot) * scale;
+    const reach = gap * Math.SQRT1_2;
+    const amplitude = 50 - padding;
+    const stagger = 0.12 * duration;
+    const phaseSpin = shape === "lissajous" && animation === "phase" && !reduced;
+
     let frame = 0;
-    let start = 0;
+    let start: number | null = null;
 
     const draw = (now: number) => {
-      if (!start) start = now;
-      const phase = reduce ? 0.35 : ((now - start) / 6000) % 1;
-      ctx.clearRect(0, 0, size, size);
-      ctx.fillStyle = color;
+      if (start == null) start = now;
+      const elapsed = now - start;
+      const phase = phaseSpin ? delta + ((elapsed / duration) % 1) * TAU : delta;
 
-      ctx.globalAlpha = 0.15;
-      for (let x = gap / 2; x < size; x += gap) {
-        for (let y = gap / 2; y < size; y += gap) {
-          ctx.beginPath();
-          ctx.arc(x, y, 1.05, 0, Math.PI * 2);
-          ctx.fill();
+      let paths: Point[][];
+      if (animation === "scan") {
+        const count = Math.max(1, rings);
+        paths = [];
+        for (let i = 0; i < count; i += 1) {
+          const radius = 77.5 * ((elapsed / duration + i / count) % 1);
+          paths.push(circlePath(radius, samples));
         }
+      } else {
+        paths = shapePaths(shape, { a, b, delta: phase, turns, rings, samples, amplitude });
       }
 
-      const occupied = new Map<string, { x: number; y: number; d: number }>();
-      const samples = 420;
-      const amp = size * 0.38;
-      for (let i = 0; i < samples; i += 1) {
-        const u = (i / samples) * Math.PI * 2;
-        const px = size / 2 + Math.sin(a * u + phase * Math.PI * 2) * amp;
-        const py = size / 2 + Math.sin(b * u) * amp;
-        const gx = Math.round((px - gap / 2) / gap);
-        const gy = Math.round((py - gap / 2) / gap);
-        const sx = gap / 2 + gx * gap;
-        const sy = gap / 2 + gy * gap;
-        const dist = Math.hypot(px - sx, py - sy);
-        const key = `${gx}:${gy}`;
-        const prev = occupied.get(key);
-        if (!prev || dist < prev.d) occupied.set(key, { x: sx, y: sy, d: dist });
+      if (animation === "spin" && !reduced) {
+        const angle = (elapsed / duration) * TAU;
+        paths = paths.map((path, index) => {
+          const signed = (index % 2 === 0 ? 1 : -1) * angle;
+          const cos = Math.cos(signed);
+          const sin = Math.sin(signed);
+          return path.map(([x, y]) => {
+            const dx = x - 50;
+            const dy = y - 50;
+            return [50 + dx * cos - dy * sin, 50 + dx * sin + dy * cos] as Point;
+          });
+        });
       }
 
-      ctx.globalAlpha = 1;
+      const occupied = new Map<number, { d: number; x: number; y: number }>();
+      paths.forEach((path, pathIndex) => {
+        const windows = revealWindows(animation, elapsed, pathIndex, paths.length, duration, stagger, reduced);
+        if (windows.length === 0) return;
+        let length = 0;
+        for (let i = 1; i < path.length; i += 1) {
+          length += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+        }
+        length = length || 1;
+        let walked = 0;
+        for (let i = 0; i < path.length; i += 1) {
+          if (i > 0) walked += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+          const along = walked / length;
+          if (!windows.some(([from, to]) => along >= from && along <= to)) continue;
+          const px = path[i][0] * scale;
+          const py = path[i][1] * scale;
+          const gx = Math.round((px - half) / gap);
+          const gy = Math.round((py - half) / gap);
+          const sx = half + gx * gap;
+          const sy = half + gy * gap;
+          if (sx < 0 || sx > pixel || sy < 0 || sy > pixel) continue;
+          const dist = Math.hypot(px - sx, py - sy);
+          const key = 100000 * gy + gx;
+          const prev = occupied.get(key);
+          if (!prev || dist < prev.d) occupied.set(key, { d: dist, x: sx, y: sy });
+        }
+      });
+
+      ctx.clearRect(0, 0, pixel, pixel);
+      ctx.fillStyle = color;
+      if (grid && gridRadius >= 0.25) {
+        ctx.globalAlpha = gridOpacity;
+        for (let x = half - gap; x <= pixel + gap; x += gap) {
+          for (let y = half - gap; y <= pixel + gap; y += gap) {
+            ctx.beginPath();
+            ctx.arc(x, y, gridRadius, 0, TAU);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
       occupied.forEach((cell) => {
+        const closeness = Math.max(0, 1 - cell.d / reach);
+        const radius = uniformDots ? dot : dot * Math.min(1, closeness * contrast);
+        if (radius < 0.25) return;
         ctx.beginPath();
-        ctx.arc(cell.x, cell.y, dot, 0, Math.PI * 2);
+        ctx.arc(cell.x, cell.y, radius, 0, TAU);
         ctx.fill();
       });
 
-      frame = requestAnimationFrame(draw);
+      if (!reduced) frame = requestAnimationFrame(draw);
     };
 
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [a, b, color, size]);
+  }, [
+    a,
+    animation,
+    b,
+    color,
+    contrast,
+    delta,
+    ditherDot,
+    ditherGap,
+    duration,
+    grid,
+    gridDot,
+    gridOpacity,
+    padding,
+    rings,
+    samples,
+    shape,
+    size,
+    turns,
+    uniformDots,
+  ]);
 
   return (
     <canvas
       ref={ref}
       role="img"
-      aria-label="Lissajous figure"
+      aria-label={ariaLabel}
       width={size}
       height={size}
       className={className}

@@ -6,6 +6,7 @@ export const SITE = {
   heading: "AI that ships, scales, and compounds.",
   caption: "Tribe makes AI work in the enterprise.",
   sentence: "We embed. We build. We don't stop until it's in production.",
+  scrollSentences: ["We embed. We build. We don't stop until it's in production."],
 };
 
 export const NAV_LINKS = [

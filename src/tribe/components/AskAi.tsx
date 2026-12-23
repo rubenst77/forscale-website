@@ -38,7 +38,7 @@ const ICONS: Record<string, { viewBox: string; d: string } | "chatgpt"> = {
 
 export function AskAi() {
   return (
-    <div className="flex flex-wrap items-center gap-3 py-[5px]">
+    <div className="flex items-center gap-3 py-[5px]">
       {ASK_AI.map((item) => {
         const icon = ICONS[item.name];
         return (

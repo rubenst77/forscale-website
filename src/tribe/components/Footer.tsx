@@ -25,7 +25,9 @@ export function Footer() {
         </div>
         <div className="flex flex-1 flex-col gap-20">
           <div className="flex flex-col gap-4 lg:gap-6">
-            <p className="font-caption text-xs uppercase tracking-wider opacity-50">Security & Compliance</p>
+            <div className="flex h-10 items-start">
+              <p className="font-caption text-xs uppercase tracking-wider opacity-50">Security & Compliance</p>
+            </div>
             <div className="grid grid-cols-1 gap-8 py-[5px] lg:grid-cols-2 lg:items-center lg:gap-x-8">
               <p className="text-pretty font-sans text-base font-normal leading-relaxed lg:pr-12">
                 SOC 2 Type II certified, Microsoft SSPA compliant. Your data — and the AI we build on it — stays inside your walls.
@@ -40,7 +42,9 @@ export function Footer() {
           </div>
           <div className="grid grid-cols-2 gap-x-8 gap-y-20">
             <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-              <p className="font-caption text-xs uppercase tracking-wider opacity-50">Company</p>
+              <div className="flex h-10 items-center">
+                <p className="font-caption text-xs uppercase tracking-wider opacity-50">Company</p>
+              </div>
               <ul className="flex flex-col gap-4 py-[5px] text-base lg:gap-6">
                 {[
                   ["/about-us", "About Us"],
@@ -59,7 +63,9 @@ export function Footer() {
               </ul>
             </div>
             <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-              <p className="font-caption text-xs uppercase tracking-wider opacity-50">Offices</p>
+              <div className="flex h-10 items-center">
+                <p className="font-caption text-xs uppercase tracking-wider opacity-50">Offices</p>
+              </div>
               <ul className="flex flex-col gap-4 py-[5px] text-base lg:gap-6">
                 <li>New York</li>
                 <li>San Francisco</li>
@@ -68,7 +74,9 @@ export function Footer() {
             </div>
           </div>
           <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-            <p className="font-caption text-xs uppercase tracking-wider opacity-50">Ask an AI about Tribe</p>
+            <div className="flex h-10 items-center">
+              <p className="font-caption text-xs uppercase tracking-wider opacity-50">Ask an AI about Tribe</p>
+            </div>
             <AskAi />
           </div>
         </div>
@@ -97,12 +105,12 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div id="footer-wordmark" className="relative container mx-auto px-5 pt-16 pb-4 lg:px-10 lg:pt-48">
-        <div className="pointer-events-none absolute inset-x-0 -top-24 h-[140%] opacity-80">
-          <FooterCanvas />
-        </div>
+      <div id="footer-wordmark" className="container mx-auto px-5 pt-16 pb-4 lg:px-10 lg:pt-48">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/wordmark-mono.svg" alt="Tribe AI wordmark logo" className="relative z-10 w-full mix-blend-screen" />
+      </div>
+      <div id="footer-tusi" className="pointer-events-none absolute inset-0 z-10">
+        <FooterCanvas />
       </div>
     </footer>
   );

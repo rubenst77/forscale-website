@@ -207,7 +207,7 @@ export function Header() {
       </div>
 
       <div
-        className={`fixed inset-0 z-[65] flex flex-col items-start px-8 pt-32 lg:px-0 lg:pl-[50vw] ${
+        className={`fixed top-0 inset-x-0 z-[65] flex h-full flex-col items-start px-8 pt-32 lg:px-0 lg:pl-[50vw] ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
         style={{ paddingBottom: 80 }}
@@ -216,25 +216,23 @@ export function Header() {
         }}
       >
         <div className="my-auto flex h-full max-h-245 flex-col items-start justify-between pt-[6vh]">
-          <nav className="flex flex-col items-start gap-4">
-            {NAV_LINKS.map((link, index) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand"
-                style={{
-                  opacity: open ? 1 : 0,
-                  transform: open ? "translateY(0)" : "translateY(28px)",
-                  transition: open
-                    ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
-                    : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {NAV_LINKS.map((link, index) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand"
+              style={{
+                opacity: open ? 1 : 0,
+                transform: open ? "translateY(0)" : "translateY(28px)",
+                transition: open
+                  ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
+                  : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
           <div
             style={{
               opacity: open ? 1 : 0,
@@ -244,21 +242,21 @@ export function Header() {
                 : "opacity 0.25s ease-out, transform 0.3s ease-in",
             }}
           >
-            <TribeButton href="/contact" variant="outline-light">
+            <TribeButton href="/contact" variant="outline-light" onClick={() => setOpen(false)}>
               Start a conversation
             </TribeButton>
           </div>
           <div
-            className="flex items-center gap-3 font-caption text-xs uppercase tracking-wider text-brand-light/50"
+            className="flex items-center gap-4 font-tribe-caption text-brand-light/50"
             style={{
               opacity: open ? 1 : 0,
               transition: open ? "opacity 0.5s ease-out 0.66s" : "opacity 0.25s ease-out",
             }}
           >
             {SOCIAL_LINKS.map((link, i) => (
-              <span key={link.href} className="flex items-center gap-3">
+              <span key={link.href} className="flex items-center gap-x-3">
                 {i > 0 ? <span>•</span> : null}
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-caption text-xs uppercase tracking-wider transition-all duration-300 hover:text-brand">
                   {link.label}
                 </a>
               </span>

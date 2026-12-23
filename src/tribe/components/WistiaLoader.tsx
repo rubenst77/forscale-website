@@ -11,7 +11,6 @@ export function WistiaLoader() {
     players.forEach((player) => {
       const id = player.getAttribute("media-id");
       if (id) ids.add(id);
-      (player as HTMLElement).style.opacity = "1";
     });
     ids.forEach((id) => {
       const src = `https://fast.wistia.com/embed/${id}.js`;

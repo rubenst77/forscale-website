@@ -23,10 +23,10 @@ export default async function CaseStudyPage({ params }: Props) {
   const item = cases.find((entry) => entry.slug === slug);
   if (!item) notFound();
   return (
-    <main className="relative w-full">
+    <main className="case-study-hero relative isolate w-full">
       {item.bodyHtml ? (
         <>
-          <CaseStudyVisual />
+          <CaseStudyVisual slug={item.slug} />
           <HtmlBody html={item.bodyHtml} />
         </>
       ) : (

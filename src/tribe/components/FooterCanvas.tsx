@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const COLORS = [
   "#65D9EE",
@@ -47,6 +51,19 @@ export function FooterCanvas() {
     observer.observe(canvas);
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wordmark = document.getElementById("footer-wordmark");
+    let tween: gsap.core.Tween | null = null;
+    if (wordmark && !reduce) {
+      tween = gsap.fromTo(
+        canvas,
+        { y: 200 },
+        {
+          y: 0,
+          ease: "none",
+          scrollTrigger: { trigger: wordmark, start: "top bottom", end: "bottom bottom", scrub: true },
+        },
+      );
+    }
     const signs = Array.from({ length: 64 }, (_, i) => (i % 2 === 0 ? 1 : -1));
     const speeds = Array.from({ length: 64 }, (_, i) => 0.5 + 1.2 * hash(7 * i + 3));
     const golden = Math.PI * (3 - Math.sqrt(5));
@@ -93,6 +110,8 @@ export function FooterCanvas() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, []);
 

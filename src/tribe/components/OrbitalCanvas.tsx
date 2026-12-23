@@ -1,652 +1,405 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SITE } from "@/tribe/content/site";
+import { startOrbitalEngine, type EngineProps } from "@/tribe/components/orbital/engine";
+import {
+  cloneScene,
+  FLAG_KEYS,
+  HOME_SCENES,
+  INTRO_SCENE,
+  MENU_SCENE,
+  NUMERIC_KEYS,
+  type OrbitalScene,
+} from "@/tribe/components/orbital/scenes";
 
-type Scene = {
-  tilt: number;
-  rotation: number;
-  pan: number;
-  numRails: number;
-  meridians: number;
-  meridianDraw: number;
-  meridianSpread: number;
-  speed: number;
-  circleSize: number;
-  xOffset: number;
-  yOffset: number;
-  dotSize: number;
-  trailSize: number;
-  showOuter: number;
-  showInner: number;
-  showRails: number;
-  showConnections: number;
-  showCrown: number;
-  crownDensity: number;
-};
+gsap.registerPlugin(ScrollTrigger);
 
-const INTRO: Scene = {
-  tilt: 0,
-  rotation: 0,
-  pan: 0,
-  numRails: 2,
-  meridians: 8,
-  meridianDraw: 0,
-  meridianSpread: 360,
-  speed: 100,
-  circleSize: 60,
-  xOffset: 0,
-  yOffset: 0,
-  dotSize: 24,
-  trailSize: 20,
-  showOuter: 1,
-  showInner: 1,
-  showRails: 1,
-  showConnections: 0,
-  showCrown: 0,
-  crownDensity: 160,
-};
-
-const SCENES: Scene[] = [
-  {
-    tilt: 68,
-    rotation: 0,
-    pan: 0,
-    numRails: 2,
-    meridians: 8,
-    meridianDraw: 100,
-    meridianSpread: 360,
-    speed: 15,
-    circleSize: 60,
-    xOffset: 0,
-    yOffset: 0,
-    dotSize: 24,
-    trailSize: 20,
-    showOuter: 1,
-    showInner: 1,
-    showRails: 1,
-    showConnections: 0,
-    showCrown: 0,
-    crownDensity: 160,
-  },
-  {
-    tilt: 0,
-    rotation: 90,
-    pan: 0,
-    numRails: 2,
-    meridians: 8,
-    meridianDraw: 100,
-    meridianSpread: 0,
-    speed: 24,
-    circleSize: 40,
-    xOffset: 0,
-    yOffset: 0,
-    dotSize: 20,
-    trailSize: 0,
-    showOuter: 1,
-    showInner: 1,
-    showRails: 1,
-    showConnections: 1,
-    showCrown: 0,
-    crownDensity: 20,
-  },
-  {
-    tilt: 0,
-    rotation: 0,
-    pan: 0,
-    numRails: 20,
-    meridians: 0,
-    meridianDraw: 100,
-    meridianSpread: 0,
-    speed: 6,
-    circleSize: 60,
-    xOffset: 0.3,
-    yOffset: 0,
-    dotSize: 20,
-    trailSize: 0,
-    showOuter: 1,
-    showInner: 0,
-    showRails: 1,
-    showConnections: 1,
-    showCrown: 1,
-    crownDensity: 20,
-  },
-  {
-    tilt: 0,
-    rotation: 0,
-    pan: 0,
-    numRails: 6,
-    meridians: 0,
-    meridianDraw: 100,
-    meridianSpread: 0,
-    speed: 6,
-    circleSize: 50,
-    xOffset: -0.25,
-    yOffset: 0,
-    dotSize: 20,
-    trailSize: 0,
-    showOuter: 1,
-    showInner: 1,
-    showRails: 1,
-    showConnections: 0,
-    showCrown: 0,
-    crownDensity: 20,
-  },
-  {
-    tilt: 0,
-    rotation: 0,
-    pan: 0,
-    numRails: 0,
-    meridians: 0,
-    meridianDraw: 0,
-    meridianSpread: 0,
-    speed: 0,
-    circleSize: 0,
-    xOffset: 0,
-    yOffset: 0,
-    dotSize: 0,
-    trailSize: 0,
-    showOuter: 0,
-    showInner: 0,
-    showRails: 0,
-    showConnections: 0,
-    showCrown: 0,
-    crownDensity: 20,
-  },
-];
-
-const DOT_COLORS = ["#65D9EE", "#FF7C0F", "#FEDE59", "#AD5913"];
-const INTRO_COLORS = ["#0A99C3", "#FEDE59", "#65D9EE", "#AD5913"];
-const OVERLAY_COLORS = ["#3B89A8", "#A77D5E"];
-
-function lerp(a: number, b: number, t: number) {
-  return a + (b - a) * t;
+function applyResponsive(scene: OrbitalScene, width: number) {
+  const next = cloneScene(scene);
+  const mobile = width < 768;
+  next.xOffset = scene.xOffset * width * (mobile && scene.xOffset > 0 ? 1.7 : 1);
+  if (mobile && scene.rotation === 90 && scene.circleSize <= 40) next.circleSize = scene.circleSize * 1.45;
+  if (mobile && scene.circleSize >= 50 && scene.numRails >= 6) next.dotSize = scene.dotSize * 0.8;
+  return next;
 }
 
-function clamp(n: number, min = 0, max = 1) {
-  return Math.max(min, Math.min(max, n));
+function pickNumeric(scene: OrbitalScene) {
+  const next: Record<string, number> = {};
+  NUMERIC_KEYS.forEach((key) => {
+    next[key] = scene[key];
+  });
+  return next;
 }
 
-function easeOut(t: number) {
-  return 1 - Math.pow(1 - t, 3);
+function applyFlags(target: OrbitalScene, scene: OrbitalScene, snapRails = false) {
+  FLAG_KEYS.forEach((key) => {
+    scene[key] = target[key];
+  });
+  scene.dotStagger = target.dotStagger;
+  scene.isAbove = target.isAbove;
+  if (snapRails) scene.numRails = target.numRails;
 }
 
-function mixScene(a: Scene, b: Scene, t: number): Scene {
+function toEngine(scene: OrbitalScene, extras: Partial<EngineProps>): EngineProps {
   return {
-    tilt: lerp(a.tilt, b.tilt, t),
-    rotation: lerp(a.rotation, b.rotation, t),
-    pan: lerp(a.pan, b.pan, t),
-    numRails: lerp(a.numRails, b.numRails, t),
-    meridians: lerp(a.meridians, b.meridians, t),
-    meridianDraw: lerp(a.meridianDraw, b.meridianDraw, t),
-    meridianSpread: lerp(a.meridianSpread, b.meridianSpread, t),
-    speed: lerp(a.speed, b.speed, t),
-    circleSize: lerp(a.circleSize, b.circleSize, t),
-    xOffset: lerp(a.xOffset, b.xOffset, t),
-    yOffset: lerp(a.yOffset, b.yOffset, t),
-    dotSize: lerp(a.dotSize, b.dotSize, t),
-    trailSize: lerp(a.trailSize, b.trailSize, t),
-    showOuter: lerp(a.showOuter, b.showOuter, t),
-    showInner: lerp(a.showInner, b.showInner, t),
-    showRails: lerp(a.showRails, b.showRails, t),
-    showConnections: lerp(a.showConnections, b.showConnections, t),
-    showCrown: lerp(a.showCrown, b.showCrown, t),
-    crownDensity: lerp(a.crownDensity, b.crownDensity, t),
+    numRails: scene.numRails,
+    circleSize: scene.circleSize,
+    railSpacing: 0,
+    xOffset: scene.xOffset,
+    clampXOffset: true,
+    speed: scene.speed,
+    dotSize: scene.dotSize,
+    uniformDots: false,
+    dotScale: scene.dotScale,
+    dotStagger: scene.dotStagger,
+    trailSize: scene.trailSize,
+    draw: scene.draw,
+    tilt: scene.tilt,
+    rotation: scene.rotation,
+    pan: scene.pan,
+    restTilt: 85,
+    restPan: 0,
+    yOffset: scene.yOffset,
+    showOuter: scene.showOuter,
+    showInner: scene.showInner,
+    showRails: scene.showRails,
+    phase: scene.phase,
+    overlap: scene.overlap,
+    showConnections: scene.showConnections,
+    showCrown: scene.showCrown,
+    crownDensity: scene.crownDensity,
+    meridians: scene.meridians,
+    meridianSpread: scene.meridianSpread,
+    meridianDraw: scene.meridianDraw,
+    showIntersections: false,
+    spinRings: true,
+    uniformSpin: false,
+    ringSpinScale: 0.1,
+    peelRings: false,
+    ringSeed: 0,
+    ringDots: false,
+    solidRings: false,
+    ringOrbit: 0,
+    activeRing: -1,
+    spinDriver: 0,
+    flatHalo: 0,
+    circleColor: "#C7BDB2",
+    background: null,
+    heroText: null,
+    scrollText: null,
+    staticText: false,
+    dotBlendMode: "multiply",
+    overlayDots: null,
+    baseColorFade: null,
+    ...extras,
   };
 }
 
-function sectionProgress(id: string, start: number, end: number) {
-  const el = document.getElementById(id);
-  if (!el) return 0;
-  const rect = el.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const from = vh * start;
-  const to = vh * end;
-  return clamp((from - rect.top) / Math.max(1, from - to));
-}
-
-function sceneFromScroll(): Scene {
-  const articles = sectionProgress("articles", 0.6, 0.2);
-  if (articles > 0) return mixScene(SCENES[3], SCENES[4], articles);
-  const partners = sectionProgress("partners", 0.7, 0.4);
-  if (partners > 0) return mixScene(SCENES[2], SCENES[3], partners);
-  const model = sectionProgress("model", 0.75, 0.5);
-  if (model > 0) return mixScene(SCENES[1], SCENES[2], model);
-  const work = sectionProgress("what-we-do", 0.7, 0.4);
-  if (work > 0) return mixScene(SCENES[0], SCENES[1], work);
-  return SCENES[0];
-}
-
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
-  const words = text.split(" ");
-  const lines: string[] = [];
-  let current = "";
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (ctx.measureText(next).width > maxWidth && current) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = next;
-    }
-  }
-  if (current) lines.push(current);
-  return lines;
-}
-
-type Glyph = { ch: string; x: number; y: number; order: number };
-
-function layoutText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  width: number,
-  height: number,
-  font: string,
-  maxWidth: number,
-  lineHeight: number,
-  anchor: "center" | "bottom",
-  bottom = 108,
-) {
-  ctx.font = font;
-  const lines = wrapLines(ctx, text, maxWidth);
-  const glyphs: Glyph[] = [];
-  const block = lines.length * lineHeight;
-  const top = anchor === "center" ? height / 2 - block / 2 : height - bottom - block;
-  lines.forEach((line, li) => {
-    const chars = Array.from(line);
-    const total = ctx.measureText(line).width;
-    let x = width / 2 - total / 2;
-    chars.forEach((ch) => {
-      const w = ctx.measureText(ch).width;
-      if (ch !== " ") glyphs.push({ ch, x: x + w / 2, y: top + li * lineHeight + lineHeight * 0.78, order: 0 });
-      x += w;
-    });
-  });
-  const order = glyphs.map((_, i) => i);
-  for (let i = order.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  order.forEach((glyphIndex, rank) => {
-    glyphs[glyphIndex].order = rank;
-  });
-  return glyphs;
-}
-
-type OrbitalCanvasProps = {
-  heading?: string;
-  caption?: string;
-  scrollHeading?: string;
-};
-
-export function OrbitalCanvas({
-  heading = "AI that ships, scales, and compounds.",
-  caption = "TRIBE MAKES AI WORK IN THE ENTERPRISE.",
-  scrollHeading = "We embed. We build. We don't stop until it's in production.",
-}: OrbitalCanvasProps) {
-  const ref = useRef<HTMLCanvasElement>(null);
+export function OrbitalCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isAbove, setIsAbove] = useState(isHome);
+  const sceneRef = useRef<OrbitalScene>(cloneScene(isHome ? INTRO_SCENE : HOME_SCENES[0]));
+  const propsRef = useRef<EngineProps>(toEngine(cloneScene(isHome ? INTRO_SCENE : HOME_SCENES[0]), {}));
+  const introTween = useRef<gsap.core.Tween | null>(null);
+  const menuTween = useRef<gsap.core.Tween | null>(null);
+  const introDone = useRef(!isHome);
+  const restReady = useRef(false);
+  const mouseTween = useRef<gsap.core.Tween | null>(null);
+  const parallax = useRef({ tilt: 85, pan: 0 });
 
   useEffect(() => {
-    const canvas = ref.current;
+    const onToggle = (event: Event) => {
+      const detail = (event as CustomEvent<{ open: boolean }>).detail;
+      setMenuOpen(Boolean(detail?.open));
+    };
+    window.addEventListener("nav:toggle", onToggle);
+    return () => window.removeEventListener("nav:toggle", onToggle);
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    return startOrbitalEngine(canvas, () => propsRef.current);
+  }, []);
 
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
     let frame = 0;
-    let start = 0;
-    let phase = 0;
-    let last = 0;
-    let mouseTilt = 68;
-    let mousePan = 0;
-    const trails: { x: number; y: number }[][] = [];
-    const overlayTrails: { x: number; y: number }[][] = [];
-    let headingGlyphs: Glyph[] = [];
-    let captionGlyphs: Glyph[] = [];
-    let scrollGlyphs: Glyph[] = [];
-    let textKey = "";
-
-    const onMove = (event: MouseEvent) => {
-      if (window.scrollY > 0) return;
-      const nx = (event.clientX - width / 2) / (width / 2);
-      const ny = (event.clientY - height / 2) / (height / 2);
-      mouseTilt = 68 + ny * 5;
-      mousePan = nx * 6;
+    const tick = () => {
+      const scene = sceneRef.current;
+      const homeRest = isHome && !menuOpen && restReady.current && window.scrollY === 0;
+      propsRef.current = toEngine(scene, {
+        tilt: homeRest ? parallax.current.tilt : scene.tilt,
+        pan: homeRest ? parallax.current.pan : scene.pan,
+        clampXOffset: !menuOpen,
+        circleColor: menuOpen ? "rgba(199, 189, 178, 0.15)" : "#C7BDB2",
+        background: isHome && !menuOpen ? "#FAFAF8" : null,
+        heroText: isHome && !menuOpen ? { heading: SITE.heading, caption: "" } : null,
+        scrollText: isHome && !menuOpen ? { sentences: SITE.scrollSentences, selector: "#what-we-do" } : null,
+        staticText: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        overlayDots:
+          isHome && !menuOpen
+            ? {
+                colors: ["#3B89A8", "#FF7C0F"],
+                blendMode: "hard-light",
+                sizeMul: 2.7,
+                trailFrames: 100,
+                fadeVh: 0.6,
+                minShrink: 1,
+              }
+            : null,
+        baseColorFade:
+          isHome && !menuOpen
+            ? {
+                colors: ["#0A99C3", "#FEDE59"],
+                fadeVh: 0.6,
+                shift: { selector: "#model", colors: [null, "#FEDE59", "#FF7C0F"] },
+              }
+            : null,
+      });
+      setIsAbove(isHome && scene.isAbove && !menuOpen);
+      frame = requestAnimationFrame(tick);
     };
-    window.addEventListener("mousemove", onMove);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [isHome, menuOpen]);
 
-    const project = (
-      x: number,
-      y: number,
-      z: number,
-      cx: number,
-      cy: number,
-      tilt: number,
-      pan: number,
-    ) => {
-      const cosT = Math.cos(tilt);
-      const sinT = Math.sin(tilt);
-      const cosP = Math.cos(pan);
-      const sinP = Math.sin(pan);
-      const y1 = y * cosT - z * sinT;
-      const z1 = y * sinT + z * cosT;
-      const x2 = x * cosP + z1 * sinP;
-      const z2 = -x * sinP + z1 * cosP;
-      const depth = 1.5 * Math.min(width, height);
-      const scale = depth / Math.max(1, depth - z2);
-      return [cx + x2 * scale, cy + y1 * scale] as const;
-    };
-
-    const drawRing = (
-      cx: number,
-      cy: number,
-      radius: number,
-      tilt: number,
-      pan: number,
-      rotation: number,
-      drawAmt: number,
-      dashed: boolean,
-    ) => {
-      const steps = 120;
-      const count = Math.max(2, Math.round(steps * drawAmt));
-      ctx.beginPath();
-      for (let i = 0; i <= count; i += 1) {
-        const a = rotation + (i / steps) * Math.PI * 2;
-        const [px, py] = project(Math.cos(a) * radius, Math.sin(a) * radius, 0, cx, cy, tilt, pan);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      if (dashed) {
-        ctx.setLineDash([2, 4]);
-        ctx.lineCap = "round";
-      } else {
-        ctx.setLineDash([]);
-        ctx.lineCap = "butt";
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-    };
-
-    const draw = (now: number) => {
-      if (!start) start = now;
-      const t = (now - start) / 1000;
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-      last = now;
-      const intro = reduce ? 1 : clamp(t / 2.4);
-      const introEase = easeOut(intro);
-      const scrolled = sceneFromScroll();
-      const base = mixScene(INTRO, SCENES[0], introEase);
-      const scene = window.scrollY > 8 ? mixScene(base, scrolled, 1) : base;
-      if (window.scrollY === 0 && intro >= 1) {
-        scene.tilt = lerp(scene.tilt, mouseTilt, 0.04);
-        scene.pan = lerp(scene.pan, mousePan, 0.04);
-      }
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
-      const articles = document.getElementById("articles");
-      const articlesTop = articles?.getBoundingClientRect().top ?? Infinity;
-      const fade = clamp((articlesTop - height * 0.12) / (height * 0.5));
-      if (fade <= 0.01) {
-        frame = requestAnimationFrame(draw);
+  useEffect(() => {
+    if (!isHome) {
+      introDone.current = true;
+      restReady.current = false;
+      return;
+    }
+    const width = window.innerWidth;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || window.scrollY !== 0) {
+      Object.assign(sceneRef.current, applyResponsive(HOME_SCENES[0], width));
+      introDone.current = true;
+      restReady.current = window.scrollY === 0;
+      return;
+    }
+    Object.assign(sceneRef.current, applyResponsive(INTRO_SCENE, width));
+    const from = pickNumeric(sceneRef.current);
+    const target = applyResponsive(HOME_SCENES[0], width);
+    introTween.current?.kill();
+    introTween.current = gsap.to(from, {
+      ...pickNumeric(target),
+      duration: 2.4,
+      ease: "power3.out",
+      onUpdate: () => {
+        Object.assign(sceneRef.current, from, { numRails: Math.round(from.numRails) });
+      },
+      onComplete: () => {
+        Object.assign(sceneRef.current, target);
+        introTween.current = null;
+        introDone.current = true;
+        restReady.current = true;
+      },
+    });
+    const onScroll = () => {
+      if (window.scrollY === 0) return;
+      if (!introTween.current) {
+        window.removeEventListener("scroll", onScroll);
         return;
       }
-
-      const radius = Math.min(width, height) * (scene.circleSize / 100);
-      const cx = width * (0.5 + scene.xOffset * 0.28);
-      const cy = height * 0.5 - scene.yOffset * 0.01 * height;
-      const tilt = (scene.tilt * Math.PI) / 180;
-      const pan = (scene.pan * Math.PI) / 180;
-      const rotation = (scene.rotation * Math.PI) / 180;
-      phase += (scene.speed / 50) * dt;
-
-      ctx.strokeStyle = "rgba(138,130,118,0.55)";
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = fade;
-
-      if (scene.showOuter > 0.02) {
-        ctx.globalAlpha = fade * scene.showOuter;
-        drawRing(cx, cy, radius, tilt, pan, rotation, 1, scene.meridianDraw < 99);
-      }
-      if (scene.showInner > 0.02) {
-        ctx.globalAlpha = fade * scene.showInner;
-        drawRing(cx, cy, radius * 0.5, tilt, pan, rotation, 1, false);
-      }
-
-      const rails = Math.max(0, Math.round(scene.numRails));
-      if (scene.showRails > 0.02 && rails > 0) {
-        for (let i = 0; i < rails; i += 1) {
-          const a = rotation + (i / rails) * Math.PI * 2;
-          const ox = scene.xOffset !== 0 ? Math.cos(a) * radius * 0.18 : 0;
-          const oy = scene.xOffset !== 0 ? Math.sin(a) * radius * 0.12 : 0;
-          ctx.globalAlpha = fade * scene.showRails * 0.5;
-          ctx.lineWidth = 0.8;
-          drawRing(cx + ox, cy + oy, radius * (0.92 + (i % 3) * 0.04), tilt, pan, a, 1, true);
-        }
-      }
-
-      const meridians = Math.round(scene.meridians);
-      if (meridians > 0 && scene.meridianDraw > 1) {
-        ctx.strokeStyle = "rgba(138,130,118,0.42)";
-        ctx.lineWidth = 0.9;
-        for (let i = 0; i < meridians; i += 1) {
-          const spread = (Math.max(scene.meridianSpread, 180) * Math.PI) / 180;
-          const a = rotation + (i / meridians) * spread;
-          ctx.globalAlpha = fade * 0.85;
-          const steps = 100;
-          const count = Math.max(2, Math.round(steps * (scene.meridianDraw / 100)));
-          ctx.beginPath();
-          ctx.setLineDash([1.5, 5]);
-          for (let s = 0; s <= count; s += 1) {
-            const u = (s / steps) * Math.PI * 2;
-            const x = Math.cos(u) * radius * 1.05;
-            const y = Math.sin(u) * radius * 0.95;
-            const xr = x * Math.cos(a) - y * Math.sin(a) * 0.15;
-            const yr = x * Math.sin(a) * 0.35 + y * Math.cos(a);
-            const [px, py] = project(xr, yr, 0, cx, cy, tilt * 0.35, pan);
-            if (s === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
-
-      if (scene.showCrown > 0.02) {
-        const ticks = Math.max(24, Math.round(scene.crownDensity * 4));
-        ctx.strokeStyle = "rgba(169,161,151,0.7)";
-        ctx.lineWidth = 0.6;
-        for (let i = 0; i < ticks; i += 1) {
-          const a = rotation + (i / ticks) * Math.PI * 2;
-          const [x1, y1] = project(Math.cos(a) * radius, Math.sin(a) * radius, 0, cx, cy, tilt, pan);
-          const [x2, y2] = project(Math.cos(a) * radius * 1.1, Math.sin(a) * radius * 1.1, 0, cx, cy, tilt, pan);
-          ctx.globalAlpha = fade * scene.showCrown;
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-        }
-      }
-
-      if (scene.showConnections > 0.02) {
-        ctx.strokeStyle = "rgba(169,161,151,0.45)";
-        ctx.lineWidth = 0.5;
-        ctx.globalAlpha = fade * scene.showConnections;
-        for (let i = 0; i < 4; i += 1) {
-          const a = phase + (i * Math.PI) / 2;
-          const [x1, y1] = project(Math.cos(a) * radius * 0.5, Math.sin(a) * radius * 0.5, 0, cx, cy, tilt, pan);
-          const [x2, y2] = project(Math.cos(a) * radius, Math.sin(a) * radius, 0, cx, cy, tilt, pan);
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-        }
-      }
-
-      const dots: { x: number; y: number }[] = [];
-      const colorFade = clamp(window.scrollY / (height * 0.6));
-      for (let i = 0; i < 4; i += 1) {
-        const a = phase + (i * Math.PI) / 2;
-        const [x, y] = project(Math.cos(a) * radius, Math.sin(a) * radius, 0, cx, cy, tilt, pan);
-        dots.push({ x, y });
-      }
-
-      const trailLen = Math.round(scene.trailSize);
-      if (trailLen > 0) {
-        trails.push(dots.map((d) => ({ ...d })));
-        if (trails.length > trailLen) trails.shift();
-        ctx.globalCompositeOperation = "multiply";
-        trails.forEach((snapshot, index) => {
-          const alpha = 0.9 * Math.pow(1 - (trails.length - 1 - index) / trails.length, 2);
-          snapshot.forEach((dot, i) => {
-            ctx.globalAlpha = fade * alpha;
-            ctx.fillStyle = colorFade < 1 ? INTRO_COLORS[i] : DOT_COLORS[i];
-            ctx.beginPath();
-            ctx.arc(dot.x, dot.y, scene.dotSize / 2, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        });
-      }
-
-      ctx.globalCompositeOperation = "multiply";
-      dots.forEach((dot, i) => {
-        ctx.globalAlpha = fade;
-        ctx.fillStyle = colorFade < 1 ? INTRO_COLORS[i] : DOT_COLORS[i];
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, Math.max(0, scene.dotSize / 2), 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      const overlayFade = clamp(1 - window.scrollY / (height * 0.6));
-      if (overlayFade > 0.01 && dots.length >= 2) {
-        const overlay = dots.slice(0, 2);
-        overlayTrails.push(overlay.map((d) => ({ ...d })));
-        if (overlayTrails.length > 100) overlayTrails.shift();
-        ctx.globalCompositeOperation = "hard-light";
-        overlayTrails.forEach((snapshot, index) => {
-          const alpha = 0.9 * Math.pow(1 - (overlayTrails.length - 1 - index) / overlayTrails.length, 2) * overlayFade;
-          snapshot.forEach((dot, i) => {
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = OVERLAY_COLORS[i];
-            ctx.beginPath();
-            ctx.arc(dot.x, dot.y, (scene.dotSize / 2) * 2.7, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        });
-        overlay.forEach((dot, i) => {
-          ctx.globalAlpha = overlayFade;
-          ctx.fillStyle = OVERLAY_COLORS[i];
-          ctx.beginPath();
-          ctx.arc(dot.x, dot.y, (scene.dotSize / 2) * 2.7, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-
-      ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 1;
-
-      const hideText = articlesTop < height * 0.72;
-      const work = document.getElementById("what-we-do");
-      const workProgress = work
-        ? clamp((window.innerHeight * 0.7 - work.getBoundingClientRect().top) / (window.innerHeight * 0.9))
-        : 0;
-      const showScrollCopy = workProgress > 0.08 && workProgress < 0.92;
-      const headingSize = width < 768 ? 36 : 60;
-      const captionSize = width < 768 ? 12 : 14;
-      const key = `${width}x${height}|${heading}|${caption}|${scrollHeading}`;
-      if (key !== textKey) {
-        headingGlyphs = layoutText(
-          ctx,
-          heading,
-          width,
-          height,
-          `400 ${headingSize}px TribeSerif, serif`,
-          Math.min(width * (width < 768 ? 0.9 : 0.78), 980),
-          width < 768 ? 40 : 60,
-          "center",
-        );
-        captionGlyphs = layoutText(
-          ctx,
-          caption,
-          width,
-          height,
-          `400 ${captionSize}px TribeCaption, sans-serif`,
-          Math.min(width * 0.75, 720),
-          width < 768 ? 16 : 20,
-          "bottom",
-          width < 768 ? 150 : 118,
-        );
-        scrollGlyphs = layoutText(
-          ctx,
-          scrollHeading,
-          width,
-          height,
-          `400 ${headingSize}px TribeSerif, serif`,
-          Math.min(width * 0.62, 820),
-          width < 768 ? 40 : 60,
-          "center",
-        );
-        textKey = key;
-      }
-
-      const paint = (glyphs: Glyph[], font: string, appear: number, fadeOut: number) => {
-        ctx.font = font;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "alphabetic";
-        glyphs.forEach((glyph) => {
-          const local = clamp((appear - glyph.order * 0.018) / 0.16);
-          const opacity = local * (1 - fadeOut);
-          if (opacity <= 0.01) return;
-          ctx.globalAlpha = opacity;
-          ctx.fillStyle = local < 1 ? "#65D9EE" : "#06141B";
-          ctx.fillText(glyph.ch, glyph.x, glyph.y);
-        });
-        ctx.globalAlpha = 1;
-      };
-
-      if (!hideText) {
-        if (!showScrollCopy) {
-          paint(headingGlyphs, `400 ${headingSize}px TribeSerif, serif`, reduce ? 99 : t, workProgress);
-          paint(captionGlyphs, `400 ${captionSize}px TribeCaption, sans-serif`, reduce ? 99 : Math.max(0, t - 0.35), workProgress);
-        } else {
-          paint(scrollGlyphs, `400 ${headingSize}px TribeSerif, serif`, reduce ? 99 : 0.4 + workProgress, 1 - Math.min(1, (0.92 - workProgress) / 0.12));
-        }
-      }
-
-      frame = requestAnimationFrame(draw);
+      introTween.current.kill();
+      introTween.current = null;
+      Object.assign(sceneRef.current, applyResponsive(HOME_SCENES[0], window.innerWidth));
+      introDone.current = true;
+      restReady.current = false;
+      window.removeEventListener("scroll", onScroll);
+      ScrollTrigger.refresh();
     };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      introTween.current?.kill();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome]);
 
-    document.fonts.ready.then(() => {
-      frame = requestAnimationFrame(draw);
+  useEffect(() => {
+    if (!isHome) return;
+    const width = window.innerWidth;
+    const triggers: ScrollTrigger[] = [];
+    const tweens: gsap.core.Tween[] = [];
+    const ranges = [
+      { selector: "#what-we-do", start: "top 70%", end: "top 40%", from: 0, to: 1, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
+      { selector: "#model", start: "top 75%", end: "top center", from: 1, to: 2, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
+      { selector: "#partners", start: "top 70%", end: "top 40%", from: 2, to: 3, scrub: 1.2, snapNumRails: true, leadXOffset: true },
+      { selector: "#articles", start: "top 60%", end: "top 20%", from: 3, to: 5, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
+    ];
+
+    ranges.forEach((range) => {
+      const fromScene = applyResponsive(HOME_SCENES[range.from], width);
+      const toScene = applyResponsive(HOME_SCENES[range.to], width);
+      const numeric = pickNumeric(fromScene);
+      const tween = gsap.fromTo(
+        numeric,
+        pickNumeric(fromScene),
+        {
+          ...pickNumeric(toScene),
+          ease: "power1.inOut",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: range.selector,
+            start: range.start,
+            end: range.end,
+            scrub: range.scrub,
+            onEnter: () => {
+              if (range.from === 0) restReady.current = false;
+              applyFlags(toScene, sceneRef.current, range.snapNumRails);
+            },
+            onUpdate: (self) => {
+              if (self.progress > 0) applyFlags(toScene, sceneRef.current, range.snapNumRails);
+            },
+            onLeaveBack: () => {
+              if (range.from === 0) {
+                restReady.current = true;
+                parallax.current.tilt = 85;
+                parallax.current.pan = 0;
+              }
+              applyFlags(fromScene, sceneRef.current, range.snapNumRails);
+            },
+          },
+          onUpdate: () => {
+            if (menuOpen || introTween.current) return;
+            Object.assign(sceneRef.current, numeric, {
+              numRails: range.snapNumRails ? sceneRef.current.numRails : Math.round(numeric.numRails),
+              ...(range.leadXOffset ? { xOffset: sceneRef.current.xOffset } : {}),
+            });
+          },
+        },
+      );
+      tweens.push(tween);
+      if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+
+      if (range.leadXOffset) {
+        const lead = { xOffset: fromScene.xOffset };
+        const leadTween = gsap.fromTo(
+          lead,
+          { xOffset: fromScene.xOffset },
+          {
+            xOffset: toScene.xOffset,
+            ease: "power1.inOut",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: range.selector,
+              start: "top 90%",
+              end: "top 45%",
+              scrub: range.scrub,
+            },
+            onUpdate: () => {
+              if (menuOpen || introTween.current) return;
+              sceneRef.current.xOffset = lead.xOffset;
+            },
+          },
+        );
+        tweens.push(leadTween);
+        if (leadTween.scrollTrigger) triggers.push(leadTween.scrollTrigger);
+      }
     });
 
+    ScrollTrigger.refresh();
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMove);
+      tweens.forEach((tween) => tween.kill());
+      triggers.forEach((trigger) => trigger.kill());
     };
-  }, [caption, heading, scrollHeading]);
+  }, [isHome, menuOpen]);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const onMove = (event: MouseEvent) => {
+      if (!restReady.current || window.scrollY !== 0 || menuOpen) return;
+      const height = window.innerHeight;
+      const tilt = 85 + ((event.clientY - height / 2) / (height / 2)) * 5;
+      const pan = 6 * ((event.clientX - window.innerWidth / 2) / (window.innerWidth / 2));
+      mouseTween.current?.kill();
+      mouseTween.current = gsap.to(parallax.current, {
+        tilt,
+        pan,
+        duration: 4,
+        ease: "power2.out",
+        overwrite: true,
+      });
+    };
+    const onScroll = () => {
+      if (window.scrollY > 0) {
+        mouseTween.current?.kill();
+        mouseTween.current = null;
+        parallax.current.tilt = 85;
+        parallax.current.pan = 0;
+      }
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("scroll", onScroll);
+      mouseTween.current?.kill();
+    };
+  }, [isHome, menuOpen]);
+
+  useEffect(() => {
+    const width = window.innerWidth;
+    const mobile = width < 768;
+    const menuScene = applyResponsive(
+      {
+        ...MENU_SCENE,
+        circleSize: mobile ? 90 : MENU_SCENE.circleSize,
+        xOffset: width * (mobile ? 0.35 : 0.28),
+      },
+      width,
+    );
+    menuScene.xOffset = width * (mobile ? 0.35 : 0.28);
+    menuScene.circleSize = mobile ? 90 : MENU_SCENE.circleSize;
+
+    if (menuOpen) {
+      const from = {
+        ...menuScene,
+        draw: 0,
+        dotSize: 0,
+        circleSize: 0.6 * menuScene.circleSize,
+        speed: 100,
+      };
+      Object.assign(sceneRef.current, from);
+      const numeric = pickNumeric(from);
+      menuTween.current?.kill();
+      menuTween.current = gsap.to(numeric, {
+        ...pickNumeric(menuScene),
+        duration: isHome ? 0.55 : 0.5,
+        ease: "power3.out",
+        onUpdate: () => {
+          Object.assign(sceneRef.current, numeric, { numRails: Math.round(numeric.numRails) });
+        },
+        onComplete: () => {
+          Object.assign(sceneRef.current, menuScene);
+        },
+      });
+      applyFlags(menuScene, sceneRef.current);
+      return;
+    }
+
+    if (!isHome) return;
+    menuTween.current?.kill();
+    ScrollTrigger.refresh();
+    restReady.current = window.scrollY === 0;
+  }, [menuOpen, isHome]);
+
+  const visible = isHome || menuOpen;
+  const zClass = menuOpen || (isHome && isAbove) ? (menuOpen ? "z-[60]" : "z-10") : "";
 
   return (
-    <canvas
-      ref={ref}
-      className="pointer-events-none fixed inset-0 z-0 h-screen w-screen"
-      aria-hidden="true"
-    />
+    <div
+      className={`pointer-events-none fixed inset-x-0 top-0 h-[100vh] ${zClass}`}
+      style={{ opacity: visible ? 1 : 0, transition: "opacity 400ms ease" }}
+    >
+      <canvas ref={canvasRef} className="h-full w-full" />
+    </div>
   );
 }

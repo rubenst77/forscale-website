@@ -11,7 +11,22 @@ export type ArticleCardData = {
   author?: string;
 };
 
+function truncateDescription(description: string, limit: number) {
+  if (description.length <= limit) return description;
+  const slice = description.slice(0, limit);
+  const lastSpace = slice.lastIndexOf(" ");
+  const trimmed = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
+  return `${trimmed.replace(/[\s.,;:—–-]+$/, "")}…`;
+}
+
+function cardDescription(item: ArticleCardData) {
+  const budget = 135 - item.title.length;
+  if (!item.description || budget < 55) return null;
+  return truncateDescription(item.description, budget);
+}
+
 export function ArticleCard({ item }: { item: ArticleCardData }) {
+  const description = cardDescription(item);
   return (
     <Link href={item.href} aria-label={item.title} className="group block h-full w-full">
       <article className="relative flex h-full min-h-[420px] flex-col items-start rounded-xl bg-white">
@@ -37,9 +52,9 @@ export function ArticleCard({ item }: { item: ArticleCardData }) {
           <h3 className="text-balance font-serif text-xl font-light leading-[1.3] tracking-[-0.01em] transition-colors duration-300 group-hover:text-accent-teal lg:text-2xl">
             {item.title}
           </h3>
-          {item.description ? (
+          {description ? (
             <p className="mt-1 line-clamp-4 font-sans text-sm leading-relaxed text-foreground-primary/55">
-              {item.description}
+              {description}
             </p>
           ) : null}
         </div>
@@ -89,7 +104,7 @@ export function FeaturedArticle({ item }: { item: ArticleCardData }) {
               {item.category}
             </span>
           ) : null}
-          <h2 className="max-w-md text-balance font-serif text-3xl font-light leading-[1.2] lg:text-4xl">{item.title}</h2>
+          <h2 className="max-w-[22ch] text-balance font-serif text-3xl font-light leading-[1.2] tracking-[-0.015em] lg:text-4xl">{item.title}</h2>
           {item.description ? (
             <p className="max-w-md text-sm leading-relaxed text-foreground-primary/55">{item.description}</p>
           ) : null}

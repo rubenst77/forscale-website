@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { CustomEase } from "gsap/CustomEase";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FadeChars } from "@/tribe/components/FadeChars";
+import { HomeCaption } from "@/tribe/components/HomeCaption";
 import { Lissajous } from "@/tribe/components/Lissajous";
-import { OrbitalCanvas } from "@/tribe/components/OrbitalCanvas";
 import { TribeButton } from "@/tribe/components/TribeButton";
 import { ArticleCard } from "@/tribe/components/ArticleCard";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
@@ -17,26 +20,34 @@ import {
 import { SITE } from "@/tribe/content/site";
 import articles from "@/tribe/content/articles.json";
 
+function logoHeight(width: number, height: number, base: number, min: number) {
+  const aspect = width > 0 && height > 0 ? width / height : 3;
+  return Math.min(base, Math.max(min, base / Math.sqrt(aspect)));
+}
+
 function LogoMark({
   src,
   alt,
   width,
   height,
+  hidden = false,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
+  hidden?: boolean;
 }) {
-  const displayH = 13;
+  const displayH = logoHeight(width, height, 36, 13);
   return (
     <span
-      aria-label={alt}
-      role="img"
-      className="inline-block shrink-0"
+      aria-label={hidden ? undefined : alt}
+      aria-hidden={hidden || undefined}
+      role={hidden ? undefined : "img"}
+      className="mr-24 inline-block shrink-0"
       style={{
         height: displayH,
-        width: (width / height) * displayH,
+        aspectRatio: `${width / height}`,
         backgroundColor: "#8A8276",
         maskImage: `url("${src}")`,
         maskRepeat: "no-repeat",
@@ -51,48 +62,95 @@ function LogoMark({
   );
 }
 
+gsap.registerPlugin(CustomEase, ScrollTrigger);
+const ctaEase = CustomEase.create("ctaEase", "M0,0 C0.625, 0.05, 0, 1 1,1");
+
+const MODEL_FIGURES = [
+  { animation: "scan" as const, rings: 3, duration: 8000 },
+  { a: 4, b: 6, animation: "reveal" as const, duration: 5000 },
+  { a: 1, b: 3, animation: "phase" as const, duration: 8000 },
+];
+
+function regionProgress(rect: DOMRect, innerHeight: number) {
+  const span = rect.height - innerHeight;
+  return span > 0 ? Math.min(-rect.top / span, 1) : 0;
+}
+
 export function HomePage() {
-  const [ctaVisible, setCtaVisible] = useState(false);
+  const ctaRef = useRef<HTMLDivElement>(null);
   const [scrollHint, setScrollHint] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    let visible = false;
+    const tick = () => {
       const section = document.getElementById("what-we-do");
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        const progress = 1 - rect.bottom / (rect.height + window.innerHeight);
-        setCtaVisible(progress > 0.15 && progress < 0.85);
+      const cta = ctaRef.current;
+      if (section && cta) {
+        const progress = regionProgress(section.getBoundingClientRect(), window.innerHeight);
+        const next = progress >= -40 / 108 && progress < 0.9;
+        if (next !== visible) {
+          visible = next;
+          if (next) {
+            gsap.fromTo(
+              cta,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.6, delay: 0.3, ease: ctaEase, overwrite: true },
+            );
+          } else {
+            gsap.to(cta, { opacity: 0, y: -14, duration: 0.6, ease: ctaEase, overwrite: true });
+          }
+          cta.style.pointerEvents = next ? "auto" : "none";
+        }
       }
       setScrollHint(window.scrollY < 40);
+      frame = requestAnimationFrame(tick);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-model-card]"));
+    const tweens = cards.slice(0, -1).map((card, index) =>
+      gsap.fromTo(
+        card,
+        { scale: 1 },
+        {
+          scale: 0.95,
+          ease: "none",
+          transformOrigin: "center center",
+          scrollTrigger: {
+            trigger: cards[index + 1],
+            start: "top bottom",
+            end: "top center",
+            scrub: true,
+          },
+        },
+      ),
+    );
+    return () => {
+      tweens.forEach((tween) => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      });
+    };
   }, []);
 
   const featured = articles.slice(0, 3);
+  const marqueeClients =
+    HOME_CLIENTS.length > 0 && HOME_CLIENTS.length < 8
+      ? Array.from({ length: Math.ceil(8 / HOME_CLIENTS.length) }, () => HOME_CLIENTS).flat()
+      : HOME_CLIENTS;
 
   return (
     <>
-      <OrbitalCanvas heading={SITE.heading} caption={SITE.caption.toUpperCase()} scrollHeading={SITE.sentence} />
+      <HomeCaption />
       <main className="container relative z-[1] flex flex-col px-5 lg:px-10">
         <section id="home" className="relative min-h-screen">
           <div className="sr-only">
             <h1>{SITE.heading}</h1>
             <p>{SITE.caption}</p>
-          </div>
-          <div className="absolute inset-x-0 bottom-16 flex flex-col items-center gap-8 lg:bottom-20">
-            <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4 overflow-hidden opacity-80 lg:flex-nowrap lg:gap-x-12">
-              {HOME_CLIENTS.map((client) => (
-                <LogoMark
-                  key={client.name}
-                  src={client.src}
-                  alt={`${client.name} logo`}
-                  width={client.width}
-                  height={client.height}
-                />
-              ))}
-            </div>
           </div>
         </section>
 
@@ -101,8 +159,9 @@ export function HomePage() {
             <h2>{SITE.sentence}</h2>
           </div>
           <div
-            className="fixed bottom-16 left-0 z-10 flex w-full justify-center"
-            style={{ opacity: ctaVisible ? 1 : 0, pointerEvents: ctaVisible ? "auto" : "none", transition: "opacity 0.6s" }}
+            ref={ctaRef}
+            className="fixed bottom-16 left-0 z-[53] flex w-full justify-center"
+            style={{ opacity: 0, pointerEvents: "none" }}
           >
             <TribeButton href="/contact">Start a conversation</TribeButton>
           </div>
@@ -111,26 +170,37 @@ export function HomePage() {
         <section id="model" className="relative mb-[30vh]">
           <div className="relative flex flex-col gap-4 lg:flex-row">
             <div className="lg:w-1/2">
-              <div className="sticky top-[50vh] flex h-[70vh] max-h-140 -translate-y-1/2 flex-col items-start justify-center gap-10 lg:max-h-160">
+              <div className="sticky top-[50vh] flex h-[70vh] max-h-140 max-w-md -translate-y-1/2 flex-col items-start justify-center gap-10 lg:max-h-160">
                 <FadeChars
                   text={HOME_MODEL.title}
-                  className="max-w-md whitespace-pre-line font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
+                  colorFlash
+                  className="whitespace-pre-line font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
                 />
-                <p className="max-w-md text-balance text-foreground-primary/80">{HOME_MODEL.subtitle}</p>
+                <FadeChars
+                  as="p"
+                  variant="body"
+                  colorFlash
+                  text={HOME_MODEL.subtitle}
+                  className="text-balance"
+                />
               </div>
             </div>
             <div className="relative z-20 flex flex-col items-end gap-[60vh] pt-[60vh] text-pretty lg:w-1/2 lg:pt-[140vh]">
-              {HOME_MODEL.cards.map((card) => (
+              {HOME_MODEL.cards.map((card, index) => (
                 <div key={card.title} className="sticky top-[50vh] -translate-y-1/2 lg:w-4/5">
                   <div
-                    className="relative flex h-[70vh] max-h-140 flex-col justify-between rounded-lg p-[30px] lg:max-h-160 lg:p-10"
+                    data-model-card=""
+                    className="flex h-[70vh] max-h-140 flex-col justify-between rounded-lg p-[30px] lg:max-h-160 lg:p-10"
                     style={{ backgroundColor: card.bg, color: card.fg }}
                   >
-                    <Lissajous color={card.fg} />
-                    <div className="flex flex-col gap-6">
-                      <h3 className="font-serif text-4xl font-light">{card.title}</h3>
-                      <p className="pr-0 lg:pr-8">{card.body}</p>
-                    </div>
+                    <Lissajous color={card.fg} dither grid uniformDots {...MODEL_FIGURES[index]} />
+                    <FadeChars
+                      as="h3"
+                      colorFlash={false}
+                      text={card.title}
+                      className="font-serif text-4xl font-light"
+                    />
+                    <FadeChars as="p" variant="body" text={card.body} />
                   </div>
                 </div>
               ))}
@@ -149,9 +219,12 @@ export function HomePage() {
                     text="Deep partnerships with the frontier."
                     className="font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
                   />
-                  <p>
-                    We work directly with the labs building today&apos;s best models — and engineer the systems that make them work at enterprise scale.
-                  </p>
+                  <FadeChars
+                    as="p"
+                    variant="body"
+                    colorFlash
+                    text="We work directly with the labs building today's best models — and engineer the systems that make them work at enterprise scale."
+                  />
                 </div>
                 <div className="grid grid-cols-2 gap-0.5">
                   {HOME_PARTNERS.map((partner) => (
@@ -169,7 +242,11 @@ export function HomePage() {
         <section id="articles" className="relative flex flex-col gap-12 pt-40 pb-20">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div className="flex max-w-2xl flex-col gap-5">
-              <p className="font-caption text-xs uppercase tracking-wider lg:text-sm">Insights</p>
+              <FadeChars
+                as="p"
+                text="Insights"
+                className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
+              />
               <FadeChars text="Notes from the field." className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl" />
             </div>
             <Link href="/articles" className="inline-flex shrink-0 items-center gap-2 font-caption text-sm uppercase tracking-wider">
@@ -198,7 +275,11 @@ export function HomePage() {
         <section id="newsroom" className="relative flex flex-col gap-12 pt-20 pb-40">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div className="flex max-w-2xl flex-col gap-5">
-              <p className="font-caption text-xs uppercase tracking-wider lg:text-sm">In the news</p>
+              <FadeChars
+                as="p"
+                text="In the news"
+                className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
+              />
               <FadeChars
                 text="Coverage and conversations from across the industry."
                 className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl"
@@ -219,6 +300,29 @@ export function HomePage() {
           </div>
         </section>
       </main>
+
+      <div
+        className={`fixed inset-x-0 bottom-16 z-[54] transition-all duration-500 lg:bottom-8 ${
+          scrollHint ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="container mx-auto px-6 lg:px-24">
+          <div className="marquee-mask w-full overflow-hidden">
+            <div className="marquee-track flex w-max items-center" style={{ animationDuration: "88s" }}>
+              {[...marqueeClients, ...marqueeClients].map((client, index) => (
+                <LogoMark
+                  key={`${client.name}-${index}`}
+                  src={client.src}
+                  alt={client.name}
+                  width={client.width}
+                  height={client.height}
+                  hidden={index >= marqueeClients.length}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div
         className={`fixed inset-x-0 bottom-4 z-[55] transition-all duration-500 lg:bottom-8 ${

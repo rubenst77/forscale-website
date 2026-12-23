@@ -9,7 +9,12 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, title, description }: PageHeroProps) {
   return (
     <section className="container mx-auto flex min-h-[70vh] flex-col justify-end gap-6 px-5 pt-40 pb-16 lg:px-10">
-      <p className="font-caption text-xs uppercase tracking-wider">{eyebrow}</p>
+      <FadeChars
+        as="p"
+        introOnMount
+        text={eyebrow}
+        className="font-caption text-xs uppercase tracking-wider"
+      />
       <FadeChars
         as="h1"
         introOnMount

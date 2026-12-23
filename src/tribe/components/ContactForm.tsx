@@ -1,27 +1,32 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, type CSSProperties } from "react";
+import { ArrowDots } from "@/tribe/components/ArrowDots";
 
 const TIMELINES = ["Immediate", "This quarter", "This year", "Not sure"];
 
+const FIELD =
+  "w-full bg-transparent border-b border-background-tertiary py-3 text-foreground-primary placeholder:text-background-quaternary placeholder:font-normal focus:border-brand focus:outline-none transition-colors duration-300";
+
 export function ContactForm() {
-  const [timeline, setTimeline] = useState("This quarter");
+  const [timeline, setTimeline] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    if (String(data.get("company_url") ?? "").trim()) return;
     setStatus("sending");
     const payload = {
-      name: String(data.get("name") ?? ""),
+      name: String(data.get("fullName") ?? ""),
       email: String(data.get("email") ?? ""),
       company: String(data.get("company") ?? ""),
       subject: "outro",
       message: [
         `Title: ${String(data.get("title") ?? "")}`,
         `Needs: ${String(data.get("needs") ?? "")}`,
-        `Timeline: ${timeline}`,
-        `Source: ${String(data.get("source") ?? "")}`,
+        `Timeline: ${timeline || "Not specified"}`,
+        `Referral: ${String(data.get("referral") ?? "")}`,
       ].join("\n"),
     };
     try {
@@ -36,61 +41,114 @@ export function ContactForm() {
     }
   }
 
-  return (
-    <form onSubmit={onSubmit} className="flex w-full flex-col gap-8 rounded-2xl bg-white p-8 lg:p-10">
-      <div className="grid gap-6 md:grid-cols-2">
-        <label className="flex flex-col gap-2">
-          <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">Full name</span>
-          <input name="name" required placeholder="Jane Doe" className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-        </label>
-        <label className="flex flex-col gap-2">
-          <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">Email</span>
-          <input name="email" type="email" required placeholder="jane@company.com" className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-        </label>
-        <label className="flex flex-col gap-2">
-          <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">Title</span>
-          <input name="title" placeholder="Head of AI" className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-        </label>
-        <label className="flex flex-col gap-2">
-          <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">Company name</span>
-          <input name="company" placeholder="Acme Inc." className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-        </label>
+  if (status === "ok") {
+    return (
+      <div className="flex flex-col gap-4 py-8">
+        <p className="font-serif text-3xl font-light">Thanks — we&apos;ll be in touch.</p>
+        <p className="text-foreground-primary/70">We received your note and will get back to you shortly.</p>
       </div>
-      <label className="flex flex-col gap-2">
-        <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">Tell us about your needs</span>
-        <textarea name="needs" required rows={4} placeholder="What are you trying to build, and where are you today?" className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-      </label>
-      <div className="flex flex-col gap-3">
-        <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">What is your timeline?</span>
-        <div className="flex flex-wrap gap-2">
-          {TIMELINES.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setTimeline(item)}
-              className={`rounded-full border px-4 py-2 text-sm ${
-                timeline === item
-                  ? "border-foreground-primary bg-foreground-primary text-background-primary"
-                  : "border-foreground-primary/20"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="flex flex-col gap-10">
+      <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden">
+        <label htmlFor="company_url">Company URL</label>
+        <input id="company_url" type="text" tabIndex={-1} autoComplete="off" name="company_url" />
+      </div>
+      <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+        <div className="flex flex-col gap-2.5">
+          <label htmlFor="fullName" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+            Full name
+          </label>
+          <input id="fullName" type="text" autoComplete="name" required placeholder="Jane Doe" className={FIELD} autoFocus name="fullName" />
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <label htmlFor="email" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+            Email
+          </label>
+          <input id="email" type="email" autoComplete="email" required placeholder="jane@company.com" className={FIELD} name="email" />
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <label htmlFor="title" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+            Title
+          </label>
+          <input id="title" type="text" autoComplete="organization-title" placeholder="Head of AI" className={FIELD} name="title" />
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <label htmlFor="company" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+            Company name
+          </label>
+          <input id="company" type="text" autoComplete="organization" placeholder="Acme Inc." className={FIELD} name="company" />
         </div>
       </div>
-      <label className="flex flex-col gap-2">
-        <span className="font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">How did you hear about Tribe?</span>
-        <input name="source" placeholder="A colleague, a talk, our research..." className="border-b border-foreground-primary/20 bg-transparent py-2 outline-none" />
-      </label>
-      <button
-        type="submit"
-        className="rounded-md bg-foreground-primary px-6 py-3 font-caption text-sm uppercase tracking-wider text-background-primary"
-      >
-        {status === "sending" ? "Sending..." : "Send message"}
-      </button>
-      {status === "ok" ? <p>Thanks — we&apos;ll be in touch.</p> : null}
-      {status === "error" ? <p>Something went wrong. Please try again.</p> : null}
+      <div className="flex flex-col gap-2.5">
+        <label htmlFor="needs" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+          Tell us about your needs
+        </label>
+        <textarea
+          id="needs"
+          name="needs"
+          rows={4}
+          required
+          placeholder="What are you trying to build, and where are you today?"
+          className={`${FIELD} resize-none`}
+        />
+      </div>
+      <div className="flex flex-col gap-3.5">
+        <span className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">What is your timeline?</span>
+        <div className="flex flex-wrap gap-3">
+          {TIMELINES.map((item) => {
+            const selected = timeline === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setTimeline(selected ? "" : item)}
+                className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ${
+                  selected
+                    ? "border-foreground-primary bg-foreground-primary text-background-primary"
+                    : "border-background-tertiary text-foreground-primary/70 hover:border-foreground-primary/40 hover:text-foreground-primary"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+        <input type="hidden" name="timeline" value={timeline} />
+      </div>
+      <div className="flex flex-col gap-2.5">
+        <label htmlFor="referral" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
+          How did you hear about Tribe?
+        </label>
+        <input
+          id="referral"
+          type="text"
+          placeholder="A colleague, a talk, our research…"
+          className={FIELD}
+          name="referral"
+        />
+      </div>
+      <div className="flex flex-col gap-4 pt-2">
+        <button
+          className="group relative isolate cursor-pointer rounded-md px-6 py-2.5 font-caption text-sm uppercase tracking-wider text-background-secondary transition-[padding-right,color] duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)] before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-foreground-primary before:transition-[inset,background-color,border-color] before:duration-[450ms] before:ease-[cubic-bezier(0.625,0.05,0,1)] hover:pr-[26px] hover:text-[var(--btn-fg)] hover:before:-inset-1 hover:before:bg-[var(--btn-brand)] active:before:-inset-0.5 active:before:duration-150 active:before:ease-out"
+          style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as CSSProperties}
+          type="submit"
+          aria-busy={status === "sending"}
+        >
+          <span className="inline-block select-none transition-transform duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)]">
+            {status === "sending" ? "Sending..." : "Send Message"}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-block w-0 align-middle transition-[width] duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)] group-hover:w-[calc(1em-2px)]"
+          />
+          <ArrowDots className="pointer-events-none absolute top-1/2 right-3 h-[1.65em] w-auto -translate-y-1/2 text-current" />
+        </button>
+        {status === "error" ? <p className="text-sm text-foreground-primary/70">Something went wrong. Please try again.</p> : null}
+      </div>
     </form>
   );
 }

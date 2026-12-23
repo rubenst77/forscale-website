@@ -18,6 +18,7 @@ type TribeButtonProps = {
   children: React.ReactNode;
   variant?: Variant;
   className?: string;
+  onClick?: () => void;
 };
 
 export function TribeButton({
@@ -25,6 +26,7 @@ export function TribeButton({
   children,
   variant = "dark",
   className = "",
+  onClick,
 }: TribeButtonProps) {
   const external = href.startsWith("http");
   const classes = `group cursor-pointer relative isolate font-caption px-6 py-2.5 uppercase rounded-md text-sm tracking-wider transition-[padding-right,color] duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)] hover:pr-[26px] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-md before:transition-[inset,background-color,border-color] before:duration-[450ms] before:ease-[cubic-bezier(0.625,0.05,0,1)] hover:before:-inset-1 active:before:-inset-0.5 active:before:duration-150 active:before:ease-out ${VARIANT[variant]} ${className}`;
@@ -50,6 +52,7 @@ export function TribeButton({
         style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as React.CSSProperties}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={onClick}
       >
         {inner}
       </a>
@@ -61,6 +64,7 @@ export function TribeButton({
       href={href}
       className={classes}
       style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as React.CSSProperties}
+      onClick={onClick}
     >
       {inner}
     </Link>
