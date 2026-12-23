@@ -37,6 +37,7 @@ export default function RootLayout({
         {TRIBE_STYLES.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
         ))}
+        <script src="https://fast.wistia.com/player.js" async />
       </head>
       <body
         className="flex min-h-full flex-col items-center overflow-x-clip"

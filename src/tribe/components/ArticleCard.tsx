@@ -63,3 +63,50 @@ export function ArticleCard({ item }: { item: ArticleCardData }) {
     </Link>
   );
 }
+
+export function FeaturedArticle({ item }: { item: ArticleCardData }) {
+  return (
+    <div className="group relative isolate">
+      <Link href={item.href} className="absolute inset-0 z-10">
+        <span className="sr-only">{item.title}</span>
+      </Link>
+      <div className="relative flex flex-col overflow-hidden rounded-xl bg-white lg:flex-row">
+        <div className="flex w-full flex-col p-2 lg:w-1/2 lg:shrink-0 lg:pr-0">
+          <div className="relative aspect-[3/2] w-full grow overflow-hidden rounded-lg bg-background-secondary">
+            {item.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={item.image}
+                alt=""
+                className="absolute inset-0 h-full w-full scale-[1.04] object-cover transition-transform duration-[900ms] ease-out group-hover:scale-100"
+              />
+            ) : null}
+          </div>
+        </div>
+        <div className="relative flex flex-1 flex-col items-center justify-center gap-6 p-8 text-center lg:p-12">
+          {item.category ? (
+            <span className="inline-flex items-center rounded-md border border-foreground-primary/20 px-3.5 py-1.5 font-caption text-[10px] uppercase tracking-wider text-foreground-primary/70">
+              {item.category}
+            </span>
+          ) : null}
+          <h2 className="max-w-md text-balance font-serif text-3xl font-light leading-[1.2] lg:text-4xl">{item.title}</h2>
+          {item.description ? (
+            <p className="max-w-md text-sm leading-relaxed text-foreground-primary/55">{item.description}</p>
+          ) : null}
+          <div className="flex items-center gap-2 font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">
+            {item.author ? <span>{item.author}</span> : null}
+            {item.date ? (
+              <>
+                <span>·</span>
+                <span>{item.date}</span>
+              </>
+            ) : null}
+          </div>
+          <span className="absolute right-8 bottom-8 flex h-10 w-10 items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 group-hover:border-brand group-hover:text-brand">
+            <ArrowDotsStatic className="h-[13px] w-auto" />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}

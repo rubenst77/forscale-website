@@ -17,16 +17,53 @@ import {
 import { SITE } from "@/tribe/content/site";
 import articles from "@/tribe/content/articles.json";
 
+function LogoMark({
+  src,
+  alt,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}) {
+  const displayH = 13;
+  return (
+    <span
+      aria-label={alt}
+      role="img"
+      className="inline-block shrink-0"
+      style={{
+        height: displayH,
+        width: (width / height) * displayH,
+        backgroundColor: "#8A8276",
+        maskImage: `url("${src}")`,
+        maskRepeat: "no-repeat",
+        maskPosition: "center",
+        maskSize: "contain",
+        WebkitMaskImage: `url("${src}")`,
+        WebkitMaskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        WebkitMaskSize: "contain",
+      }}
+    />
+  );
+}
+
 export function HomePage() {
   const [ctaVisible, setCtaVisible] = useState(false);
+  const [scrollHint, setScrollHint] = useState(true);
 
   useEffect(() => {
     const onScroll = () => {
       const section = document.getElementById("what-we-do");
-      if (!section) return;
-      const rect = section.getBoundingClientRect();
-      const progress = 1 - rect.bottom / (rect.height + window.innerHeight);
-      setCtaVisible(progress > 0.15 && progress < 0.85);
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        const progress = 1 - rect.bottom / (rect.height + window.innerHeight);
+        setCtaVisible(progress > 0.15 && progress < 0.85);
+      }
+      setScrollHint(window.scrollY < 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -42,33 +79,20 @@ export function HomePage() {
         <section id="home" className="relative min-h-screen">
           <div className="sr-only">
             <h1>{SITE.heading}</h1>
+            <p>{SITE.caption}</p>
           </div>
-          <div className="absolute inset-x-0 bottom-16 flex flex-col items-center gap-8">
-            <p className="sr-only">{SITE.caption}</p>
-            <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-6 opacity-50">
+          <div className="absolute inset-x-0 bottom-16 flex flex-col items-center gap-8 lg:bottom-20">
+            <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4 overflow-hidden opacity-80 lg:flex-nowrap lg:gap-x-12">
               {HOME_CLIENTS.map((client) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <LogoMark
                   key={client.name}
                   src={client.src}
                   alt={`${client.name} logo`}
-                  className="h-6 w-auto opacity-70 brightness-0 lg:h-8"
+                  width={client.width}
+                  height={client.height}
                 />
               ))}
             </div>
-            <button
-              type="button"
-              aria-label="Scroll down"
-              className="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 hover:border-brand hover:text-brand lg:h-12 lg:w-12"
-              onClick={() => {
-                const top = window.innerHeight * 0.9;
-                const lenis = (window as Window & { __lenis?: { scrollTo: (n: number, o: { duration: number }) => void } }).__lenis;
-                if (lenis) lenis.scrollTo(top, { duration: 1.2 });
-                else window.scrollTo({ top, behavior: "smooth" });
-              }}
-            >
-              <ArrowDotsStatic className="h-[10px] w-auto rotate-90 lg:h-[16px]" />
-            </button>
           </div>
         </section>
 
@@ -89,7 +113,7 @@ export function HomePage() {
             <div className="lg:w-1/2">
               <div className="sticky top-[50vh] flex h-[70vh] max-h-140 -translate-y-1/2 flex-col items-start justify-center gap-10 lg:max-h-160">
                 <FadeChars
-                  text={HOME_MODEL.title.replace(/\n/g, " ")}
+                  text={HOME_MODEL.title}
                   className="max-w-md whitespace-pre-line font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
                 />
                 <p className="max-w-md text-balance text-foreground-primary/80">{HOME_MODEL.subtitle}</p>
@@ -99,13 +123,13 @@ export function HomePage() {
               {HOME_MODEL.cards.map((card) => (
                 <div key={card.title} className="sticky top-[50vh] -translate-y-1/2 lg:w-4/5">
                   <div
-                    className="flex h-[70vh] max-h-140 flex-col justify-between rounded-lg p-[30px] lg:max-h-160 lg:p-10"
+                    className="relative flex h-[70vh] max-h-140 flex-col justify-between rounded-lg p-[30px] lg:max-h-160 lg:p-10"
                     style={{ backgroundColor: card.bg, color: card.fg }}
                   >
                     <Lissajous color={card.fg} />
                     <div className="flex flex-col gap-6">
                       <h3 className="font-serif text-4xl font-light">{card.title}</h3>
-                      <p>{card.body}</p>
+                      <p className="pr-0 lg:pr-8">{card.body}</p>
                     </div>
                   </div>
                 </div>
@@ -162,6 +186,9 @@ export function HomePage() {
                   title: article.title,
                   description: article.description,
                   image: article.image,
+                  category: article.category,
+                  date: article.date,
+                  author: article.author,
                 }}
               />
             ))}
@@ -192,6 +219,28 @@ export function HomePage() {
           </div>
         </section>
       </main>
+
+      <div
+        className={`fixed inset-x-0 bottom-4 z-[55] transition-all duration-500 lg:bottom-8 ${
+          scrollHint ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="flex justify-center px-5 lg:container lg:mx-auto lg:justify-end lg:px-10">
+          <button
+            type="button"
+            aria-label="Scroll down"
+            className="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 hover:border-brand hover:text-brand lg:h-12 lg:w-12 lg:translate-x-[12.5px]"
+            onClick={() => {
+              const top = window.innerHeight * 0.9;
+              const lenis = (window as Window & { __lenis?: { scrollTo: (n: number, o: { duration: number }) => void } }).__lenis;
+              if (lenis) lenis.scrollTo(top, { duration: 1.2 });
+              else window.scrollTo({ top, behavior: "smooth" });
+            }}
+          >
+            <ArrowDotsStatic className="h-[10px] w-auto rotate-90 lg:h-[16px]" />
+          </button>
+        </div>
+      </div>
     </>
   );
 }

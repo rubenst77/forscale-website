@@ -9,24 +9,24 @@ import { Wordmark } from "@/tribe/components/Wordmark";
 
 function MenuDots({ open, hovered }: { open: boolean; hovered: boolean }) {
   const dots = [
-    [3, 3],
-    [13, 3],
-    [23, 3],
-    [3, 13],
-    [13, 13],
-    [23, 13],
+    { cx: 3, cy: 3, hx: -1.5, hy: -1.5, ox: 0, oy: 0 },
+    { cx: 13, cy: 3, hx: 0, hy: -1.5, ox: 0, oy: 5 },
+    { cx: 23, cy: 3, hx: 1.5, hy: -1.5, ox: 0, oy: 0 },
+    { cx: 3, cy: 13, hx: -1.5, hy: 1.5, ox: 0, oy: 0 },
+    { cx: 13, cy: 13, hx: 0, hy: 1.5, ox: 0, oy: -5 },
+    { cx: 23, cy: 13, hx: 1.5, hy: 1.5, ox: 0, oy: 0 },
   ];
   return (
     <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true" style={{ overflow: "visible" }}>
-      {dots.map(([cx, cy], i) => {
-        const hide = open && (i === 0 || i === 2 || i === 3 || i === 5);
-        const dx = open ? (cx < 13 ? 6 : cx > 13 ? -6 : 0) : hovered ? (cx - 13) * 0.08 : 0;
-        const dy = open ? (cy < 8 ? 4 : -4) : 0;
+      {dots.map((dot) => {
+        const hide = open && (dot.ox !== 0 || dot.oy !== 0);
+        const dx = (open ? dot.ox : 0) + (hovered && !hide ? dot.hx : 0);
+        const dy = (open ? dot.oy : 0) + (hovered && !hide ? dot.hy : 0);
         return (
           <circle
-            key={`${cx}-${cy}`}
-            cx={cx}
-            cy={cy}
+            key={`${dot.cx}-${dot.cy}`}
+            cx={dot.cx}
+            cy={dot.cy}
             r="3"
             fill="currentColor"
             style={{
@@ -47,32 +47,86 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [darkHero, setDarkHero] = useState(false);
   const circleRef = useRef<HTMLDivElement>(null);
-  const darkHero =
-    pathname.startsWith("/careers") ||
-    /^\/articles\/.+/.test(pathname);
+  const headerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
+    const updateDark = () => {
+      const dark = document.querySelector("[data-header-dark]");
+      const header = headerRef.current;
+      setDarkHero(Boolean(dark && header && dark.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom));
+    };
+    updateDark();
+    window.addEventListener("scroll", updateDark, { passive: true });
+    window.addEventListener("resize", updateDark);
+    return () => {
+      window.removeEventListener("scroll", updateDark);
+      window.removeEventListener("resize", updateDark);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const updateHidden = () => {
+      const footer = document.getElementById("footer");
+      if (!footer) {
+        setHidden(false);
+        return;
+      }
+      const headerH = (headerRef.current?.offsetHeight ?? 0) + 24 + 80;
+      setHidden(footer.getBoundingClientRect().top <= headerH);
+    };
+    updateHidden();
+    window.addEventListener("scroll", updateHidden, { passive: true });
+    window.addEventListener("resize", updateHidden);
+    return () => {
+      window.removeEventListener("scroll", updateHidden);
+      window.removeEventListener("resize", updateHidden);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    window.dispatchEvent(new CustomEvent("nav:toggle", { detail: { open } }));
     const circle = circleRef.current;
-    if (!circle) return;
+    const button = buttonRef.current;
+    if (!circle || !button) return;
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 16;
+    circle.style.width = `${radius * 2}px`;
+    circle.style.height = `${radius * 2}px`;
+    circle.style.left = `${x - radius}px`;
+    circle.style.top = `${y - radius}px`;
     if (open) {
-      circle.style.transition = "transform 700ms cubic-bezier(0.625, 0.05, 0, 1)";
+      circle.style.transition = "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)";
       circle.style.transform = "scale(1)";
     } else {
-      circle.style.transition = "transform 500ms cubic-bezier(0.625, 0.05, 0, 1)";
+      circle.style.transition = "transform 550ms cubic-bezier(0.65, 0, 0.35, 1)";
       circle.style.transform = "scale(0)";
     }
   }, [open]);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const inverted = open || (darkHero && !scrolled);
+  const showBar = scrolled && !open && !hidden;
 
   return (
     <>
@@ -82,19 +136,25 @@ export function Header() {
         style={{
           top: "var(--announce-offset, 0px)",
           height: "calc(var(--header-height, 116px) + 24px)",
-          opacity: scrolled && !open ? 1 : 0,
-          transition: "opacity 300ms",
+          opacity: showBar ? 1 : 0,
+          marginTop: hidden ? "calc(-1 * (var(--header-height, 200px) + 24px))" : "0px",
+          transition: "margin-top 400ms cubic-bezier(0.625, 0.05, 0, 1), opacity 300ms",
           maskImage:
             "linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.96) 56.25%, rgba(0,0,0,0.85) 62.5%, rgba(0,0,0,0.69) 68.75%, rgba(0,0,0,0.5) 75%, rgba(0,0,0,0.31) 81.25%, rgba(0,0,0,0.15) 87.5%, rgba(0,0,0,0.04) 93.75%, transparent 100%)",
         }}
       />
       <header
+        ref={headerRef}
         className="fixed inset-x-0 z-[70]"
-        style={{ top: "var(--announce-offset, 0px)" }}
+        style={{
+          top: "var(--announce-offset, 0px)",
+          marginTop: hidden && !open ? "calc(-1 * (var(--header-height, 200px) + 24px))" : "0px",
+          transition: "margin-top 400ms cubic-bezier(0.625, 0.05, 0, 1)",
+        }}
       >
         <div className="container relative mx-auto flex items-center justify-between gap-10 px-5 py-6 lg:px-10 lg:py-10">
           <Link href="/" className="hidden cursor-pointer lg:block" aria-label="Go to home">
-            <Wordmark fill={inverted ? "#FAFAF8" : "#06141B"} />
+            <Wordmark fill={inverted ? "#FAFAF8" : "#06141B"} accent={inverted ? "#FAFAF8" : "#C7BDB2"} />
           </Link>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <Link href="/" className="cursor-pointer" aria-label="Go to home">
@@ -118,6 +178,7 @@ export function Header() {
           </div>
           <div className="ml-auto w-25 lg:ml-0">
             <button
+              ref={buttonRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               className={`cursor-pointer transition-colors duration-300 lg:float-right ${
@@ -138,47 +199,71 @@ export function Header() {
           ref={circleRef}
           className="absolute rounded-full bg-foreground-primary"
           style={{
-            width: "220vmax",
-            height: "220vmax",
-            left: "calc(100% - 56px)",
-            top: 28,
             transform: "scale(0)",
             transformOrigin: "center",
-            marginLeft: "-110vmax",
-            marginTop: "-110vmax",
+            willChange: "transform",
           }}
         />
       </div>
 
       <div
-        className={`fixed inset-0 z-[65] flex flex-col items-center justify-center gap-8 px-6 transition-opacity duration-500 ${
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-[65] flex flex-col items-start px-8 pt-32 lg:px-0 lg:pl-[50vw] ${
+          open ? "pointer-events-auto" : "pointer-events-none"
         }`}
+        style={{ paddingBottom: 80 }}
+        onClick={(event) => {
+          if (!(event.target as HTMLElement).closest("a")) setOpen(false);
+        }}
       >
-        <nav className="flex flex-col items-center gap-6">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="font-serif text-4xl font-light text-background-primary transition-opacity duration-300 hover:opacity-60 lg:text-5xl"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <TribeButton href="/contact" variant="outline-light">
-          Start a conversation
-        </TribeButton>
-        <div className="mt-6 flex items-center gap-3 font-caption text-xs uppercase tracking-wider text-background-primary/50">
-          {SOCIAL_LINKS.map((link, i) => (
-            <span key={link.href} className="flex items-center gap-3">
-              {i > 0 ? <span>•</span> : null}
-              <a href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+        <div className="my-auto flex h-full max-h-245 flex-col items-start justify-between pt-[6vh]">
+          <nav className="flex flex-col items-start gap-4">
+            {NAV_LINKS.map((link, index) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand"
+                style={{
+                  opacity: open ? 1 : 0,
+                  transform: open ? "translateY(0)" : "translateY(28px)",
+                  transition: open
+                    ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
+                    : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
+                }}
+              >
                 {link.label}
-              </a>
-            </span>
-          ))}
+              </Link>
+            ))}
+          </nav>
+          <div
+            style={{
+              opacity: open ? 1 : 0,
+              transform: open ? "translateY(0)" : "translateY(28px)",
+              transition: open
+                ? "opacity 0.5s ease-out 0.54s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.54s"
+                : "opacity 0.25s ease-out, transform 0.3s ease-in",
+            }}
+          >
+            <TribeButton href="/contact" variant="outline-light">
+              Start a conversation
+            </TribeButton>
+          </div>
+          <div
+            className="flex items-center gap-3 font-caption text-xs uppercase tracking-wider text-brand-light/50"
+            style={{
+              opacity: open ? 1 : 0,
+              transition: open ? "opacity 0.5s ease-out 0.66s" : "opacity 0.25s ease-out",
+            }}
+          >
+            {SOCIAL_LINKS.map((link, i) => (
+              <span key={link.href} className="flex items-center gap-3">
+                {i > 0 ? <span>•</span> : null}
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                  {link.label}
+                </a>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </>

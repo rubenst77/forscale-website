@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import cases from "@/tribe/content/cases.json";
+import { CaseStudyVisual } from "@/tribe/components/CaseStudyVisual";
 import { HtmlBody } from "@/tribe/components/HtmlBody";
 import { PageHero } from "@/tribe/components/PageHero";
 
@@ -22,9 +23,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const item = cases.find((entry) => entry.slug === slug);
   if (!item) notFound();
   return (
-    <main className="w-full">
+    <main className="relative w-full">
       {item.bodyHtml ? (
-        <HtmlBody html={item.bodyHtml} />
+        <>
+          <CaseStudyVisual />
+          <HtmlBody html={item.bodyHtml} />
+        </>
       ) : (
         <PageHero eyebrow="Work" title={item.title} description={item.description} />
       )}

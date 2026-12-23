@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ASK_AI, ASK_QUESTIONS, SOCIAL_LINKS } from "@/tribe/content/site";
+import { SOCIAL_LINKS } from "@/tribe/content/site";
+import { AskAi } from "@/tribe/components/AskAi";
+import { FooterCanvas } from "@/tribe/components/FooterCanvas";
 import { TribeButton } from "@/tribe/components/TribeButton";
 
 export function Footer() {
@@ -67,25 +69,7 @@ export function Footer() {
           </div>
           <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
             <p className="font-caption text-xs uppercase tracking-wider opacity-50">Ask an AI about Tribe</p>
-            <div className="flex flex-wrap items-center gap-3 py-[5px]">
-              {ASK_AI.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ask ${item.name} about Tribe`}
-                  className="grid h-12 w-12 place-items-center rounded-lg border border-white/15 text-background-primary transition-colors duration-300 hover:border-brand hover:text-brand"
-                >
-                  <span className="font-caption text-[10px] uppercase">{item.name.slice(0, 2)}</span>
-                </a>
-              ))}
-            </div>
-            <div className="sr-only">
-              {ASK_QUESTIONS.map((q) => (
-                <p key={q}>{q}</p>
-              ))}
-            </div>
+            <AskAi />
           </div>
         </div>
       </div>
@@ -113,9 +97,12 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="container mx-auto px-5 pt-16 pb-4 lg:px-10 lg:pt-48">
+      <div id="footer-wordmark" className="relative container mx-auto px-5 pt-16 pb-4 lg:px-10 lg:pt-48">
+        <div className="pointer-events-none absolute inset-x-0 -top-24 h-[140%] opacity-80">
+          <FooterCanvas />
+        </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/wordmark-mono.svg" alt="Tribe AI wordmark logo" className="w-full mix-blend-screen" />
+        <img src="/brand/wordmark-mono.svg" alt="Tribe AI wordmark logo" className="relative z-10 w-full mix-blend-screen" />
       </div>
     </footer>
   );

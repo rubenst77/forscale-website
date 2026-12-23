@@ -1,11 +1,11 @@
 export const HOME_CLIENTS = [
-  { name: "FIS", src: "/media/client-fis.svg" },
-  { name: "Koch", src: "/media/client-koch.svg" },
-  { name: "Francisco Partners", src: "/media/client-francisco-partners.svg" },
-  { name: "AAA", src: "/media/client-aaa.svg" },
-  { name: "Cleveland Clinic", src: "/media/client-cleveland-clinic.svg" },
-  { name: "Hyatt", src: "/media/Logo_Hyatt.svg" },
-  { name: "Kirkland & Ellis", src: "/media/client-kirkland-ellis.svg" },
+  { name: "FIS", src: "/media/client-fis.svg", width: 81, height: 40 },
+  { name: "Koch", src: "/media/client-koch.svg", width: 150, height: 23 },
+  { name: "Francisco Partners", src: "/media/client-francisco-partners.svg", width: 72, height: 40 },
+  { name: "AAA", src: "/media/client-aaa.svg", width: 64, height: 40 },
+  { name: "Cleveland Clinic", src: "/media/client-cleveland-clinic.svg", width: 177, height: 28 },
+  { name: "Hyatt", src: "/media/Logo_Hyatt.svg", width: 139, height: 40 },
+  { name: "Kirkland & Ellis", src: "/media/client-kirkland-ellis.svg", width: 168, height: 18 },
 ];
 
 export const HOME_MODEL = {

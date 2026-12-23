@@ -62,7 +62,16 @@ export function FadeChars({
   return (
     <Tag ref={ref as never} className={className}>
       {words.map((word, wordIndex) =>
-        /^\s+$/.test(word) ? (
+        word.includes("\n") ? (
+          <span key={`s-${wordIndex}`}>
+            {word.split("\n").map((part, i, arr) => (
+              <span key={`${wordIndex}-${i}`}>
+                {part}
+                {i < arr.length - 1 ? <br /> : null}
+              </span>
+            ))}
+          </span>
+        ) : /^\s+$/.test(word) ? (
           <span key={`s-${wordIndex}`}>{word}</span>
         ) : (
           <span key={`w-${wordIndex}`} className="inline-block whitespace-nowrap">

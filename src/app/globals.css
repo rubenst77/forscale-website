@@ -114,17 +114,33 @@ body {
   border-radius: 12px;
 }
 
-.tribe-prose [data-fade-char] {
+[data-fade-char] {
   opacity: 1 !important;
+}
+
+.article-prose img,
+.tribe-prose img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Utilities used by the reconstruction that are absent from the extracted Tribe CSS */
 .min-h-screen { min-height: 100vh; }
 .bottom-10 { bottom: 2.5rem; }
+.bottom-16 { bottom: 4rem; }
 .inset-x-0 { left: 0; right: 0; }
 .brightness-0 { filter: brightness(0); }
 .h-6 { height: 1.5rem; }
 .w-auto { width: auto; }
+.aspect-\[3\/2\] { aspect-ratio: 3 / 2; }
+.pt-\[6vh\] { padding-top: 6vh; }
+@media (min-width: 1024px) {
+  .rise-in.bg-background-secondary {
+    width: 100%;
+    min-height: 560px;
+    background: transparent;
+  }
+}
 @media (min-width: 1024px) {
   .lg\:h-8 { height: 2rem; }
 }

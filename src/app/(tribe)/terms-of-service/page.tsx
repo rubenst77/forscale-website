@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="w-full pt-28">
+    <main className="w-full">
       <HtmlBody html={terms.bodyHtml} />
     </main>
   );

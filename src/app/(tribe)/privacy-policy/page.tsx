@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="w-full pt-28">
+    <main className="w-full">
       <HtmlBody html={privacy.bodyHtml} />
     </main>
   );
