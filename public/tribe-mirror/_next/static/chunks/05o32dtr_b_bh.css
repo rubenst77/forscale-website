@@ -1,0 +1,1 @@
+@keyframes lissajous-draw{0%{stroke-dashoffset:100px}45%{stroke-dashoffset:0}55%{stroke-dashoffset:0}to{stroke-dashoffset:-100px}}@keyframes lissajous-pulse{to{stroke-dashoffset:-100px}}@media (prefers-reduced-motion:reduce){.lissajous-animated{animation:none!important}}

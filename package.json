@@ -10,7 +10,8 @@
     "blog:generate": "node scripts/generate-blog-post.mjs",
     "blog:sync-registry": "node scripts/sync-blog-registry.mjs",
     "blog:expand-manifest": "node scripts/expand-pipeline-manifest.mjs",
-    "test:contact": "node --experimental-strip-types --test scripts/contact-validate.test.mjs"
+    "test:contact": "node --experimental-strip-types --test scripts/contact-validate.test.mjs",
+    "tribe:import": "node scripts/tribe-import-offline.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
