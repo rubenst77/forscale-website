@@ -67,9 +67,15 @@ export function Footer() {
                 <p className="font-caption text-xs uppercase tracking-wider opacity-50">Offices</p>
               </div>
               <ul className="flex flex-col gap-4 py-[5px] text-base lg:gap-6">
-                <li>New York</li>
-                <li>San Francisco</li>
-                <li>Lisbon</li>
+                <li className="w-fit">
+                  <span>New York</span>
+                </li>
+                <li className="w-fit">
+                  <span>San Francisco</span>
+                </li>
+                <li className="w-fit">
+                  <span>Lisbon</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -84,24 +90,40 @@ export function Footer() {
       <div className="relative z-20 container mx-auto flex flex-col gap-4 px-5 pt-20 font-caption text-xs uppercase tracking-wider text-brand-light lg:flex-row lg:items-center lg:gap-0 lg:px-10">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:flex-[1_0_0]">
           <span className="opacity-50">© 2026 Tribe AI</span>
-          <Link href="/terms-of-service" className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100">
-            Terms of Service
-          </Link>
-          <Link href="/privacy-policy" className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100">
-            Privacy Policy
-          </Link>
+          <span className="flex items-center gap-x-3">
+            <span aria-hidden="true" className="opacity-50">
+              •
+            </span>
+            <Link href="/terms-of-service" className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100">
+              Terms of Service
+            </Link>
+          </span>
+          <span className="flex items-center gap-x-3">
+            <span aria-hidden="true" className="opacity-50">
+              •
+            </span>
+            <Link href="/privacy-policy" className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100">
+              Privacy Policy
+            </Link>
+          </span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3">
-          {SOCIAL_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100"
-            >
-              {link.label}
-            </a>
+        <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1 lg:flex-1">
+          {SOCIAL_LINKS.map((link, index) => (
+            <span key={link.href} className="flex items-center gap-x-3">
+              {index > 0 ? (
+                <span aria-hidden="true" className="opacity-50">
+                  •
+                </span>
+              ) : null}
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-50 transition-all duration-300 hover:text-brand hover:opacity-100"
+              >
+                {link.label}
+              </a>
+            </span>
           ))}
         </div>
       </div>

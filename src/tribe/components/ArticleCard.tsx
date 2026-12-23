@@ -92,13 +92,19 @@ export function FeaturedArticle({ item }: { item: ArticleCardData }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={item.image}
-                alt=""
+                alt={item.title}
                 className="absolute inset-0 h-full w-full scale-[1.04] object-cover transition-transform duration-[900ms] ease-out group-hover:scale-100"
               />
             ) : null}
           </div>
         </div>
         <div className="relative flex flex-1 flex-col items-center justify-center gap-6 p-8 text-center lg:p-12">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-8 bottom-8 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 group-hover:border-brand group-hover:text-brand"
+          >
+            <ArrowDotsStatic className="h-[13px] w-auto" />
+          </span>
           {item.category ? (
             <span className="inline-flex items-center rounded-md border border-foreground-primary/20 px-3.5 py-1.5 font-caption text-[10px] uppercase tracking-wider text-foreground-primary/70">
               {item.category}
@@ -106,20 +112,17 @@ export function FeaturedArticle({ item }: { item: ArticleCardData }) {
           ) : null}
           <h2 className="max-w-[22ch] text-balance font-serif text-3xl font-light leading-[1.2] tracking-[-0.015em] lg:text-4xl">{item.title}</h2>
           {item.description ? (
-            <p className="max-w-md text-sm leading-relaxed text-foreground-primary/55">{item.description}</p>
+            <p className="line-clamp-3 max-w-md font-sans text-base leading-relaxed text-foreground-primary/55">{item.description}</p>
           ) : null}
           <div className="flex items-center gap-2 font-caption text-[11px] uppercase tracking-wider text-foreground-primary/50">
-            {item.author ? <span>{item.author}</span> : null}
+            {item.author ? <span className="flex items-center gap-2">{item.author}</span> : null}
             {item.date ? (
-              <>
-                <span>·</span>
-                <span>{item.date}</span>
-              </>
+              <span className="flex items-center gap-2">
+                <span aria-hidden="true">·</span>
+                {item.date}
+              </span>
             ) : null}
           </div>
-          <span className="absolute right-8 bottom-8 flex h-10 w-10 items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 group-hover:border-brand group-hover:text-brand">
-            <ArrowDotsStatic className="h-[13px] w-auto" />
-          </span>
         </div>
       </div>
     </div>

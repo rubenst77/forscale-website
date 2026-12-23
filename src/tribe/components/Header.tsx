@@ -176,7 +176,7 @@ export function Header() {
               </span>
             </Link>
           </div>
-          <div className="ml-auto w-25 lg:ml-0">
+          <div className="w-25">
             <button
               ref={buttonRef}
               type="button"

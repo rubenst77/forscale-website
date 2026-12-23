@@ -150,7 +150,6 @@ export function HomePage() {
         <section id="home" className="relative min-h-screen">
           <div className="sr-only">
             <h1>{SITE.heading}</h1>
-            <p>{SITE.caption}</p>
           </div>
         </section>
 
