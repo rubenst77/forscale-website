@@ -1,31 +1,130 @@
 @font-face {
-  font-family: "Tribe Sans";
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
+  src: url("/fonts/TribeSans-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSans;
   src: url("/fonts/TribeSans-DemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
-  font-family: "Tribe Caption";
-  src: url("/fonts/TribeCaption-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Tribe Sans";
+  font-family: TribeSans;
   src: url("/fonts/TribeSans-DemiBoldItalic.woff2") format("woff2");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: TribeSerif;
+  src: url("/fonts/TribeSerif-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeSerif;
+  src: url("/fonts/TribeSerif-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TribeCaption;
+  src: url("/fonts/TribeCaption-Regular.woff2") format("woff2"),
+    url("/fonts/TribeCaption-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
   margin: 0;
+}
+
+.tribe-prose {
+  color: var(--color-foreground-primary, #06141b);
+  font-family: TribeSans, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.tribe-prose h2,
+.tribe-prose h3 {
+  font-family: TribeSerif, serif;
+  font-weight: 300;
+  margin: 2rem 0 0.75rem;
+}
+
+.tribe-prose p {
+  margin: 0 0 1rem;
+}
+
+.tribe-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tribe-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.tribe-prose [data-fade-char] {
+  opacity: 1 !important;
+}
+
+/* Utilities used by the reconstruction that are absent from the extracted Tribe CSS */
+.min-h-screen { min-height: 100vh; }
+.bottom-10 { bottom: 2.5rem; }
+.inset-x-0 { left: 0; right: 0; }
+.brightness-0 { filter: brightness(0); }
+.h-6 { height: 1.5rem; }
+.w-auto { width: auto; }
+@media (min-width: 1024px) {
+  .lg\:h-8 { height: 2rem; }
 }
