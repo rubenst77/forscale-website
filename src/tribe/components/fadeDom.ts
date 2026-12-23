@@ -15,7 +15,7 @@ export type FadeOptions = {
   scrubEndMode?: "top" | "bottom";
 };
 
-type FadeHandle = {
+export type FadeHandle = {
   kill: () => void;
 };
 
