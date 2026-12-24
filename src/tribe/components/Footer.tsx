@@ -1,20 +1,32 @@
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/tribe/content/site";
-import { VISIBILITY } from "@/tribe/content/visibility";
+import { DRAFT, VISIBILITY } from "@/tribe/content/visibility";
 import { AskAi } from "@/tribe/components/AskAi";
 import { FooterCanvas } from "@/tribe/components/FooterCanvas";
 import { TribeButton } from "@/tribe/components/TribeButton";
 
-const COMPANY_LINKS = [
+const COMPANY_LINKS: [string, string][] = DRAFT
+  ? [
+      ["/about-us", "About Us"],
+      ["/careers", "Careers"],
+      ["/articles", "Insights"],
+      ["/newsroom", "Newsroom"],
+      ["/press", "Press"],
+      ["/contact", "Start a conversation"],
+    ]
+  : [
   ["/about-us", "About Us"],
   ["/articles", "Insights"],
   ["https://xlead.app", "XLead"],
   ["/contact", "Start a conversation"],
-] as const;
+];
+
+const OFFICES = DRAFT ? ["New York", "San Francisco", "Lisbon"] : ["Portugal"];
 
 export function Footer() {
   return (
-    <footer id="footer" className="relative z-50 w-full overflow-clip bg-foreground-primary text-background-tertiary">
+    <footer id="footer" className="relative z-50 w-full overflow-clip bg-foreground-primary text-background-tertiary"
+      style={{ backgroundColor: "var(--color-night)" }}>
       <div className="relative z-20 container mx-auto flex flex-col gap-16 px-5 pt-24 pb-0 text-brand-light lg:flex-row lg:justify-between lg:gap-0 lg:px-10">
         <div className="flex flex-[1_0_0] flex-col gap-10 lg:sticky lg:top-16 lg:self-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -26,20 +38,30 @@ export function Footer() {
             <TribeButton href="/contact" variant="light">
               Start a conversation
             </TribeButton>
-            <TribeButton href="https://xlead.app" variant="outline-light">
-              Visit XLead
+            <TribeButton href={DRAFT ? "/careers" : "https://xlead.app"} variant="outline-light">
+              {DRAFT ? "Join us" : "Visit XLead"}
             </TribeButton>
           </div>
         </div>
         <div className="flex flex-1 flex-col gap-20">
           <div className="flex flex-col gap-4 lg:gap-6">
             <div className="flex h-10 items-start">
-              <p className="font-caption text-xs uppercase tracking-wider opacity-50">Your data</p>
+              <p className="font-caption text-xs uppercase tracking-wider opacity-50">{DRAFT ? "Security & Compliance" : "Your data"}</p>
             </div>
             <div className="grid grid-cols-1 gap-8 py-[5px] lg:grid-cols-2 lg:items-center lg:gap-x-8">
               <p className="text-pretty font-sans text-base font-normal leading-relaxed lg:pr-12">
-                We agree with you which data we use, who can access it, and which decisions need a person.
+                {DRAFT
+                  ? "SOC 2 Type II certified, Microsoft SSPA compliant. Your data, and the AI we build on it, stays inside your walls."
+                  : "We agree with you which data we use, who can access it, and which decisions need a person."}
               </p>
+              {DRAFT ? (
+                <div className="flex items-center gap-6 opacity-50">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/media/cert-aicpa.svg" alt="AICPA SOC" width={100} height={100} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/media/cert-sspa.svg" alt="SSPA" width={100} height={100} />
+                </div>
+              ) : null}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-8 gap-y-20">
@@ -70,12 +92,14 @@ export function Footer() {
             </div>
             <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
               <div className="flex h-10 items-center">
-                <p className="font-caption text-xs uppercase tracking-wider opacity-50">Based in</p>
+                <p className="font-caption text-xs uppercase tracking-wider opacity-50">{DRAFT ? "Offices" : "Based in"}</p>
               </div>
               <ul className="flex flex-col gap-4 py-[5px] text-base lg:gap-6">
-                <li className="w-fit">
-                  <span>Portugal</span>
-                </li>
+                {OFFICES.map((office) => (
+                  <li key={office} className="w-fit">
+                    <span>{office}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

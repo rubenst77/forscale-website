@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import about from "@/tribe/content/about-forscale.json";
+import aboutForScale from "@/tribe/content/about-forscale.json";
+import aboutTemplate from "@/tribe/content/about-us.json";
+import { VISIBILITY } from "@/tribe/content/visibility";
 import { AboutCanvas } from "@/tribe/components/AboutCanvas";
 import { HtmlBody } from "@/tribe/components/HtmlBody";
+
+const about = VISIBILITY.aboutHistory ? aboutTemplate : aboutForScale;
 
 export const metadata: Metadata = {
   title: about.seoTitle,

@@ -77,6 +77,11 @@
   font-display: swap;
 }
 
+/* Footer and full-screen menu */
+:root {
+  --color-night: #111b35;
+}
+
 html {
   scroll-behavior: auto;
 }

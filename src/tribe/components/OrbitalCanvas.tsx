@@ -113,6 +113,7 @@ export function OrbitalCanvas() {
   const restReady = useRef(false);
   const mouseTween = useRef<gsap.core.Tween | null>(null);
   const parallax = useRef({ tilt: 85, pan: 0 });
+  const sceneBeforeMenu = useRef<OrbitalScene | null>(null);
 
   useEffect(() => {
     const onToggle = (event: Event) => {
@@ -133,11 +134,16 @@ export function OrbitalCanvas() {
     let frame = 0;
     const tick = () => {
       const scene = sceneRef.current;
+      if (isHome && !menuOpen && introDone.current && !introTween.current && window.scrollY === 0) {
+        // Back at the top, always show the exact opening scene.
+        Object.assign(scene, applyResponsive(HOME_SCENES[0], window.innerWidth));
+      }
       const homeRest = isHome && !menuOpen && restReady.current && window.scrollY === 0;
       propsRef.current = toEngine(scene, {
         tilt: homeRest ? parallax.current.tilt : scene.tilt,
         pan: homeRest ? parallax.current.pan : scene.pan,
         clampXOffset: !menuOpen,
+        dotBlendMode: menuOpen ? "source-over" : "darken",
         circleColor: menuOpen ? "rgba(205, 188, 174, 0.15)" : "#cdbcae",
         background: isHome && !menuOpen ? "#fdf7f0" : null,
         heroText: isHome && !menuOpen ? { heading: SITE.heading, caption: "" } : null,
@@ -228,6 +234,7 @@ export function OrbitalCanvas() {
     const width = window.innerWidth;
     const triggers: ScrollTrigger[] = [];
     const tweens: gsap.core.Tween[] = [];
+    const mainTriggers: ScrollTrigger[] = [];
     const ranges = [
       { selector: "#what-we-do", start: "top 70%", end: "top 40%", from: 0, to: 1, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
       { selector: "#model", start: "top 75%", end: "top center", from: 1, to: 2, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
@@ -235,7 +242,13 @@ export function OrbitalCanvas() {
       { selector: "#articles", start: "top 60%", end: "top 20%", from: 3, to: 5, scrub: true as boolean | number, snapNumRails: false, leadXOffset: false },
     ];
 
-    ranges.forEach((range) => {
+    ranges.forEach((range, rangeIndex) => {
+      // Smoothed scrubs keep running after a fast scroll back up. Ignore them once an earlier scene has taken over.
+      const isStale = () => {
+        const own = mainTriggers[rangeIndex];
+        const previous = mainTriggers[rangeIndex - 1];
+        return typeof range.scrub === "number" && Boolean(own && previous && own.progress === 0 && previous.progress < 1);
+      };
       const fromScene = applyResponsive(HOME_SCENES[range.from], width);
       const toScene = applyResponsive(HOME_SCENES[range.to], width);
       const numeric = pickNumeric(fromScene);
@@ -268,7 +281,7 @@ export function OrbitalCanvas() {
             },
           },
           onUpdate: () => {
-            if (menuOpen || introTween.current) return;
+            if (menuOpen || introTween.current || isStale()) return;
             Object.assign(sceneRef.current, numeric, {
               numRails: range.snapNumRails ? sceneRef.current.numRails : Math.round(numeric.numRails),
               ...(range.leadXOffset ? { xOffset: sceneRef.current.xOffset } : {}),
@@ -277,7 +290,10 @@ export function OrbitalCanvas() {
         },
       );
       tweens.push(tween);
-      if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+      if (tween.scrollTrigger) {
+        triggers.push(tween.scrollTrigger);
+        mainTriggers[rangeIndex] = tween.scrollTrigger;
+      }
 
       if (range.leadXOffset) {
         const lead = { xOffset: fromScene.xOffset };
@@ -295,7 +311,7 @@ export function OrbitalCanvas() {
               scrub: range.scrub,
             },
             onUpdate: () => {
-              if (menuOpen || introTween.current) return;
+              if (menuOpen || introTween.current || isStale()) return;
               sceneRef.current.xOffset = lead.xOffset;
             },
           },
@@ -360,6 +376,17 @@ export function OrbitalCanvas() {
     menuScene.circleSize = mobile ? 90 : MENU_SCENE.circleSize;
 
     if (menuOpen) {
+      if (isHome) {
+        // The page cannot scroll while the menu is open, so this is the scene to return to.
+        if (introTween.current) {
+          introTween.current.kill();
+          introTween.current = null;
+          introDone.current = true;
+          sceneBeforeMenu.current = applyResponsive(HOME_SCENES[0], width);
+        } else {
+          sceneBeforeMenu.current = cloneScene(sceneRef.current);
+        }
+      }
       const from = {
         ...menuScene,
         draw: 0,
@@ -385,8 +412,12 @@ export function OrbitalCanvas() {
       return;
     }
 
-    if (!isHome) return;
     menuTween.current?.kill();
+    menuTween.current = null;
+    const previous = sceneBeforeMenu.current;
+    sceneBeforeMenu.current = null;
+    if (!isHome) return;
+    if (previous) Object.assign(sceneRef.current, previous);
     ScrollTrigger.refresh();
     restReady.current = window.scrollY === 0;
   }, [menuOpen, isHome]);

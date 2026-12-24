@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://forscale.ai"),
   title: {
-    default: "ForScale AI · AI that ships, scales, and compounds",
+    default: "ForScale AI | AI that ships, scales, and compounds",
     template: "%s",
   },
   description:

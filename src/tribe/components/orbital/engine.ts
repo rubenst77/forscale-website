@@ -105,6 +105,13 @@ const FOREGROUND = "#070a14";
 const TERTIARY = "#cdbcae";
 const DOT_COLORS = ["#5C7FC4", "#D8583B", "#F4A28B", "#1C2B4F"];
 const TAU = Math.PI * 2;
+const GLOW_STOPS: [number, number][] = [
+  [0, 1],
+  [0.45, 0.92],
+  [0.7, 0.6],
+  [0.88, 0.18],
+  [1, 0],
+];
 
 function clamp01(n: number) {
   return n < 0 ? 0 : n > 1 ? 1 : n;
@@ -296,6 +303,8 @@ export function startOrbitalEngine(
   let trail: { x: number; y: number }[][] = [];
   let innerTrail: { x: number; y: number }[][] = [];
   let overlayTrail: { x: number; y: number }[][] = [];
+  let overlayClock = 0;
+  let overlayPrev: { x: number; y: number }[] = [];
   let prevDots: { x: number; y: number }[] = [];
   let morph = 1;
   let morphKey = "";
@@ -304,6 +313,26 @@ export function startOrbitalEngine(
 
   const approach = (current: number, target: number, dt: number, rate: number) =>
     target > current ? Math.min(target, current + rate * dt) : Math.max(target, current - rate * dt);
+
+  const glowSprites = new Map<string, HTMLCanvasElement>();
+  const glowSprite = (color: string) => {
+    const cached = glowSprites.get(color);
+    if (cached) return cached;
+    const sprite = document.createElement("canvas");
+    sprite.width = 256;
+    sprite.height = 256;
+    const glow = sprite.getContext("2d");
+    if (glow) {
+      const n = parseInt(color.slice(1), 16);
+      const stop = (alpha: number) => `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${alpha})`;
+      const gradient = glow.createRadialGradient(128, 128, 0, 128, 128, 128);
+      GLOW_STOPS.forEach(([at, alpha]) => gradient.addColorStop(at, stop(alpha)));
+      glow.fillStyle = gradient;
+      glow.fillRect(0, 0, 256, 256);
+    }
+    glowSprites.set(color, sprite);
+    return sprite;
+  };
 
   const draw = (now: number) => {
     const time = now / 1000;
@@ -533,6 +562,13 @@ export function startOrbitalEngine(
       ctx.arc(px, py, size, 0, TAU);
       ctx.fillStyle = color;
       ctx.fill();
+    };
+
+    const fillGlow = (x: number, y: number, color: string, scale: number) => {
+      const size = 1.25 * dotRadius * scale * (flat ? 1 : depth / Math.max(1, depth - (-(x - cx) * sinP + (y - cy) * sinT * cosP)));
+      if (size <= 0) return;
+      const [px, py] = project(x, y);
+      ctx.drawImage(glowSprite(color), px - size, py - size, 2 * size, 2 * size);
     };
 
     const dotColor = (index: number) => {
@@ -998,13 +1034,21 @@ export function startOrbitalEngine(
       sentenceLast = time;
     }
 
+    const overlay = props.overlayDots;
+    const overlayProgress = overlay ? Math.min(1, scrollY / (height * Math.max(0.01, overlay.fadeVh))) : 0;
+    const overlayFade = 1 - overlayProgress * overlayProgress * (3 - 2 * overlayProgress);
+    const overlayMin = overlay ? overlay.minShrink : 0;
+    const overlayScale = overlayMin + (1 - overlayMin) * overlayFade;
+    // Under the glow the small dot stays a clean circle, without its own trail.
+    const coreTrail = overlay ? 1 - overlayFade * overlayShrink : 1;
+
     ctx.globalCompositeOperation = props.dotBlendMode;
     if (trailLen > 0 && trail.length > 1) {
       for (let i = 0; i < trail.length - 1; i += 1) {
         const alpha = 0.9 * Math.pow(1 - (trail.length - 1 - i) / trail.length, 2);
         trail[i].forEach((dot, index) => {
           if (!rails[index]) return;
-          ctx.globalAlpha = alpha * rails[index].alpha;
+          ctx.globalAlpha = alpha * coreTrail * rails[index].alpha;
           fillDot(dot.x, dot.y, dotColor(rails[index].colorIndex), dotScale);
         });
       }
@@ -1036,39 +1080,47 @@ export function startOrbitalEngine(
       });
     }
 
-    const overlay = props.overlayDots;
-    const overlayProgress = overlay ? Math.min(1, scrollY / (height * Math.max(0.01, overlay.fadeVh))) : 0;
-    const overlayFade = 1 - overlayProgress * overlayProgress * (3 - 2 * overlayProgress);
-    const overlayMin = overlay ? overlay.minShrink : 0;
-    const overlayScale = overlayMin + (1 - overlayMin) * overlayFade;
     overlayShrink += ((count <= 2 ? 1 : 0) - overlayShrink) * Math.min(1, 6 * dt);
     if (overlay && dots.length && overlayShrink > 0.002) {
       const frames = Math.round(overlay.trailFrames * overlayFade);
       if (frames > 0) {
-        overlayTrail.push(dots.map((dot) => ({ ...dot })));
+        // Sample at a fixed 60 per second, so the trail has the same length on every screen.
+        const from = overlayPrev.length === dots.length ? overlayPrev : dots;
+        overlayClock += dt * 60;
+        const steps = Math.min(6, Math.floor(overlayClock));
+        overlayClock -= Math.floor(overlayClock);
+        for (let step = 1; step <= steps; step += 1) {
+          overlayTrail.push(
+            dots.map((dot, index) => ({
+              x: lerp(from[index].x, dot.x, step / steps),
+              y: lerp(from[index].y, dot.y, step / steps),
+            })),
+          );
+        }
+        if (steps > 0) overlayPrev = dots.map((dot) => ({ ...dot }));
         if (overlayTrail.length > frames) overlayTrail = overlayTrail.slice(overlayTrail.length - frames);
       } else {
         overlayTrail = [];
+        overlayPrev = [];
       }
       ctx.globalCompositeOperation = overlay.blendMode;
-      if (frames > 0 && overlayTrail.length > 1) {
-        for (let i = 0; i < overlayTrail.length - 1; i += 1) {
-          const alpha = 0.9 * Math.pow(1 - (overlayTrail.length - 1 - i) / overlayTrail.length, 2) * overlayFade * overlayShrink;
-          overlayTrail[i].forEach((dot, index) => {
-            if (!rails[index]) return;
-            ctx.globalAlpha = alpha * rails[index].alpha;
-            fillDot(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale);
-          });
-        }
-      }
+      overlayTrail.forEach((points, i) => {
+        const near = (i + 1) / overlayTrail.length;
+        points.forEach((dot, index) => {
+          if (!rails[index]) return;
+          ctx.globalAlpha = 0.09 * near * near * overlayFade * overlayShrink * rails[index].alpha;
+          fillGlow(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale * (0.45 + 0.55 * near));
+        });
+      });
       dots.forEach((dot, index) => {
         if (!rails[index]) return;
         ctx.globalAlpha = rails[index].alpha * overlayScale * overlayShrink;
-        fillDot(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale);
+        fillGlow(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale);
       });
       ctx.globalAlpha = 1;
     } else {
       overlayTrail = [];
+      overlayPrev = [];
     }
 
     ctx.globalAlpha = 1;

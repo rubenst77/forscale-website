@@ -16,7 +16,7 @@ function truncateDescription(description: string, limit: number) {
   const slice = description.slice(0, limit);
   const lastSpace = slice.lastIndexOf(" ");
   const trimmed = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
-  return `${trimmed.replace(/[\s.,;:—–-]+$/, "")}…`;
+  return `${trimmed.replace(/[\s.,;:\u2014\u2013-]+$/, "")}…`;
 }
 
 function cardDescription(item: ArticleCardData) {
@@ -69,15 +69,15 @@ export function ArticleCard({ item }: { item: ArticleCardData }) {
               </span>
             ) : null}
           </div>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 group-hover:border-brand group-hover:text-brand">
+          {item.href ? <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground-primary/15 text-foreground-primary/70 transition-colors duration-200 group-hover:border-brand group-hover:text-brand">
             <ArrowDotsStatic className="h-[13px] w-auto" />
-          </span>
+          </span> : null}
         </div>
       </article>
   );
 
   if (!item.href) {
-    return <div className="group block h-full w-full">{card}</div>;
+    return <div className="block h-full w-full">{card}</div>;
   }
 
   return (

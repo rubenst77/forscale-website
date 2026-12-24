@@ -1,6 +1,8 @@
+import { DRAFT } from "@/tribe/content/visibility";
+
 export const SITE = {
   name: "ForScale AI",
-  title: "ForScale AI · Enterprise AI that ships, scales, and compounds",
+  title: "ForScale AI | Enterprise AI that ships, scales, and compounds",
   description:
     "ForScale takes enterprise AI from ambition to production. We build AI that ships, scales, and compounds.",
   heading: "AI that ships, scales, and compounds.",
@@ -9,11 +11,18 @@ export const SITE = {
   scrollSentences: ["We embed. We build. We don't stop until it's in production."],
 };
 
-export const NAV_LINKS = [
-  { label: "About", href: "/about-us" },
-  { label: "Insights", href: "/articles" },
-  { label: "XLead", href: "https://xlead.app" },
-] as const;
+export const NAV_LINKS = DRAFT
+  ? [
+      { label: "About", href: "/about-us" },
+      { label: "Insights", href: "/articles" },
+      { label: "Newsroom", href: "/newsroom" },
+      { label: "Careers", href: "/careers" },
+    ]
+  : [
+      { label: "About", href: "/about-us" },
+      { label: "Insights", href: "/articles" },
+      { label: "XLead", href: "https://xlead.app" },
+    ];
 
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/tribe-ai/" },

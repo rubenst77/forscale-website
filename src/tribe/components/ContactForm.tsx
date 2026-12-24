@@ -44,7 +44,7 @@ export function ContactForm() {
   if (status === "ok") {
     return (
       <div className="flex flex-col gap-4 py-8">
-        <p className="font-serif text-3xl font-light">Thanks — we&apos;ll be in touch.</p>
+        <p className="font-serif text-3xl font-light">Thanks, we&apos;ll be in touch.</p>
         <p className="text-foreground-primary/70">We received your note and will get back to you shortly.</p>
       </div>
     );

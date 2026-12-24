@@ -3,7 +3,7 @@ import { ContactForm } from "@/tribe/components/ContactForm";
 import { FadeChars } from "@/tribe/components/FadeChars";
 
 export const metadata: Metadata = {
-  title: "Contact — ForScale AI",
+  title: "Contact | ForScale AI",
   description: "Start a conversation with ForScale AI.",
 };
 

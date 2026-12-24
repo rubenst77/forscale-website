@@ -80,7 +80,7 @@ export function FooterCanvas() {
       const project = (x: number, y: number) => [cx + (x * cos - y * sin) * scale, cy + (x * sin + y * cos) * scale] as const;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = "#1d2742";
+      ctx.strokeStyle = "#2f3d68";
       ctx.lineWidth = 0.5;
       ctx.beginPath();
       for (let i = 0; i <= 1440; i += 1) {

@@ -5,7 +5,7 @@ import { VISIBILITY } from "@/tribe/content/visibility";
 import { ArticlesListing } from "@/tribe/components/ArticlesListing";
 
 export const metadata: Metadata = {
-  title: "Perspectives — ForScale AI",
+  title: "Perspectives | ForScale AI",
   description: "Articles, press, and conversations from the frontier of applied AI.",
 };
 

@@ -9,15 +9,17 @@ import { FadeChars } from "@/tribe/components/FadeChars";
 import { HomeCaption } from "@/tribe/components/HomeCaption";
 import { Lissajous } from "@/tribe/components/Lissajous";
 import { TribeButton } from "@/tribe/components/TribeButton";
-import { ArticleCard } from "@/tribe/components/ArticleCard";
+import { ArticleCard, type ArticleCardData } from "@/tribe/components/ArticleCard";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 import {
   HOME_CLIENTS,
   HOME_MODEL,
   HOME_NEWS_LOGOS,
   HOME_PARTNERS,
+  HOME_PARTNERS_COPY,
 } from "@/tribe/content/home";
 import { SITE } from "@/tribe/content/site";
+import articles from "@/tribe/content/articles.json";
 import { INSIGHTS } from "@/tribe/content/insights";
 import { VISIBILITY } from "@/tribe/content/visibility";
 
@@ -138,6 +140,17 @@ export function HomePage() {
     };
   }, []);
 
+  const featured: ArticleCardData[] = VISIBILITY.tribeArticles
+    ? articles.slice(0, 3).map((article) => ({
+        href: article.href,
+        title: article.title,
+        description: article.description,
+        image: article.image,
+        category: article.category,
+        date: article.date,
+        author: article.author,
+      }))
+    : INSIGHTS.map((item) => ({ title: item.title, image: item.image, category: item.category }));
   const marqueeClients =
     HOME_CLIENTS.length > 0 && HOME_CLIENTS.length < 8
       ? Array.from({ length: Math.ceil(8 / HOME_CLIENTS.length) }, () => HOME_CLIENTS).flat()
@@ -215,21 +228,22 @@ export function HomePage() {
               <div className="flex w-full flex-col gap-16">
                 <div className="flex max-w-md flex-col gap-10">
                   <FadeChars
-                    text="Works with the tools you already have."
+                    text={HOME_PARTNERS_COPY.title}
                     className="font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
                   />
                   <FadeChars
                     as="p"
                     variant="body"
                     colorFlash
-                    text="We connect your existing systems, so information is entered once and reaches the right person."
+                    text={HOME_PARTNERS_COPY.body}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-0.5">
                   {HOME_PARTNERS.map((partner) => (
-                    <div key={partner.name} className="grid aspect-square place-items-center overflow-hidden rounded-xl bg-white lg:aspect-4/3">
+                    <div key={partner.name} className="grid aspect-square place-items-center overflow-hidden rounded-xl bg-white lg:aspect-4/3"
+                      style={{ paddingInline: 16 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={partner.src} alt={partner.name} className="h-8 w-auto opacity-60 lg:h-10" />
+                      <img src={partner.src} alt={partner.name} className="h-8 w-auto opacity-60 lg:h-10" style={{ maxWidth: "100%", objectFit: "contain" }} />
                     </div>
                   ))}
                 </div>
@@ -248,21 +262,16 @@ export function HomePage() {
               />
               <FadeChars text="Notes from the field." className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl" />
             </div>
+            {VISIBILITY.tribeArticles ? (
             <Link href="/articles" className="inline-flex shrink-0 items-center gap-2 font-caption text-sm uppercase tracking-wider">
               View all insights
               <ArrowDotsStatic className="h-[15px] w-auto" />
             </Link>
+            ) : null}
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {INSIGHTS.map((article) => (
-              <ArticleCard
-                key={article.title}
-                item={{
-                  title: article.title,
-                  image: article.image,
-                  category: article.category,
-                }}
-              />
+            {featured.map((item) => (
+              <ArticleCard key={item.title} item={item} />
             ))}
           </div>
         </section>

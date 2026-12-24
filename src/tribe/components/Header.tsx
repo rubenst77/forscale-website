@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/tribe/content/site";
 import { VISIBILITY } from "@/tribe/content/visibility";
 import { TribeButton } from "@/tribe/components/TribeButton";
@@ -126,6 +126,22 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (pathname !== "/" || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const lenis = (window as Window & { __lenis?: { scrollTo: (n: number, o: { duration: number; force: boolean }) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.2, force: true });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const symbol = (
+    <span className="relative inline-block" style={{ width: 36, height: 35 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/symbol.svg" alt="" width={36} height={35} />
+    </span>
+  );
+
   const inverted = open || (darkHero && !scrolled);
   const showBar = scrolled && !open && !hidden;
 
@@ -154,15 +170,16 @@ export function Header() {
         }}
       >
         <div className="container relative mx-auto flex items-center justify-between gap-10 px-5 py-6 lg:px-10 lg:py-10">
-          <Link href="/" className="hidden cursor-pointer lg:block" aria-label="Go to home">
+          <Link href="/" className="hidden cursor-pointer lg:block" aria-label="Go to home" onClick={goHome}>
             <Wordmark fill={inverted ? "#fdf7f0" : "#070a14"} accent={inverted ? "#ED7151" : "#D8583B"} />
           </Link>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <Link href="/" className="cursor-pointer" aria-label="Go to home">
-              <span className="relative inline-block" style={{ width: 36, height: 35 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/symbol.svg" alt="ForScale" width={36} height={35} />
-              </span>
+            <Link href="/about-us" className="hidden cursor-pointer lg:block" aria-label="About ForScale" onClick={() => setOpen(false)}>
+              {symbol}
+            </Link>
+            {/* The wordmark is hidden on mobile, so there the symbol leads home. */}
+            <Link href="/" className="cursor-pointer lg:hidden" aria-label="Go to home" onClick={goHome}>
+              {symbol}
             </Link>
           </div>
           <div className="w-25">
@@ -181,11 +198,12 @@ export function Header() {
         </div>
       </header>
 
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-screen overflow-hidden">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-screen overflow-hidden" style={{ zIndex: 56 }}>
         <div
           ref={circleRef}
           className="absolute rounded-full bg-foreground-primary"
           style={{
+            backgroundColor: "var(--color-night)",
             transform: "scale(0)",
             transformOrigin: "center",
             willChange: "transform",

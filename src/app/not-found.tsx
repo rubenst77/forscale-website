@@ -10,7 +10,7 @@ export default function NotFound() {
             This page lost its momentum.
           </h1>
           <p className="max-w-md font-sans text-lg font-light leading-relaxed text-foreground-primary/70">
-            The page you&apos;re looking for doesn&apos;t exist or has moved. Give the cradle a swing — then head back home.
+            The page you&apos;re looking for doesn&apos;t exist or has moved. Give the cradle a swing, then head back home.
           </p>
           <div className="pt-2">
             <TribeButton href="/">Back to home</TribeButton>

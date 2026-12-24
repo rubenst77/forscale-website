@@ -1,10 +1,13 @@
+/** true in previews and locally, false in production. */
+export const DRAFT = process.env.NEXT_PUBLIC_DRAFT === "1";
+
 export const VISIBILITY = {
-  newsroom: false,
-  press: false,
-  careers: false,
-  caseStudies: false,
-  tribeArticles: false,
-  aboutHistory: false,
-  legalPages: false,
-  social: false,
-} as const;
+  newsroom: DRAFT,
+  press: DRAFT,
+  careers: DRAFT,
+  caseStudies: DRAFT,
+  tribeArticles: DRAFT,
+  aboutHistory: DRAFT,
+  legalPages: DRAFT,
+  social: DRAFT,
+};
