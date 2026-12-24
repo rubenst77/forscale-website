@@ -1,3 +1,4 @@
+import { BOOKING_NOTE } from "@/tribe/content/booking";
 import { VISIBILITY } from "@/tribe/content/visibility";
 
 export const HOME_CLIENTS = [
@@ -25,8 +26,8 @@ export const HOME_MODEL: { title: string; subtitle: string; cards: ModelCard[] }
     "Every hour spent on manual processes is an hour not spent growing. We build the systems that take routine work off your team.",
   cards: [
     {
-      title: "Grow your sales",
-      body: "We implement AI across your marketing, from finding prospects to preparing campaigns and following up. Every lead stays in one connected process.",
+      title: "Scale your marketing with AI",
+      body: "We integrate AI directly into your marketing workflows to find your next customers, build tailored campaigns, and automate follow-ups, turning manual outreach into a predictable growth engine.",
       bg: "#1c2b4f",
       fg: "#f8d3c3",
       link: { label: "Meet XLead", href: "https://xlead.app" },
@@ -62,7 +63,7 @@ export const HOME_CONSULTATION = {
   eyebrow: "Free AI consultation",
   title: "Show us how you work. We'll show you what AI can do.",
   body: "Walk us through your company and its processes. We'll tell you what can be automated, how we would do it, and where to start.",
-  note: "30 minutes. No cost, no obligation.",
+  note: BOOKING_NOTE,
   steps: [
     {
       title: "We review your processes",

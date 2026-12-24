@@ -15,6 +15,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "About", href: "/about-us" },
   { label: "News", href: "/articles" },
   { label: "XLead", detail: "by ForScale", href: "https://xlead.app" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 const ASK_QUERY = "What does ForScale Technologies (forscale.ai) do?";

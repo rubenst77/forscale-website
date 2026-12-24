@@ -20,17 +20,14 @@ export function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/symbol.svg" alt="ForScale" width={33} height={32} />
           <p className="max-w-[20ch] text-balance font-serif text-2xl font-light leading-snug lg:text-3xl">{SITE.heading}</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link footer-email">
+            {CONTACT_EMAIL}
+          </a>
           <TribeButton href={CONTACT_PATH} variant="light">
             {BOOKING_LABEL}
           </TribeButton>
         </div>
         <div className="footer-side">
-          <div className="footer-email">
-            <p className={HEADING}>Write to us</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link">
-              {CONTACT_EMAIL}
-            </a>
-          </div>
           <div className="footer-lists">
             <div>
               <p className={HEADING}>Company</p>
@@ -63,7 +60,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="relative z-20 container mx-auto flex flex-wrap items-center gap-x-8 gap-y-2 px-5 pt-20 font-caption text-xs uppercase tracking-wider lg:px-10">
+      <div className="relative z-20 container mx-auto flex flex-wrap items-center gap-x-8 gap-y-2 px-5 pt-16 font-caption text-xs uppercase tracking-wider lg:px-10">
         <span className="opacity-50">© 2026 ForScale Technologies, LDA</span>
         <Link href="/terms-of-service" className={LEGAL_LINK}>
           Terms of Service
@@ -72,7 +69,7 @@ export function Footer() {
           Privacy Policy
         </Link>
       </div>
-      <div id="footer-wordmark" className="container mx-auto px-5 pt-16 pb-4 lg:px-10 lg:pt-48">
+      <div id="footer-wordmark" className="container mx-auto px-5 pt-20 pb-4 lg:px-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/footer-wordmark.svg" alt="ForScale AI" className="relative z-10 w-full mix-blend-screen" />
       </div>

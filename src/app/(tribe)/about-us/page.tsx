@@ -3,7 +3,7 @@ import { AboutCanvas } from "@/tribe/components/AboutCanvas";
 import { FadeChars } from "@/tribe/components/FadeChars";
 import { TribeButton } from "@/tribe/components/TribeButton";
 import { ABOUT, ABOUT_TIMELINE } from "@/tribe/content/about";
-import { BOOKING_LABEL, CONTACT_PATH } from "@/tribe/content/booking";
+import { BOOKING_LABEL, BOOKING_NOTE, CONTACT_PATH } from "@/tribe/content/booking";
 
 const title = "About | ForScale AI";
 const description =
@@ -91,9 +91,12 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <section className="container mx-auto flex flex-col items-center gap-10 px-5 pt-16 pb-28 text-center lg:px-10 lg:pb-40">
-            <FadeChars text={ABOUT.closing} className="max-w-[24ch] text-balance font-serif text-3xl font-light leading-[1.2] lg:text-5xl" />
-            <TribeButton href={CONTACT_PATH}>{BOOKING_LABEL}</TribeButton>
+          <section className="about-closing container mx-auto px-5 lg:px-10">
+            <FadeChars text={ABOUT.closing} className="text-balance font-serif font-light" />
+            <TribeButton href={CONTACT_PATH} className="btn-large">
+              {BOOKING_LABEL}
+            </TribeButton>
+            <p className="consult-note">{BOOKING_NOTE}</p>
           </section>
         </div>
       </div>

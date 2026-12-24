@@ -153,11 +153,84 @@ main.case-study-hero .rise-in {
   .lg\:h-8 { height: 2rem; }
 }
 
-/* Full-screen menu: XLead by ForScale */
+/* Full-screen menu */
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 3vh, 32px);
+  width: 100%;
+  max-width: 520px;
+  margin: auto 0;
+}
+.menu-link {
+  font-size: min(clamp(34px, 5.6vh, 60px), 9.4vw);
+  line-height: 1.1;
+  white-space: nowrap;
+}
 .menu-detail {
-  font-size: 0.45em;
-  letter-spacing: 0;
-  opacity: 0.6;
+  opacity: 0.5;
+}
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  width: 100%;
+  margin-top: clamp(12px, 2.4vh, 28px);
+  padding-top: clamp(28px, 4.6vh, 48px);
+  border-top: 1px solid rgb(253 247 240 / 0.16);
+}
+.menu-foot .mail-link {
+  font-size: 16px;
+}
+
+/* The button of the site at a larger size, for the end of the home and About pages */
+a.btn-large.btn-large {
+  padding: 26px 44px;
+  font-size: 19px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+a.btn-large.btn-large::before {
+  border-radius: 8px;
+}
+a.btn-large.btn-large > svg {
+  right: 25px;
+}
+@media (hover: hover) {
+  a.btn-large.btn-large:hover {
+    padding-right: 49px;
+  }
+}
+@media (max-width: 639px) {
+  a.btn-large.btn-large {
+    width: 100%;
+    padding: 24px 12px;
+    font-size: 16px;
+    text-align: center;
+  }
+  a.btn-large.btn-large > svg {
+    display: none;
+  }
+}
+
+/* About: closing */
+.about-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 112px;
+  text-align: center;
+}
+.about-closing h2 {
+  max-width: 18ch;
+  margin-bottom: 48px;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.15;
+}
+.about-closing .consult-note {
+  margin-top: 24px;
 }
 
 /* Home: free consultation */
@@ -176,6 +249,7 @@ main.case-study-hero .rise-in {
 }
 .consult-title {
   display: grid;
+  align-content: start;
   gap: 24px;
 }
 .consult-lead {
@@ -255,6 +329,12 @@ main.case-study-hero .rise-in {
   transform: translateX(-10px);
 }
 @media (min-width: 1024px) {
+  .menu-foot .mail-link {
+    font-size: 17px;
+  }
+  .about-closing {
+    padding-bottom: 152px;
+  }
   .consult {
     padding: 200px 0 56px;
   }
@@ -266,7 +346,13 @@ main.case-study-hero .rise-in {
     gap: 80px;
   }
   .consult-lead {
+    gap: 32px;
     padding-top: 40px;
+  }
+  .consult-lead > p:first-child {
+    font-size: 18px;
+    line-height: 1.55;
+    text-wrap: balance;
   }
   .consult-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -380,28 +466,25 @@ main.case-study-hero .rise-in {
 /* Footer */
 .footer-main {
   display: grid;
-  gap: 64px;
+  gap: 56px;
 }
 .footer-lead {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
+}
+.footer-lead > p {
+  margin-top: 32px;
+}
+.footer-email {
+  margin: 16px 0 36px;
+  font-size: 18px;
+  line-height: 1.5;
 }
 .footer-side {
   display: grid;
-  gap: 56px;
-}
-.footer-email {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-}
-.footer-email a {
-  font-family: TribeSerif, serif;
-  font-weight: 300;
-  font-size: clamp(34px, 9.4vw, 44px);
-  line-height: 1.2;
+  align-content: start;
+  gap: 48px;
 }
 .footer-lists {
   display: grid;
@@ -410,7 +493,7 @@ main.case-study-hero .rise-in {
 }
 .footer-lists ul {
   display: grid;
-  gap: 16px;
+  gap: 14px;
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
@@ -428,8 +511,8 @@ main.case-study-hero .rise-in {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
-  .footer-email a {
-    font-size: clamp(44px, 4.4vw, 68px);
+  .footer-side {
+    padding-top: 8px;
   }
 }
 

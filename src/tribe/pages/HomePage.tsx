@@ -202,7 +202,7 @@ export function HomePage() {
                       as="h3"
                       colorFlash={false}
                       text={card.title}
-                      className="font-serif text-4xl font-light"
+                      className="text-balance font-serif text-4xl font-light"
                     />
                     <div className="flex flex-col items-start gap-6">
                       <FadeChars as="p" variant="body" text={card.body} />
@@ -270,7 +270,9 @@ export function HomePage() {
               </div>
               <div className="consult-lead">
                 <FadeChars as="p" variant="body" colorFlash text={HOME_CONSULTATION.body} />
-                <TribeButton href={CONTACT_PATH}>{BOOKING_LABEL}</TribeButton>
+                <TribeButton href={CONTACT_PATH} className="btn-large">
+                  {BOOKING_LABEL}
+                </TribeButton>
                 <p className="consult-note">{HOME_CONSULTATION.note}</p>
               </div>
             </div>

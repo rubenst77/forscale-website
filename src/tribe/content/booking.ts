@@ -1,5 +1,6 @@
 /** Every "Book a free consultation" button leads to the contact page. */
 export const BOOKING_LABEL = "Book a free consultation";
+export const BOOKING_NOTE = "30 minutes. No cost, no obligation.";
 export const CONTACT_PATH = "/contact";
 
 /** Google Calendar page for the free 30 minute meeting. Only linked from the contact page. */

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NAV_LINKS } from "@/tribe/content/site";
 import { TribeButton } from "@/tribe/components/TribeButton";
+import { BOOKING_LABEL, CONTACT_EMAIL, CONTACT_PATH } from "@/tribe/content/booking";
 import { Wordmark } from "@/tribe/components/Wordmark";
 
 function MenuDots({ open, hovered }: { open: boolean; hovered: boolean }) {
@@ -214,15 +215,15 @@ export function Header() {
         className={`fixed top-0 inset-x-0 z-[65] flex h-full flex-col items-start px-8 pt-32 lg:px-0 lg:pl-[50vw] ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
-        style={{ paddingBottom: 80 }}
+        style={{ paddingBottom: 40 }}
         onClick={(event) => {
           if (!(event.target as HTMLElement).closest("a")) setOpen(false);
         }}
       >
-        <div className="my-auto flex h-full max-h-245 flex-col items-start justify-between pt-[6vh]">
+        <div className="menu-panel">
           {NAV_LINKS.map((link, index) => {
             const className =
-              "whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand";
+              "menu-link font-serif font-light text-brand-light transition-colors duration-200 hover:text-brand";
             const style = {
               opacity: open ? 1 : 0,
               transform: open ? "translateY(0)" : "translateY(28px)",
@@ -253,6 +254,7 @@ export function Header() {
             );
           })}
           <div
+            className="menu-foot"
             style={{
               opacity: open ? 1 : 0,
               transform: open ? "translateY(0)" : "translateY(28px)",
@@ -261,9 +263,12 @@ export function Header() {
                 : "opacity 0.25s ease-out, transform 0.3s ease-in",
             }}
           >
-            <TribeButton href="/contact" variant="outline-light" onClick={() => setOpen(false)}>
-              Contact us
+            <TribeButton href={CONTACT_PATH} variant="light" onClick={() => setOpen(false)}>
+              {BOOKING_LABEL}
             </TribeButton>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link text-brand-light">
+              {CONTACT_EMAIL}
+            </a>
           </div>
         </div>
       </div>

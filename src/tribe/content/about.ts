@@ -6,7 +6,7 @@ export const ABOUT = {
     "We have worked with companies around the world, from Brazil to Europe. Each one runs in its own way, so we always start by looking at how the team works today.",
     "Now we build AI agents and automations that take routine work off those teams. We also created XLead, our own platform for finding and contacting new customers.",
   ],
-  closing: "Tell us how your company works today. We'll show you what comes next.",
+  closing: "Ready to scale your company with AI?",
 };
 
 export const ABOUT_TIMELINE = [
