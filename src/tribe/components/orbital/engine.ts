@@ -106,10 +106,10 @@ const TERTIARY = "#cdbcae";
 const DOT_COLORS = ["#5C7FC4", "#D8583B", "#F4A28B", "#1C2B4F"];
 const TAU = Math.PI * 2;
 const GLOW_STOPS: [number, number][] = [
-  [0, 1],
-  [0.45, 0.92],
-  [0.7, 0.6],
-  [0.88, 0.18],
+  [0, 0.58],
+  [0.28, 0.52],
+  [0.55, 0.36],
+  [0.78, 0.16],
   [1, 0],
 ];
 
@@ -1039,7 +1039,7 @@ export function startOrbitalEngine(
     const overlayFade = 1 - overlayProgress * overlayProgress * (3 - 2 * overlayProgress);
     const overlayMin = overlay ? overlay.minShrink : 0;
     const overlayScale = overlayMin + (1 - overlayMin) * overlayFade;
-    // Under the glow the small dot stays a clean circle, without its own trail.
+    // While the glow is visible, hide the solid core so the light stays even.
     const coreTrail = overlay ? 1 - overlayFade * overlayShrink : 1;
 
     ctx.globalCompositeOperation = props.dotBlendMode;
@@ -1068,7 +1068,7 @@ export function startOrbitalEngine(
     if (!props.ringDots) {
       dots.forEach((dot, index) => {
         if (!rails[index]) return;
-        ctx.globalAlpha = rails[index].alpha;
+        ctx.globalAlpha = rails[index].alpha * coreTrail;
         fillDot(dot.x, dot.y, dotColor(rails[index].colorIndex), dotScale);
       });
     }
