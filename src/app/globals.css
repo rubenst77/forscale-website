@@ -86,7 +86,7 @@ body {
 }
 
 .tribe-prose {
-  color: var(--color-foreground-primary, #06141b);
+  color: var(--color-foreground-primary, #070a14);
   font-family: TribeSans, sans-serif;
   font-size: 18px;
   line-height: 1.6;

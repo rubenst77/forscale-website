@@ -3,8 +3,8 @@ import { ContactForm } from "@/tribe/components/ContactForm";
 import { FadeChars } from "@/tribe/components/FadeChars";
 
 export const metadata: Metadata = {
-  title: "Contact — Tribe AI",
-  description: "Start a conversation with Tribe AI.",
+  title: "Contact — ForScale AI",
+  description: "Start a conversation with ForScale AI.",
 };
 
 export default function ContactPage() {

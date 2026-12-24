@@ -18,7 +18,8 @@ import {
   HOME_PARTNERS,
 } from "@/tribe/content/home";
 import { SITE } from "@/tribe/content/site";
-import articles from "@/tribe/content/articles.json";
+import { INSIGHTS } from "@/tribe/content/insights";
+import { VISIBILITY } from "@/tribe/content/visibility";
 
 function logoHeight(width: number, height: number, base: number, min: number) {
   const aspect = width > 0 && height > 0 ? width / height : 3;
@@ -137,7 +138,6 @@ export function HomePage() {
     };
   }, []);
 
-  const featured = articles.slice(0, 3);
   const marqueeClients =
     HOME_CLIENTS.length > 0 && HOME_CLIENTS.length < 8
       ? Array.from({ length: Math.ceil(8 / HOME_CLIENTS.length) }, () => HOME_CLIENTS).flat()
@@ -215,14 +215,14 @@ export function HomePage() {
               <div className="flex w-full flex-col gap-16">
                 <div className="flex max-w-md flex-col gap-10">
                   <FadeChars
-                    text="Deep partnerships with the frontier."
+                    text="Works with the tools you already have."
                     className="font-serif text-3xl font-light leading-10 lg:text-5xl lg:leading-14"
                   />
                   <FadeChars
                     as="p"
                     variant="body"
                     colorFlash
-                    text="We work directly with the labs building today's best models — and engineer the systems that make them work at enterprise scale."
+                    text="We connect your existing systems, so information is entered once and reaches the right person."
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-0.5">
@@ -254,23 +254,20 @@ export function HomePage() {
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featured.map((article) => (
+            {INSIGHTS.map((article) => (
               <ArticleCard
-                key={article.slug}
+                key={article.title}
                 item={{
-                  href: article.href,
                   title: article.title,
-                  description: article.description,
                   image: article.image,
                   category: article.category,
-                  date: article.date,
-                  author: article.author,
                 }}
               />
             ))}
           </div>
         </section>
 
+        {VISIBILITY.newsroom ? (
         <section id="newsroom" className="relative flex flex-col gap-12 pt-20 pb-40">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div className="flex max-w-2xl flex-col gap-5">
@@ -298,6 +295,7 @@ export function HomePage() {
             ))}
           </div>
         </section>
+        ) : null}
       </main>
 
       <div

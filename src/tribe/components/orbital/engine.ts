@@ -100,10 +100,10 @@ type Rail = {
   stagger: number;
 };
 
-const BRAND = "#65D9EE";
-const FOREGROUND = "#06141B";
-const TERTIARY = "#C7BDB2";
-const DOT_COLORS = ["#65D9EE", "#FF7C0F", "#FEDE59", "#AD5913"];
+const BRAND = "#d8583b";
+const FOREGROUND = "#070a14";
+const TERTIARY = "#cdbcae";
+const DOT_COLORS = ["#5C7FC4", "#D8583B", "#F4A28B", "#1C2B4F"];
 const TAU = Math.PI * 2;
 
 function clamp01(n: number) {

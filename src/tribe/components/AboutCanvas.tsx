@@ -9,12 +9,12 @@ import { writeFadeMarkup } from "@/tribe/components/fadeDom";
 gsap.registerPlugin(ScrollTrigger);
 
 const PATHS = [
-  "M57.5912 0C63.0752 0 67.5208 4.4456 67.5208 9.92952V26.4606H67.4975C67.2145 30.8218 64.08 34.5134 59.7604 35.4583L55.2999 36.4338C53.1593 36.9022 51.6342 38.7981 51.6345 40.9893L51.6355 49.6467H51.6335V129.084C51.6335 134.568 47.1879 139.013 41.704 139.013C36.2201 139.013 31.7745 134.568 31.7745 129.084V49.2054H31.7851C31.9824 44.7568 35.148 40.9664 39.5339 40.0071L43.9973 39.0306C46.1379 38.5622 47.6637 36.6663 47.6637 34.475V26.4606H47.6617V9.92952C47.6617 4.4456 52.1073 0 57.5912 0Z",
-  "M73.4785 39.7181C78.9624 39.7181 83.408 44.1637 83.408 49.6476V129.084C83.408 134.568 78.9624 139.013 73.4785 139.013C67.9946 139.013 63.549 134.568 63.549 129.084V49.6476C63.549 44.1637 67.9946 39.7181 73.4785 39.7181Z",
-  "M9.92952 43.6899C15.4134 43.6899 19.859 48.1355 19.859 53.6194V85.3939C19.859 90.8778 15.4134 95.3234 9.92952 95.3234C4.4456 95.3234 0 90.8778 0 85.3939V53.6194C5.11789e-07 48.1355 4.4456 43.6899 9.92952 43.6899Z",
-  "M105.253 43.6899C110.737 43.6899 115.182 48.1355 115.182 53.6194V85.3939C115.182 90.8778 110.737 95.3234 105.253 95.3234C99.769 95.3234 95.3234 90.8778 95.3234 85.3939V53.6194C95.3234 48.1355 99.769 43.6899 105.253 43.6899Z",
+  "M27.02 38.46H88.16Q89.84 38.46 89.84 40.14V99.05Q89.84 100.54 88.35 100.54H79.12V50.21Q79.12 48.90 77.82 48.90H27.02Q25.34 48.90 25.34 47.22V40.14Q25.34 38.46 27.02 38.46Z",
+  "M26.83 52.91H73.62Q75.11 52.91 75.11 54.40V100.54H64.49V64.33Q64.49 63.02 63.18 63.02H26.83Q25.34 63.02 25.34 61.53V54.40Q25.34 52.91 26.83 52.91Z",
+  "M26.83 66.61H59.27Q60.76 66.61 60.76 68.10V100.54H50.13V77.56Q50.13 76.26 48.83 76.26H26.83Q25.34 76.26 25.34 74.77V68.10Q25.34 66.61 26.83 66.61Z",
+  "M26.83 79.75H45.10Q46.59 79.75 46.59 81.24V99.05Q46.59 100.54 45.10 100.54H26.83Q25.34 100.54 25.34 99.05V81.24Q25.34 79.75 26.83 79.75Z",
 ];
-const COUNTS = [180, 95, 115, 50];
+const COUNTS = [150, 150, 130, 80];
 
 type Point = { x: number; y: number };
 type Harmonic = { freq: number; amp: number; phase: number };
@@ -99,11 +99,11 @@ function startHeroCanvas(
   let originY = 0;
   let px = 0;
   let py = 0;
-  const fill = rgba("#C7BDB2", 0.2);
-  const stroke = rgba("#C7BDB2", 0.5);
-  const arm = rgba("#C7BDB2", 0.5);
-  const teal = "#0A99C3";
-  const brand = "#65D9EE";
+  const fill = rgba("#cdbcae", 0.2);
+  const stroke = rgba("#cdbcae", 0.5);
+  const arm = rgba("#cdbcae", 0.5);
+  const teal = "#5c7fc4";
+  const brand = "#d8583b";
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -359,7 +359,7 @@ function startTimeline() {
       if (eased <= 0) continue;
       const majorTick = ((i % major) + major) % major === 0;
       const passed = i >= 0 && i * step <= angle;
-      ctx.strokeStyle = passed ? "#0A99C3" : "#C7BDB2";
+      ctx.strokeStyle = passed ? "#5c7fc4" : "#cdbcae";
       ctx.globalAlpha = (passed ? 0.9 : 1) * fade * eased;
       ctx.lineWidth = passed || majorTick ? 1.25 : 0.5;
       const length = majorTick ? 58 : 42;
@@ -386,7 +386,7 @@ function startTimeline() {
       const eased = appear * appear * (3 - 2 * appear);
       label.style.opacity = String(fade * eased);
       label.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${delta}deg)`;
-      label.style.color = 16 * index <= angle ? "#0A99C3" : "#C7BDB2";
+      label.style.color = 16 * index <= angle ? "#5c7fc4" : "#cdbcae";
     });
     const current = Math.min(items.length - 1, Math.max(0, Math.floor(indexAt(progress))));
     const chapter = ABOUT_TIMELINE.find((entry) => entry.items.some((item) => item.year === items[current].year));

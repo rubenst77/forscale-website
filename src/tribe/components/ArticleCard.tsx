@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 
 export type ArticleCardData = {
-  href: string;
+  href?: string;
   title: string;
   description?: string;
   image?: string;
@@ -27,8 +27,7 @@ function cardDescription(item: ArticleCardData) {
 
 export function ArticleCard({ item }: { item: ArticleCardData }) {
   const description = cardDescription(item);
-  return (
-    <Link href={item.href} aria-label={item.title} className="group block h-full w-full">
+  const card = (
       <article className="relative flex h-full min-h-[420px] flex-col items-start rounded-xl bg-white">
         <div className="w-full p-2 pb-0">
           <div className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-lg bg-background-secondary">
@@ -75,11 +74,20 @@ export function ArticleCard({ item }: { item: ArticleCardData }) {
           </span>
         </div>
       </article>
+  );
+
+  if (!item.href) {
+    return <div className="group block h-full w-full">{card}</div>;
+  }
+
+  return (
+    <Link href={item.href} aria-label={item.title} className="group block h-full w-full">
+      {card}
     </Link>
   );
 }
 
-export function FeaturedArticle({ item }: { item: ArticleCardData }) {
+export function FeaturedArticle({ item }: { item: ArticleCardData & { href: string } }) {
   return (
     <div className="group relative isolate">
       <Link href={item.href} className="absolute inset-0 z-10">

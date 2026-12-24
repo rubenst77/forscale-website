@@ -49,7 +49,7 @@ export function TribeButton({
       <a
         href={href}
         className={classes}
-        style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as React.CSSProperties}
+        style={{ "--btn-brand": "#d8583b", "--btn-fg": "#070a14" } as React.CSSProperties}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
@@ -63,7 +63,7 @@ export function TribeButton({
     <Link
       href={href}
       className={classes}
-      style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as React.CSSProperties}
+      style={{ "--btn-brand": "#d8583b", "--btn-fg": "#070a14" } as React.CSSProperties}
       onClick={onClick}
     >
       {inner}

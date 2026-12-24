@@ -5,12 +5,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://forscale.ai"),
   title: {
-    default: "Tribe AI · Enterprise AI that ships, scales, and compounds",
+    default: "ForScale AI · AI that ships, scales, and compounds",
     template: "%s",
   },
   description:
-    "Tribe takes enterprise AI from ambition to production. We build AI that ships, scales, and compounds.",
-  robots: { index: true, follow: true },
+    "ForScale takes AI from idea to daily use. We build AI that ships, scales, and compounds.",
+  robots: { index: false, follow: false },
   openGraph: {
     images: ["/opengraph.png"],
   },
@@ -37,7 +37,6 @@ export default function RootLayout({
         {TRIBE_STYLES.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
         ))}
-        <script src="https://fast.wistia.com/player.js" async />
       </head>
       <body
         className="flex min-h-full flex-col items-center overflow-x-clip"

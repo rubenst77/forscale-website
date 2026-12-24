@@ -121,7 +121,7 @@ export function ContactForm() {
       </div>
       <div className="flex flex-col gap-2.5">
         <label htmlFor="referral" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
-          How did you hear about Tribe?
+          How did you hear about ForScale?
         </label>
         <input
           id="referral"
@@ -134,7 +134,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 pt-2">
         <button
           className="group relative isolate cursor-pointer rounded-md px-6 py-2.5 font-caption text-sm uppercase tracking-wider text-background-secondary transition-[padding-right,color] duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)] before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-foreground-primary before:transition-[inset,background-color,border-color] before:duration-[450ms] before:ease-[cubic-bezier(0.625,0.05,0,1)] hover:pr-[26px] hover:text-[var(--btn-fg)] hover:before:-inset-1 hover:before:bg-[var(--btn-brand)] active:before:-inset-0.5 active:before:duration-150 active:before:ease-out"
-          style={{ "--btn-brand": "#65D9EE", "--btn-fg": "#06141B" } as CSSProperties}
+          style={{ "--btn-brand": "#d8583b", "--btn-fg": "#070a14" } as CSSProperties}
           type="submit"
           aria-busy={status === "sending"}
         >
@@ -147,7 +147,11 @@ export function ContactForm() {
           />
           <ArrowDots className="pointer-events-none absolute top-1/2 right-3 h-[1.65em] w-auto -translate-y-1/2 text-current" />
         </button>
-        {status === "error" ? <p className="text-sm text-foreground-primary/70">Something went wrong. Please try again.</p> : null}
+        {status === "error" ? (
+          <p className="text-sm text-foreground-primary/70">
+            Something went wrong. Please try again, or write to admin@forscale.ai.
+          </p>
+        ) : null}
       </div>
     </form>
   );

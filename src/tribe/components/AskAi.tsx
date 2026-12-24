@@ -47,7 +47,7 @@ export function AskAi() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ask ${item.name} about Tribe`}
+              aria-label={`Ask ${item.name} about ForScale`}
               className="grid h-12 w-12 cursor-pointer place-items-center rounded-lg border border-white/15 text-background-primary transition-colors duration-300 group-hover:border-brand group-hover:text-brand group-focus-within:border-brand group-focus-within:text-brand"
             >
               {icon === "chatgpt" ? (

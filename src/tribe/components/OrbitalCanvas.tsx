@@ -87,12 +87,12 @@ function toEngine(scene: OrbitalScene, extras: Partial<EngineProps>): EngineProp
     activeRing: -1,
     spinDriver: 0,
     flatHalo: 0,
-    circleColor: "#C7BDB2",
+    circleColor: "#cdbcae",
     background: null,
     heroText: null,
     scrollText: null,
     staticText: false,
-    dotBlendMode: "multiply",
+    dotBlendMode: "darken",
     overlayDots: null,
     baseColorFade: null,
     ...extras,
@@ -138,16 +138,16 @@ export function OrbitalCanvas() {
         tilt: homeRest ? parallax.current.tilt : scene.tilt,
         pan: homeRest ? parallax.current.pan : scene.pan,
         clampXOffset: !menuOpen,
-        circleColor: menuOpen ? "rgba(199, 189, 178, 0.15)" : "#C7BDB2",
-        background: isHome && !menuOpen ? "#FAFAF8" : null,
+        circleColor: menuOpen ? "rgba(205, 188, 174, 0.15)" : "#cdbcae",
+        background: isHome && !menuOpen ? "#fdf7f0" : null,
         heroText: isHome && !menuOpen ? { heading: SITE.heading, caption: "" } : null,
         scrollText: isHome && !menuOpen ? { sentences: SITE.scrollSentences, selector: "#what-we-do" } : null,
         staticText: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         overlayDots:
           isHome && !menuOpen
             ? {
-                colors: ["#3B89A8", "#FF7C0F"],
-                blendMode: "hard-light",
+                colors: ["#8FA9DE", "#F4A28B"],
+                blendMode: "darken",
                 sizeMul: 2.7,
                 trailFrames: 100,
                 fadeVh: 0.6,
@@ -157,9 +157,9 @@ export function OrbitalCanvas() {
         baseColorFade:
           isHome && !menuOpen
             ? {
-                colors: ["#0A99C3", "#FEDE59"],
+                colors: ["#5C7FC4", "#D8583B"],
                 fadeVh: 0.6,
-                shift: { selector: "#model", colors: [null, "#FEDE59", "#FF7C0F"] },
+                shift: { selector: "#model", colors: [null, "#f4a28b", "#d8583b"] },
               }
             : null,
       });

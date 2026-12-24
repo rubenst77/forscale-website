@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/tribe/content/site";
+import { VISIBILITY } from "@/tribe/content/visibility";
 import { TribeButton } from "@/tribe/components/TribeButton";
 import { Wordmark } from "@/tribe/components/Wordmark";
 
@@ -154,25 +155,13 @@ export function Header() {
       >
         <div className="container relative mx-auto flex items-center justify-between gap-10 px-5 py-6 lg:px-10 lg:py-10">
           <Link href="/" className="hidden cursor-pointer lg:block" aria-label="Go to home">
-            <Wordmark fill={inverted ? "#FAFAF8" : "#06141B"} accent={inverted ? "#FAFAF8" : "#C7BDB2"} />
+            <Wordmark fill={inverted ? "#fdf7f0" : "#070a14"} accent={inverted ? "#ED7151" : "#D8583B"} />
           </Link>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <Link href="/" className="cursor-pointer" aria-label="Go to home">
-              <span className="relative inline-block" style={{ width: 30, height: 36 }}>
+              <span className="relative inline-block" style={{ width: 36, height: 35 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/symbol.svg" alt="Tribe AI symbol logo" width={30} height={36} />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 transition-opacity duration-300 ease-out"
-                  style={{
-                    opacity: inverted ? 1 : 0,
-                    backgroundColor: "#FAFAF8",
-                    maskImage: "url(/brand/symbol.svg)",
-                    maskRepeat: "no-repeat",
-                    maskPosition: "center",
-                    maskSize: "contain",
-                  }}
-                />
+                <img src="/brand/symbol.svg" alt="ForScale" width={36} height={35} />
               </span>
             </Link>
           </div>
@@ -181,9 +170,7 @@ export function Header() {
               ref={buttonRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
-              className={`cursor-pointer transition-colors duration-300 lg:float-right ${
-                inverted ? "text-background-primary" : "text-background-quaternary"
-              }`}
+              className={`cursor-pointer transition-colors duration-300 lg:float-right text-brand`}
               onClick={() => setOpen((v) => !v)}
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={() => setHovered(false)}
@@ -216,23 +203,37 @@ export function Header() {
         }}
       >
         <div className="my-auto flex h-full max-h-245 flex-col items-start justify-between pt-[6vh]">
-          {NAV_LINKS.map((link, index) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand"
-              style={{
-                opacity: open ? 1 : 0,
-                transform: open ? "translateY(0)" : "translateY(28px)",
-                transition: open
-                  ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
-                  : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link, index) => {
+            const className =
+              "whitespace-pre-line font-serif text-[clamp(40px,6vh,80px)] font-light leading-none text-brand-light transition-colors duration-200 hover:text-brand";
+            const style = {
+              opacity: open ? 1 : 0,
+              transform: open ? "translateY(0)" : "translateY(28px)",
+              transition: open
+                ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
+                : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
+            };
+            if (link.href.startsWith("http")) {
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className={className}
+                  style={style}
+                >
+                  {link.label}
+                </a>
+              );
+            }
+            return (
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={className} style={style}>
+                {link.label}
+              </Link>
+            );
+          })}
           <div
             style={{
               opacity: open ? 1 : 0,
@@ -253,14 +254,16 @@ export function Header() {
               transition: open ? "opacity 0.5s ease-out 0.66s" : "opacity 0.25s ease-out",
             }}
           >
-            {SOCIAL_LINKS.map((link, i) => (
-              <span key={link.href} className="flex items-center gap-x-3">
-                {i > 0 ? <span>•</span> : null}
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-caption text-xs uppercase tracking-wider transition-all duration-300 hover:text-brand">
-                  {link.label}
-                </a>
-              </span>
-            ))}
+            {VISIBILITY.social
+              ? SOCIAL_LINKS.map((link, i) => (
+                  <span key={link.href} className="flex items-center gap-x-3">
+                    {i > 0 ? <span>•</span> : null}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-caption text-xs uppercase tracking-wider transition-all duration-300 hover:text-brand">
+                      {link.label}
+                    </a>
+                  </span>
+                ))
+              : null}
           </div>
         </div>
       </div>

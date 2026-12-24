@@ -1,4 +1,4 @@
-const BRAND = "#65D9EE";
+const BRAND = "#d8583b";
 
 export type FadeMode = "intro" | "reveal" | "scrub";
 

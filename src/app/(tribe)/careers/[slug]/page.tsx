@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import careers from "@/tribe/content/careers.json";
+import { VISIBILITY } from "@/tribe/content/visibility";
 import { HtmlBody } from "@/tribe/components/HtmlBody";
 import { PageHero } from "@/tribe/components/PageHero";
 import { TribeButton } from "@/tribe/components/TribeButton";
@@ -8,6 +9,7 @@ import { TribeButton } from "@/tribe/components/TribeButton";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
+  if (!VISIBILITY.careers) return [];
   return careers.map((job) => ({ slug: job.slug }));
 }
 
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CareerPage({ params }: Props) {
   const { slug } = await params;
+  if (!VISIBILITY.careers) notFound();
   const job = careers.find((item) => item.slug === slug);
   if (!job) notFound();
   return (

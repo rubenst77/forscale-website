@@ -7,15 +7,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const COLORS = [
-  "#65D9EE",
-  "#0A99C3",
-  "#3B89A8",
-  "#C3D0D8",
-  "#B2F3FF",
-  "#0A99C3",
-  "#FF7C0F",
-  "#AD5913",
-  "#FEDE59",
+  "#8fa9de",
+  "#5c7fc4",
+  "#3e5a99",
+  "#d9d3ce",
+  "#fce6da",
+  "#5c7fc4",
+  "#ed7151",
+  "#d8583b",
+  "#f4a28b",
 ];
 
 function hash(n: number) {
@@ -80,7 +80,7 @@ export function FooterCanvas() {
       const project = (x: number, y: number) => [cx + (x * cos - y * sin) * scale, cy + (x * sin + y * cos) * scale] as const;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = "#07404F";
+      ctx.strokeStyle = "#1d2742";
       ctx.lineWidth = 0.5;
       ctx.beginPath();
       for (let i = 0; i <= 1440; i += 1) {

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const BRAND = "#65D9EE";
+const BRAND = "#d8583b";
 
 type FadeCharsProps = {
   text: string;

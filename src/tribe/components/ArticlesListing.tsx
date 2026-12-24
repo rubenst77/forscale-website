@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArticleCard, FeaturedArticle, type ArticleCardData } from "@/tribe/components/ArticleCard";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 import { FadeChars } from "@/tribe/components/FadeChars";
+import { VISIBILITY } from "@/tribe/content/visibility";
 
 const FILTERS = ["All Articles", "Partners", "Culture", "How we AI", "Product"] as const;
 const PAGE_SIZE = 9;
@@ -77,7 +78,7 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
     return map;
   }, [articles]);
 
-  const featured = articles.find((article) => article.featured) ?? articles[0];
+  const featured = VISIBILITY.tribeArticles ? (articles.find((article) => article.featured) ?? articles[0]) : undefined;
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     return articles.filter((article) => {
@@ -145,6 +146,7 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
           className="mt-5 max-w-[24ch] text-balance font-serif text-4xl font-light leading-[1.2] tracking-[-0.015em] lg:text-6xl"
         />
       </section>
+      {VISIBILITY.tribeArticles ? (
       <section className="sticky z-20 bg-background-primary/90 backdrop-blur-md">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-[var(--header-offset,121px)] bg-background-primary/90 backdrop-blur-md" />
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 pt-2 pb-4 lg:px-10">
@@ -219,10 +221,11 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
         </label>
         </div>
       </section>
+      ) : null}
       <div className={`min-h-[80vh] pb-48 transition-opacity duration-300 ${fading ? "opacity-0" : "opacity-100"}`}>
-        {showFeatured && featured ? (
+        {VISIBILITY.tribeArticles && showFeatured && featured?.href ? (
           <section className="container mx-auto px-5 pt-6 pb-0 lg:px-10">
-            <FeaturedArticle item={featured} />
+            <FeaturedArticle item={{ ...featured, href: featured.href }} />
           </section>
         ) : null}
         <section className="container mx-auto grid gap-4 px-5 pt-4 md:grid-cols-2 xl:grid-cols-3 lg:px-10">
@@ -230,7 +233,7 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
             <ArticleCard key={article.slug} item={article} />
           ))}
         </section>
-        {pageCount > 1 ? (
+        {VISIBILITY.tribeArticles && pageCount > 1 ? (
           <nav aria-label="Pagination" className="mt-24 flex flex-wrap items-center justify-center gap-2">
             <PageArrow direction="left" label="Previous page" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} />
             {Array.from({ length: pageCount }, (_, index) => index + 1).map((item) => (

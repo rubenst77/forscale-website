@@ -4,19 +4,15 @@ export const dynamic = "force-static";
 
 export function GET() {
   const lines = [
-    "# Tribe AI",
+    "# ForScale AI",
     "",
-    "> Tribe takes enterprise AI from ambition to production. We build AI that ships, scales, and compounds.",
+    "> ForScale takes AI from idea to daily use. We build AI that ships, scales, and compounds.",
     "",
     "## Pages",
     `- [Home](${FORSCALE_SITE_URL}/)`,
     `- [About](${FORSCALE_SITE_URL}/about-us)`,
-    `- [Work](${FORSCALE_SITE_URL}/case-studies)`,
     `- [Insights](${FORSCALE_SITE_URL}/articles)`,
-    `- [Newsroom](${FORSCALE_SITE_URL}/newsroom)`,
-    `- [Careers](${FORSCALE_SITE_URL}/careers)`,
     `- [Contact](${FORSCALE_SITE_URL}/contact)`,
-    `- [Press](${FORSCALE_SITE_URL}/press)`,
     "",
     "## Contact API",
     `- POST ${FORSCALE_SITE_URL}/api/contacto`,

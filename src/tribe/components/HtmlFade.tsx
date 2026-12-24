@@ -35,7 +35,7 @@ export function HtmlFade() {
       handles = fadeRoots().map((root) => {
         const body = isBodyFade(root);
         const scrub = isAboutScrub(root);
-        const aboutTitle = root.tagName === "H1" && (root.textContent ?? "").includes("We started Tribe");
+        const aboutTitle = root.tagName === "H1" && (root.textContent ?? "").includes("We work with companies");
         const display = body ? "inline-block" : "inline";
         const unrevealed = aboutTitle ? 1 : scrub ? 0.1 : 0;
         hydrateFadeMarkup(root, unrevealed, display);

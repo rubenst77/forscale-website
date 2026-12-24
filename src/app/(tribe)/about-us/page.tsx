@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import about from "@/tribe/content/about-us.json";
+import about from "@/tribe/content/about-forscale.json";
 import { AboutCanvas } from "@/tribe/components/AboutCanvas";
 import { HtmlBody } from "@/tribe/components/HtmlBody";
 
