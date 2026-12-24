@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/tribe/content/site";
+import { BOOKING_LABEL, BOOKING_URL } from "@/tribe/content/booking";
 import { DRAFT, VISIBILITY } from "@/tribe/content/visibility";
 import { AskAi } from "@/tribe/components/AskAi";
 import { FooterCanvas } from "@/tribe/components/FooterCanvas";
@@ -32,11 +33,11 @@ export function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/symbol.svg" alt="ForScale" width={33} height={32} />
           <p className="max-w-[20ch] text-balance font-serif text-2xl font-light leading-snug lg:text-3xl">
-            AI that ships, scales, and compounds.
+            AI systems for companies ready to scale.
           </p>
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <TribeButton href="/contact" variant="light">
-              Start a conversation
+            <TribeButton href={BOOKING_URL} variant="light">
+              {BOOKING_LABEL}
             </TribeButton>
             <TribeButton href={DRAFT ? "/careers" : "https://xlead.app"} variant="outline-light">
               {DRAFT ? "Join us" : "Visit XLead"}

@@ -2,13 +2,13 @@ import { DRAFT } from "@/tribe/content/visibility";
 
 export const SITE = {
   name: "ForScale AI",
-  title: "ForScale AI | Enterprise AI that ships, scales, and compounds",
+  title: "ForScale AI | AI systems for companies ready to scale",
   description:
-    "ForScale takes enterprise AI from ambition to production. We build AI that ships, scales, and compounds.",
-  heading: "AI that ships, scales, and compounds.",
-  caption: "ForScale makes AI work in the enterprise.",
-  sentence: "We embed. We build. We don't stop until it's in production.",
-  scrollSentences: ["We embed. We build. We don't stop until it's in production."],
+    "ForScale builds AI agents and automations that run your daily workflows. Book a free AI consultation.",
+  heading: "AI systems for companies ready to scale.",
+  caption: "What we do for companies",
+  sentence: "We build AI agents that run your daily workflows.",
+  scrollSentences: ["We build AI agents that run your daily workflows."],
 };
 
 export const NAV_LINKS = DRAFT

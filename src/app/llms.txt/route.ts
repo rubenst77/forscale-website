@@ -6,7 +6,7 @@ export function GET() {
   const lines = [
     "# ForScale AI",
     "",
-    "> ForScale takes AI from idea to daily use. We build AI that ships, scales, and compounds.",
+    "> ForScale builds AI agents and automations that run your daily workflows. Book a free AI consultation.",
     "",
     "## Pages",
     `- [Home](${FORSCALE_SITE_URL}/)`,

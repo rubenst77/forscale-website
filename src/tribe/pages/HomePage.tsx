@@ -5,23 +5,22 @@ import Link from "next/link";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ConsultSteps } from "@/tribe/components/ConsultSteps";
 import { FadeChars } from "@/tribe/components/FadeChars";
 import { HomeCaption } from "@/tribe/components/HomeCaption";
 import { Lissajous } from "@/tribe/components/Lissajous";
 import { TribeButton } from "@/tribe/components/TribeButton";
-import { ArticleCard, type ArticleCardData } from "@/tribe/components/ArticleCard";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 import {
   HOME_CLIENTS,
+  HOME_CONSULTATION,
+  HOME_LINKS,
   HOME_MODEL,
-  HOME_NEWS_LOGOS,
   HOME_PARTNERS,
   HOME_PARTNERS_COPY,
 } from "@/tribe/content/home";
+import { BOOKING_LABEL, BOOKING_URL } from "@/tribe/content/booking";
 import { SITE } from "@/tribe/content/site";
-import articles from "@/tribe/content/articles.json";
-import { INSIGHTS } from "@/tribe/content/insights";
-import { VISIBILITY } from "@/tribe/content/visibility";
 
 function logoHeight(width: number, height: number, base: number, min: number) {
   const aspect = width > 0 && height > 0 ? width / height : 3;
@@ -140,17 +139,6 @@ export function HomePage() {
     };
   }, []);
 
-  const featured: ArticleCardData[] = VISIBILITY.tribeArticles
-    ? articles.slice(0, 3).map((article) => ({
-        href: article.href,
-        title: article.title,
-        description: article.description,
-        image: article.image,
-        category: article.category,
-        date: article.date,
-        author: article.author,
-      }))
-    : INSIGHTS.map((item) => ({ title: item.title, image: item.image, category: item.category }));
   const marqueeClients =
     HOME_CLIENTS.length > 0 && HOME_CLIENTS.length < 8
       ? Array.from({ length: Math.ceil(8 / HOME_CLIENTS.length) }, () => HOME_CLIENTS).flat()
@@ -175,7 +163,7 @@ export function HomePage() {
             className="fixed bottom-16 left-0 z-[53] flex w-full justify-center"
             style={{ opacity: 0, pointerEvents: "none" }}
           >
-            <TribeButton href="/contact">Start a conversation</TribeButton>
+            <TribeButton href={BOOKING_URL}>{BOOKING_LABEL}</TribeButton>
           </div>
         </section>
 
@@ -212,7 +200,14 @@ export function HomePage() {
                       text={card.title}
                       className="font-serif text-4xl font-light"
                     />
-                    <FadeChars as="p" variant="body" text={card.body} />
+                    <div className="flex flex-col items-start gap-6">
+                      <FadeChars as="p" variant="body" text={card.body} />
+                      {card.link ? (
+                        <TribeButton href={card.link.href} variant="outline-light">
+                          {card.link.label}
+                        </TribeButton>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -243,7 +238,7 @@ export function HomePage() {
                     <div key={partner.name} className="grid aspect-square place-items-center overflow-hidden rounded-xl bg-white lg:aspect-4/3"
                       style={{ paddingInline: 16 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={partner.src} alt={partner.name} className="h-8 w-auto opacity-60 lg:h-10" style={{ maxWidth: "100%", objectFit: "contain" }} />
+                      <img src={partner.src} alt={partner.name} className="h-8 w-auto opacity-60 lg:h-10" style={{ maxWidth: "min(100%, 132px)", opacity: 0.8, objectFit: "contain" }} />
                     </div>
                   ))}
                 </div>
@@ -252,59 +247,41 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="articles" className="relative flex flex-col gap-12 pt-40 pb-20">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div className="flex max-w-2xl flex-col gap-5">
+        {/* The canvas fades out when #articles enters, so the id stays. */}
+        <section id="articles" className="consult" aria-labelledby="consult-title">
+          <div className="consult-panel">
+            <div className="consult-lead">
               <FadeChars
                 as="p"
-                text="Insights"
+                text={HOME_CONSULTATION.eyebrow}
                 className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
               />
-              <FadeChars text="Notes from the field." className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl" />
-            </div>
-            {VISIBILITY.tribeArticles ? (
-            <Link href="/articles" className="inline-flex shrink-0 items-center gap-2 font-caption text-sm uppercase tracking-wider">
-              View all insights
-              <ArrowDotsStatic className="h-[15px] w-auto" />
-            </Link>
-            ) : null}
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featured.map((item) => (
-              <ArticleCard key={item.title} item={item} />
-            ))}
-          </div>
-        </section>
-
-        {VISIBILITY.newsroom ? (
-        <section id="newsroom" className="relative flex flex-col gap-12 pt-20 pb-40">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div className="flex max-w-2xl flex-col gap-5">
-              <FadeChars
-                as="p"
-                text="In the news"
-                className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
-              />
-              <FadeChars
-                text="Coverage and conversations from across the industry."
-                className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl"
-              />
-            </div>
-            <Link href="/newsroom" className="inline-flex shrink-0 items-center gap-2 font-caption text-sm uppercase tracking-wider">
-              View all coverage
-              <ArrowDotsStatic className="h-[15px] w-auto" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-3 gap-0.5 md:grid-cols-6">
-            {HOME_NEWS_LOGOS.map((logo) => (
-              <div key={logo.name} className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white lg:aspect-4/3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.name} className="h-6 w-auto opacity-60 lg:h-8" />
+              <div id="consult-title">
+                <FadeChars
+                  text={HOME_CONSULTATION.title}
+                  className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl"
+                />
               </div>
-            ))}
+              <FadeChars as="p" variant="body" colorFlash text={HOME_CONSULTATION.body} />
+              <div className="consult-action">
+                <TribeButton href={BOOKING_URL}>{BOOKING_LABEL}</TribeButton>
+                <span className="consult-note">{HOME_CONSULTATION.note}</span>
+              </div>
+            </div>
+            <ConsultSteps steps={HOME_CONSULTATION.steps} />
           </div>
+          <nav className="consult-links" aria-label="More from ForScale">
+            {HOME_LINKS.filter((link) => link.visible).map((link) => (
+              <Link key={link.href} href={link.href}>
+                <span>
+                  <strong>{link.title}</strong>
+                  <small>{link.body}</small>
+                </span>
+                <ArrowDotsStatic className="h-[22px] w-auto" />
+              </Link>
+            ))}
+          </nav>
         </section>
-        ) : null}
       </main>
 
       <div

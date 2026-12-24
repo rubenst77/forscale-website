@@ -1,84 +1,95 @@
-import { DRAFT } from "@/tribe/content/visibility";
+import { VISIBILITY } from "@/tribe/content/visibility";
 
-const TEMPLATE_CLIENTS = [
-  { name: "FIS", src: "/media/client-fis.svg", width: 81, height: 40 },
-  { name: "Koch", src: "/media/client-koch.svg", width: 150, height: 23 },
-  { name: "Francisco Partners", src: "/media/client-francisco-partners.svg", width: 72, height: 40 },
-  { name: "AAA", src: "/media/client-aaa.svg", width: 64, height: 40 },
-  { name: "Cleveland Clinic", src: "/media/client-cleveland-clinic.svg", width: 177, height: 28 },
-  { name: "Hyatt", src: "/media/Logo_Hyatt.svg", width: 139, height: 40 },
-  { name: "Kirkland & Ellis", src: "/media/client-kirkland-ellis.svg", width: 168, height: 18 },
-];
-
-const FORSCALE_CLIENTS = [
-  { name: "Prospecting", src: "/brand/marquee/prospecting.svg", width: 228, height: 54 },
+export const HOME_CLIENTS = [
   { name: "AI agents", src: "/brand/marquee/ai-agents.svg", width: 180, height: 68 },
   { name: "Automation", src: "/brand/marquee/automation.svg", width: 218, height: 57 },
+  { name: "Marketing", src: "/brand/marquee/marketing.svg", width: 192, height: 64 },
+  { name: "Integrations", src: "/brand/marquee/integrations.svg", width: 228, height: 54 },
   { name: "Dashboards", src: "/brand/marquee/dashboards.svg", width: 228, height: 54 },
   { name: "Web apps", src: "/brand/marquee/web-apps.svg", width: 192, height: 64 },
   { name: "Odoo + AI", src: "/brand/marquee/odoo-ai.svg", width: 188, height: 66 },
   { name: "Team training", src: "/brand/marquee/training.svg", width: 257, height: 48 },
 ];
 
-export const HOME_CLIENTS = DRAFT ? TEMPLATE_CLIENTS : FORSCALE_CLIENTS;
+type ModelCard = {
+  title: string;
+  body: string;
+  bg: string;
+  fg: string;
+  link?: { label: string; href: string };
+};
 
-export const HOME_MODEL = {
-  title: "Most companies\nhave the tools,\nnot the results.",
+export const HOME_MODEL: { title: string; subtitle: string; cards: ModelCard[] } = {
+  title: "Your team is\nbusy with work\nAI can do.",
   subtitle:
-    "The difference is deployment. ForScale pairs deep industry expertise with forward-deployed engineers who own the problem end to end.",
+    "Every hour spent on manual processes is an hour not spent growing. We build the systems that take routine work off your team.",
   cards: [
     {
-      title: "Map",
-      body: "We surface the problems worth solving with AI, the ones where your data and institutional knowledge give you an advantage nobody can copy.",
+      title: "AI for marketing",
+      body: "We implement AI across your marketing, from finding prospects to preparing campaigns and following up. Every lead stays in one connected process.",
       bg: "#1c2b4f",
       fg: "#f8d3c3",
+      link: { label: "Meet XLead", href: "https://xlead.app" },
     },
     {
-      title: "Build",
-      body: "Our engineers work inside your org, against your real systems and constraints, and don't stop until it's running in production.",
+      title: "AI automation",
+      body: "We build AI agents tailored to your company, able to automate almost any repetitive task in any department.",
       bg: "#c94b2f",
       fg: "#fffdfa",
     },
     {
-      title: "Activate",
-      body: "We redesign how your people and agents work, spread early wins, and create the champions who make it stick.",
+      title: "Build",
+      body: "We build websites, portals, and internal apps, and integrate them with the software your company runs on.",
       bg: "#f4a28b",
       fg: "#4a1a10",
     },
   ],
 };
 
-const TEMPLATE_PARTNERS = [
-  { name: "Anthropic", src: "/media/partner-anthropic-trimmed.svg" },
+export const HOME_PARTNERS = [
   { name: "OpenAI", src: "/media/partner-openai.svg" },
-  { name: "AWS", src: "/media/partner-aws.svg" },
-  { name: "Google Cloud", src: "/media/partner-googlecloud.svg" },
+  { name: "Claude", src: "/brand/tools/claude.svg" },
+  { name: "Google", src: "/brand/tools/google.svg" },
+  { name: "Odoo", src: "/brand/tools/odoo-logo.svg" },
 ];
 
-const FORSCALE_PARTNERS = [
-  { name: "Odoo", src: "/brand/tools/odoo.svg" },
-  { name: "Google Workspace", src: "/brand/tools/google-workspace.svg" },
-  { name: "Microsoft 365", src: "/brand/tools/microsoft-365.svg" },
-  { name: "WhatsApp", src: "/brand/tools/whatsapp.svg" },
+export const HOME_PARTNERS_COPY = {
+  title: "Leading AI, connected to your tools.",
+  body: "We bring the best AI models into the systems you already use. You keep your tools, and they start doing more of the work.",
+};
+
+export const HOME_CONSULTATION = {
+  eyebrow: "Free AI consultation",
+  title: "Show us how you work. We'll show you what AI can do.",
+  body: "Walk us through your company and its processes. We'll tell you what can be automated, how we would do it, and where to start.",
+  note: "30 minutes. No cost, no obligation.",
+  steps: [
+    {
+      title: "We review your processes",
+      body: "In the free consultation, we look at how your company works and where AI fits.",
+    },
+    {
+      title: "We implement the solution",
+      body: "We build the agents and automations, and connect them to your systems.",
+    },
+    {
+      title: "We train your team",
+      body: "Your people learn to work with the new tools, using real examples from your company.",
+    },
+  ],
+};
+
+export const HOME_LINKS = [
+  {
+    title: "Our work",
+    body: "Websites, platforms, and automations we have built.",
+    href: "/case-studies",
+    visible: VISIBILITY.caseStudies,
+  },
+  {
+    title: "News and ideas",
+    body: "What we are building, and practical guides on AI.",
+    href: "/articles",
+    visible: true,
+  },
 ];
-
-export const HOME_PARTNERS = DRAFT ? TEMPLATE_PARTNERS : FORSCALE_PARTNERS;
-
-export const HOME_NEWS_LOGOS = [
-  { name: "Bloomberg", src: "/media/newsroom-logo-bloomberg.svg" },
-  { name: "TechCrunch", src: "/media/newsroom-logo-techcrunch.svg" },
-  { name: "Inc.", src: "/media/Logo_Inc.svg" },
-  { name: "Forbes", src: "/media/newsroom-logo-forbes.svg" },
-  { name: "Fortune", src: "/media/newsroom-logo-fortune.svg" },
-  { name: "Nasdaq", src: "/media/newsroom-logo-nasdaq.svg" },
-];
-
-export const HOME_PARTNERS_COPY = DRAFT
-  ? {
-      title: "Deep partnerships with the frontier.",
-      body: "We work directly with the labs building today's best models, and engineer the systems that make them work at enterprise scale.",
-    }
-  : {
-      title: "Works with the tools you already have.",
-      body: "We connect your existing systems, so information is entered once and reaches the right person.",
-    };

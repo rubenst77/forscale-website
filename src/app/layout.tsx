@@ -5,11 +5,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://forscale.ai"),
   title: {
-    default: "ForScale AI | AI that ships, scales, and compounds",
+    default: "ForScale AI | AI systems for companies ready to scale",
     template: "%s",
   },
   description:
-    "ForScale takes AI from idea to daily use. We build AI that ships, scales, and compounds.",
+    "ForScale builds AI agents and automations that run your daily workflows. Book a free AI consultation.",
   robots: { index: false, follow: false },
   openGraph: {
     images: ["/opengraph.png"],
