@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { runWhileVisible } from "@/tribe/components/onVisible";
 
 const TAU = Math.PI * 2;
 
@@ -153,8 +154,20 @@ export function Lissajous({
     const stagger = 0.12 * duration;
     const phaseSpin = shape === "lissajous" && animation === "phase" && !reduced;
 
-    let frame = 0;
+    // The background grid never changes, so it is one path, built once.
+    let gridPath: Path2D | null = null;
+    if (grid && gridRadius >= 0.25) {
+      gridPath = new Path2D();
+      for (let x = half - gap; x <= pixel + gap; x += gap) {
+        for (let y = half - gap; y <= pixel + gap; y += gap) {
+          gridPath.moveTo(x + gridRadius, y);
+          gridPath.arc(x, y, gridRadius, 0, TAU);
+        }
+      }
+    }
+
     let start: number | null = null;
+    let lastKey = "";
 
     const draw = (now: number) => {
       if (start == null) start = now;
@@ -215,33 +228,35 @@ export function Lissajous({
         }
       });
 
+      if (uniformDots) {
+        // With even dots the picture only changes when a dot switches on or off.
+        const key = [...occupied.keys()].sort((x, y) => x - y).join();
+        if (key === lastKey) return;
+        lastKey = key;
+      }
       ctx.clearRect(0, 0, pixel, pixel);
       ctx.fillStyle = color;
-      if (grid && gridRadius >= 0.25) {
+      if (gridPath) {
         ctx.globalAlpha = gridOpacity;
-        for (let x = half - gap; x <= pixel + gap; x += gap) {
-          for (let y = half - gap; y <= pixel + gap; y += gap) {
-            ctx.beginPath();
-            ctx.arc(x, y, gridRadius, 0, TAU);
-            ctx.fill();
-          }
-        }
+        ctx.fill(gridPath);
         ctx.globalAlpha = 1;
       }
+      ctx.beginPath();
       occupied.forEach((cell) => {
         const closeness = Math.max(0, 1 - cell.d / reach);
         const radius = uniformDots ? dot : dot * Math.min(1, closeness * contrast);
         if (radius < 0.25) return;
-        ctx.beginPath();
+        ctx.moveTo(cell.x + radius, cell.y);
         ctx.arc(cell.x, cell.y, radius, 0, TAU);
-        ctx.fill();
       });
-
-      if (!reduced) frame = requestAnimationFrame(draw);
+      ctx.fill();
     };
 
-    frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    if (reduced) {
+      draw(0);
+      return;
+    }
+    return runWhileVisible(canvas, draw);
   }, [
     a,
     animation,

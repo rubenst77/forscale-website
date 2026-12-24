@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { runWhileVisible } from "@/tribe/components/onVisible";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,6 +39,7 @@ export function FooterCanvas() {
 
     let width = 0;
     let height = 0;
+    let redraw = () => {};
     const resize = () => {
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
@@ -45,6 +47,7 @@ export function FooterCanvas() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redraw();
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -67,7 +70,14 @@ export function FooterCanvas() {
     const signs = Array.from({ length: 64 }, (_, i) => (i % 2 === 0 ? 1 : -1));
     const speeds = Array.from({ length: 64 }, (_, i) => 0.5 + 1.2 * hash(7 * i + 3));
     const golden = Math.PI * (3 - Math.sqrt(5));
-    let frame = 0;
+    // The curve only rotates, so it is built once and turned by the canvas transform.
+    const orbit = new Path2D();
+    for (let i = 0; i <= 1440; i += 1) {
+      const [x, y] = curve((i / 1440) * Math.PI * 2);
+      if (i === 0) orbit.moveTo(x, y);
+      else orbit.lineTo(x, y);
+    }
+    orbit.closePath();
 
     const draw = (now: number) => {
       const t = reduce ? 0 : now / 1000;
@@ -81,16 +91,13 @@ export function FooterCanvas() {
 
       ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = "#2f3d68";
-      ctx.lineWidth = 0.5;
-      ctx.beginPath();
-      for (let i = 0; i <= 1440; i += 1) {
-        const [x, y] = curve((i / 1440) * Math.PI * 2);
-        const [px, py] = project(x, y);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.stroke();
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+      ctx.lineWidth = 0.5 / scale;
+      ctx.stroke(orbit);
+      ctx.restore();
 
       const radius = 0.02 * scale;
       const spin = 0.003 * t;
@@ -103,12 +110,16 @@ export function FooterCanvas() {
         ctx.fill();
       }
 
-      if (!reduce) frame = requestAnimationFrame(draw);
     };
 
-    frame = requestAnimationFrame(draw);
+    let stop = () => {};
+    if (reduce) {
+      redraw = () => draw(0);
+      redraw();
+    }
+    else stop = runWhileVisible(canvas, draw);
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
       observer.disconnect();
       tween?.scrollTrigger?.kill();
       tween?.kill();

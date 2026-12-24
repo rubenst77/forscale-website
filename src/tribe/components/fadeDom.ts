@@ -103,7 +103,6 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
   let raf = 0;
   let start = 0;
   let order = [...chars];
-  let settled: string[] = [];
   let direction: 1 | -1 = 1;
 
   const paint = (progress: number) => {
@@ -114,8 +113,7 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
       const eased = local <= 0 ? 0 : local >= 1 ? 1 : 1 - (1 - local) * (1 - local);
       const opacity = unrevealed + (1 - unrevealed) * eased;
       if (flash && eased > 0 && eased < 1) setChar(el, opacity, BRAND);
-      else setChar(el, opacity, eased >= 1 ? settled[index] : undefined);
-      if (eased >= 1) el.style.color = "";
+      else setChar(el, opacity);
     });
   };
 
@@ -127,7 +125,6 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
   const run = (nextDirection: 1 | -1) => {
     direction = nextDirection;
     order = [...charsOf(root)].sort(() => Math.random() - 0.5);
-    settled = order.map((el) => getComputedStyle(el).color);
     start = performance.now();
     stopRaf();
     const tick = (now: number) => {
@@ -164,14 +161,16 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
   if (mode === "scrub") {
     const startAt = options.scrubStart ?? 0.85;
     const endAt = options.scrubEnd ?? 0.5;
+    let painted = -1;
     const update = () => {
       frame = 0;
       const rect = root.getBoundingClientRect();
       const startPx = window.innerHeight * startAt;
       const endPx = options.scrubEndMode === "bottom" ? window.innerHeight * endAt - rect.height : window.innerHeight * endAt;
       const progress = Math.min(1, Math.max(0, (startPx - rect.top) / Math.max(1, startPx - endPx)));
+      if (progress === painted) return;
+      painted = progress;
       order = charsOf(root);
-      settled = order.map((el) => getComputedStyle(el).color);
       paint(progress * (spread + duration));
       if (progress >= 1) root.dataset.fadeRevealed = "true";
     };

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { ArrowDots } from "@/tribe/components/ArrowDots";
 
 const TIMELINES = ["Immediate", "This quarter", "This year", "Not sure"];
@@ -61,7 +62,7 @@ export function ContactForm() {
           <label htmlFor="fullName" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Full name
           </label>
-          <input id="fullName" type="text" autoComplete="name" required placeholder="Jane Doe" className={FIELD} autoFocus name="fullName" />
+          <input id="fullName" type="text" autoComplete="name" required placeholder="Jane Doe" className={FIELD} name="fullName" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="email" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
@@ -73,7 +74,7 @@ export function ContactForm() {
           <label htmlFor="title" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Title
           </label>
-          <input id="title" type="text" autoComplete="organization-title" placeholder="Head of AI" className={FIELD} name="title" />
+          <input id="title" type="text" autoComplete="organization-title" placeholder="Operations manager" className={FIELD} name="title" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="company" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
@@ -89,9 +90,9 @@ export function ContactForm() {
         <textarea
           id="needs"
           name="needs"
-          rows={4}
+          rows={3}
           required
-          placeholder="What are you trying to build, and where are you today?"
+          placeholder="What would you like to improve, and how do you do it today?"
           className={`${FIELD} resize-none`}
         />
       </div>
@@ -126,7 +127,7 @@ export function ContactForm() {
         <input
           id="referral"
           type="text"
-          placeholder="A colleague, a talk, our research…"
+          placeholder="A colleague, Google, LinkedIn"
           className={FIELD}
           name="referral"
         />
@@ -148,10 +149,13 @@ export function ContactForm() {
           <ArrowDots className="pointer-events-none absolute top-1/2 right-3 h-[1.65em] w-auto -translate-y-1/2 text-current" />
         </button>
         {status === "error" ? (
-          <p className="text-sm text-foreground-primary/70">
-            Something went wrong. Please try again, or write to admin@forscale.ai.
+          <p role="alert" className="text-sm text-foreground-primary">
+            Your message was not sent. Please try again, or write to <a href="mailto:admin@forscale.ai" className="underline">admin@forscale.ai</a>.
           </p>
         ) : null}
+        <p className="contact-privacy">
+          We only use these details to reply to you. See our <Link href="/privacy-policy">Privacy Policy</Link>.
+        </p>
       </div>
     </form>
   );

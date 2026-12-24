@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ABOUT_TIMELINE } from "@/tribe/content/about-timeline";
+import { ABOUT_TIMELINE } from "@/tribe/content/about";
 import { writeFadeMarkup } from "@/tribe/components/fadeDom";
 
 gsap.registerPlugin(ScrollTrigger);

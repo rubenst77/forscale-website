@@ -25,20 +25,20 @@ export const HOME_MODEL: { title: string; subtitle: string; cards: ModelCard[] }
     "Every hour spent on manual processes is an hour not spent growing. We build the systems that take routine work off your team.",
   cards: [
     {
-      title: "AI for marketing",
+      title: "Grow your sales",
       body: "We implement AI across your marketing, from finding prospects to preparing campaigns and following up. Every lead stays in one connected process.",
       bg: "#1c2b4f",
       fg: "#f8d3c3",
       link: { label: "Meet XLead", href: "https://xlead.app" },
     },
     {
-      title: "AI automation",
+      title: "Automate your operations",
       body: "We build AI agents tailored to your company, able to automate almost any repetitive task in any department.",
       bg: "#c94b2f",
       fg: "#fffdfa",
     },
     {
-      title: "Build",
+      title: "Build your digital tools",
       body: "We build websites, portals, and internal apps, and integrate them with the software your company runs on.",
       bg: "#f4a28b",
       fg: "#4a1a10",
@@ -88,7 +88,7 @@ export const HOME_LINKS = [
   },
   {
     title: "News and ideas",
-    body: "What we are building, and practical guides on AI.",
+    body: "Guides and comparisons from our team.",
     href: "/articles",
     visible: true,
   },

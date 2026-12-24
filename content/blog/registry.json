@@ -1,12 +1,12 @@
 {
   "version": 3,
-  "site": "https://xlead.app",
+  "site": "https://forscale.ai",
   "defaults": {
     "author": {
       "name": "Ruben Silva",
       "role": "Programming Manager, ForScale",
       "credentials": "Computer Science",
-      "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
+      "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLead for B2B outbound teams."
     },
     "cta": {
       "label": "See plans",
@@ -17,7 +17,7 @@
     {
       "id": "apollo-competitive",
       "title": "Apollo comparisons and alternatives",
-      "description": "How XLEAD compares to Apollo on sourcing, pricing, and exports, plus honest alternative lists."
+      "description": "How XLead compares to Apollo on sourcing, pricing, and exports, plus honest alternative lists."
     },
     {
       "id": "data-transparency",
@@ -26,7 +26,7 @@
     },
     {
       "id": "vs-competitor",
-      "title": "XLEAD vs other vendors",
+      "title": "XLead vs other vendors",
       "description": "Head-to-head comparisons on sourcing, pricing, and fit for lean outbound teams."
     },
     {
@@ -53,7 +53,7 @@
   "articles": [
     {
       "slug": "xlead-vs-apollo",
-      "title": "XLEAD vs Apollo: Which B2B Lead Data Tool Fits Your Team in 2026?",
+      "title": "XLead vs Apollo: Which B2B Lead Data Tool Fits Your Team in 2026?",
       "type": "comparison",
       "targetKeyword": "xlead vs apollo",
       "cluster": "apollo-competitive",
@@ -63,7 +63,7 @@
         "where-do-b2b-databases-get-their-data"
       ],
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2026-12-24",
       "status": "ready",
       "excerpt": "Flat monthly quotas vs Apollo credits and contributory sourcing, side by side."
     },
@@ -79,9 +79,9 @@
         "where-do-b2b-databases-get-their-data"
       ],
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2026-12-24",
       "status": "ready",
-      "excerpt": "XLEAD, Cognism, ZoomInfo, and Lusha compared by use case, not hype."
+      "excerpt": "XLead, Cognism, ZoomInfo, and Lusha compared by use case, not hype."
     },
     {
       "slug": "where-do-b2b-databases-get-their-data",
@@ -95,13 +95,13 @@
         "best-apollo-alternatives-2026"
       ],
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2026-12-24",
       "status": "ready",
       "excerpt": "Contributory networks, crawling, resale, and verification explained for buyers."
     },
     {
       "slug": "xlead-vs-lusha",
-      "title": "XLEAD vs Lusha: Which B2B Contact Tool Fits Your Team in 2026?",
+      "title": "XLead vs Lusha: Which B2B Contact Tool Fits Your Team in 2026?",
       "type": "comparison",
       "targetKeyword": "xlead vs lusha",
       "cluster": "vs-competitor",
@@ -112,13 +112,13 @@
         "where-do-b2b-databases-get-their-data"
       ],
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2026-12-24",
       "status": "ready",
-      "excerpt": "Extension credits and community sourcing vs XLEAD flat quotas and public-source lists."
+      "excerpt": "Extension credits and community sourcing vs XLead flat quotas and public-source lists."
     },
     {
       "slug": "xlead-vs-zoominfo",
-      "title": "XLEAD vs ZoomInfo: Which B2B Data Platform Fits Your Team in 2026?",
+      "title": "XLead vs ZoomInfo: Which B2B Data Platform Fits Your Team in 2026?",
       "type": "comparison",
       "targetKeyword": "xlead vs zoominfo",
       "cluster": "vs-competitor",
@@ -129,9 +129,9 @@
         "best-apollo-alternatives-2026"
       ],
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2026-12-24",
       "status": "ready",
-      "excerpt": "Enterprise custom contracts vs self-serve €49–€119 plans and Excel export."
+      "excerpt": "Enterprise custom contracts vs self-serve €49 to €119 plans and Excel export."
     }
   ]
 }

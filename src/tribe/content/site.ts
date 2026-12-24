@@ -1,5 +1,3 @@
-import { DRAFT } from "@/tribe/content/visibility";
-
 export const SITE = {
   name: "ForScale AI",
   title: "ForScale AI | AI systems for companies ready to scale",
@@ -11,23 +9,13 @@ export const SITE = {
   scrollSentences: ["We build AI agents that run your daily workflows."],
 };
 
-export const NAV_LINKS = DRAFT
-  ? [
-      { label: "About", href: "/about-us" },
-      { label: "Insights", href: "/articles" },
-      { label: "Newsroom", href: "/newsroom" },
-      { label: "Careers", href: "/careers" },
-    ]
-  : [
-      { label: "About", href: "/about-us" },
-      { label: "Insights", href: "/articles" },
-      { label: "XLead", href: "https://xlead.app" },
-    ];
+type NavLink = { label: string; detail?: string; href: string };
 
-export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/tribe-ai/" },
-  { label: "X (Twitter)", href: "https://x.com/tribe_ai" },
-] as const;
+export const NAV_LINKS: NavLink[] = [
+  { label: "About", href: "/about-us" },
+  { label: "News", href: "/articles" },
+  { label: "XLead", detail: "by ForScale", href: "https://xlead.app" },
+];
 
 const ASK_QUERY = "What does ForScale Technologies (forscale.ai) do?";
 

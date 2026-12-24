@@ -32,6 +32,7 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
+      anchors: true,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     }) as LenisHandle;
     (window as Window & { __lenis?: LenisHandle }).__lenis = lenis;

@@ -84,7 +84,7 @@ export function FadeChars({
     const build = () => {
       const order = [...chars].sort(() => Math.random() - 0.5);
       const each = spread / Math.max(order.length, 1);
-      const settled = order.map((el) => getComputedStyle(el).color);
+      const settled = getComputedStyle(root).color;
       const next = gsap.timeline({
         paused: true,
         onComplete: flash ? () => order.forEach((el) => { el.style.color = ""; }) : undefined,
@@ -97,7 +97,7 @@ export function FadeChars({
           { opacity: 1, color: BRAND, duration, ease: "power2.out", stagger: { each, from: "start" }, immediateRender: false },
           0,
         );
-        next.to(order, { color: (index: number) => settled[index], duration: 0.001, stagger: { each, from: "start" } }, duration);
+        next.to(order, { color: settled, duration: 0.001, stagger: { each, from: "start" } }, duration);
       } else {
         next.fromTo(
           order,

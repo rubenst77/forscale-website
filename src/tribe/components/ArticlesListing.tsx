@@ -5,24 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArticleCard, FeaturedArticle, type ArticleCardData } from "@/tribe/components/ArticleCard";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 import { FadeChars } from "@/tribe/components/FadeChars";
-import { VISIBILITY } from "@/tribe/content/visibility";
 
-const FILTERS = ["All Articles", "Partners", "Culture", "How we AI", "Product"] as const;
+const ALL = "All";
 const PAGE_SIZE = 9;
 
-const FILTER_SLUG: Record<(typeof FILTERS)[number], string> = {
-  "All Articles": "all",
-  Partners: "partners",
-  Culture: "culture",
-  "How we AI": "how-we-ai",
-  Product: "product",
-};
+const slugOf = (label: string) => label.toLowerCase().replace(/\s+/g, "-");
 
-const SLUG_FILTER = Object.fromEntries(
-  Object.entries(FILTER_SLUG).map(([label, slug]) => [slug, label]),
-) as Record<string, (typeof FILTERS)[number]>;
-
-type Article = ArticleCardData & { slug: string; featured?: boolean };
+type Article = ArticleCardData & { slug: string; href: string };
 
 function PageArrow({
   direction,
@@ -51,7 +40,7 @@ function PageArrow({
 export function ArticlesListing({ articles }: { articles: Article[] }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All Articles");
+  const [filter, setFilter] = useState(ALL);
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -62,15 +51,16 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
     const frame = window.requestAnimationFrame(() => {
       const params = new URLSearchParams(window.location.search);
       const tag = params.get("tag");
-      if (tag && SLUG_FILTER[tag]) setFilter(SLUG_FILTER[tag]);
+      const match = tag ? articles.find((article) => article.category && slugOf(article.category) === tag) : undefined;
+      if (match?.category) setFilter(match.category);
       const nextPage = Number.parseInt(params.get("page") ?? "", 10);
       if (Number.isFinite(nextPage) && nextPage > 1) setPage(nextPage);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [articles]);
 
   const counts = useMemo(() => {
-    const map: Record<string, number> = { "All Articles": articles.length };
+    const map: Record<string, number> = { [ALL]: articles.length };
     for (const article of articles) {
       if (!article.category) continue;
       map[article.category] = (map[article.category] ?? 0) + 1;
@@ -78,12 +68,13 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
     return map;
   }, [articles]);
 
-  const featured = VISIBILITY.tribeArticles ? (articles.find((article) => article.featured) ?? articles[0]) : undefined;
+  const filters = Object.keys(counts);
+  const featured = articles[0];
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     return articles.filter((article) => {
       if (featured && article.slug === featured.slug) return false;
-      const matchesFilter = filter === "All Articles" || article.category === filter;
+      const matchesFilter = filter === ALL || article.category === filter;
       const haystack = `${article.title} ${article.description ?? ""} ${article.category ?? ""} ${article.author ?? ""}`.toLowerCase();
       return matchesFilter && (!q || haystack.includes(q));
     });
@@ -92,7 +83,7 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
   const featuredVisible = useMemo(() => {
     if (!featured) return false;
     const q = search.trim().toLowerCase();
-    const matchesFilter = filter === "All Articles" || featured.category === filter;
+    const matchesFilter = filter === ALL || featured.category === filter;
     const haystack = `${featured.title} ${featured.description ?? ""} ${featured.category ?? ""} ${featured.author ?? ""}`.toLowerCase();
     return matchesFilter && (!q || haystack.includes(q));
   }, [featured, filter, search]);
@@ -102,11 +93,10 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
   const rest = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const showFeatured = Boolean(featured && featuredVisible && currentPage === 1);
 
-  const replaceUrl = (nextPage: number, nextFilter: (typeof FILTERS)[number]) => {
+  const replaceUrl = (nextPage: number, nextFilter: string) => {
     const params = new URLSearchParams(window.location.search);
-    const slug = FILTER_SLUG[nextFilter];
-    if (slug === "all") params.delete("tag");
-    else params.set("tag", slug);
+    if (nextFilter === ALL) params.delete("tag");
+    else params.set("tag", slugOf(nextFilter));
     if (nextPage <= 1) params.delete("page");
     else params.set("page", String(nextPage));
     const queryString = params.toString();
@@ -119,7 +109,7 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
     replaceUrl(clamped, filter);
   };
 
-  const changeFilter = (next: (typeof FILTERS)[number]) => {
+  const changeFilter = (next: string) => {
     setFading(true);
     if (fadeTimer.current) window.clearTimeout(fadeTimer.current);
     fadeTimer.current = window.setTimeout(() => {
@@ -136,22 +126,20 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
         <FadeChars
           as="p"
           introOnMount
-          text="Insights"
+          text="News"
           className="font-caption text-xs uppercase tracking-wider text-foreground-primary"
         />
         <FadeChars
           as="h1"
           introOnMount
-          text="Field notes from the frontier of applied AI."
+          text="News and guides from the ForScale team."
           className="mt-5 max-w-[24ch] text-balance font-serif text-4xl font-light leading-[1.2] tracking-[-0.015em] lg:text-6xl"
         />
       </section>
-      {VISIBILITY.tribeArticles ? (
-      <section className="sticky z-20 bg-background-primary/90 backdrop-blur-md">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-[var(--header-offset,121px)] bg-background-primary/90 backdrop-blur-md" />
+      <section className="relative z-20">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 pt-2 pb-4 lg:px-10">
         <div className="hidden flex-wrap items-center gap-2 lg:flex">
-          {FILTERS.map((item) => {
+          {filters.map((item) => {
             const active = filter === item;
             return (
               <button
@@ -221,19 +209,21 @@ export function ArticlesListing({ articles }: { articles: Article[] }) {
         </label>
         </div>
       </section>
-      ) : null}
       <div className={`min-h-[80vh] pb-48 transition-opacity duration-300 ${fading ? "opacity-0" : "opacity-100"}`}>
-        {VISIBILITY.tribeArticles && showFeatured && featured?.href ? (
+        {showFeatured && featured ? (
           <section className="container mx-auto px-5 pt-6 pb-0 lg:px-10">
-            <FeaturedArticle item={{ ...featured, href: featured.href }} />
+            <FeaturedArticle item={featured} />
           </section>
         ) : null}
-        <section className="container mx-auto grid gap-4 px-5 pt-4 md:grid-cols-2 xl:grid-cols-3 lg:px-10">
+        {!showFeatured && rest.length === 0 ? (
+          <p className="container mx-auto px-5 pt-10 text-lg text-foreground-primary/70 lg:px-10">No articles match your search.</p>
+        ) : null}
+        <section className={`container mx-auto grid gap-4 px-5 pt-4 md:grid-cols-2 lg:px-10 ${rest.length > 4 ? "xl:grid-cols-3" : ""}`}>
           {rest.map((article) => (
             <ArticleCard key={article.slug} item={article} />
           ))}
         </section>
-        {VISIBILITY.tribeArticles && pageCount > 1 ? (
+        {pageCount > 1 ? (
           <nav aria-label="Pagination" className="mt-24 flex flex-wrap items-center justify-center gap-2">
             <PageArrow direction="left" label="Previous page" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} />
             {Array.from({ length: pageCount }, (_, index) => index + 1).map((item) => (

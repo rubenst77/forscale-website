@@ -1,4 +1,5 @@
 import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
+import { getNews } from "@/tribe/content/news";
 
 export const dynamic = "force-static";
 
@@ -11,8 +12,12 @@ export function GET() {
     "## Pages",
     `- [Home](${FORSCALE_SITE_URL}/)`,
     `- [About](${FORSCALE_SITE_URL}/about-us)`,
-    `- [Insights](${FORSCALE_SITE_URL}/articles)`,
-    `- [Contact](${FORSCALE_SITE_URL}/contact)`,
+    `- [News](${FORSCALE_SITE_URL}/articles)`,
+    `- [Contact and free consultation](${FORSCALE_SITE_URL}/contact)`,
+    "- [XLead by ForScale](https://xlead.app): find and contact B2B decision-makers",
+    "",
+    "## Articles",
+    ...getNews().map((item) => `- [${item.title}](${FORSCALE_SITE_URL}${item.href}): ${item.description}`),
     "",
     "## Contact API",
     `- POST ${FORSCALE_SITE_URL}/api/contacto`,

@@ -1,3 +1,7 @@
-/** Google Calendar booking page for the free AI consultation. */
-export const BOOKING_URL = "https://calendar.app.google/RZfYAyQKTyByRsc19";
+/** Every "Book a free consultation" button leads to the contact page. */
 export const BOOKING_LABEL = "Book a free consultation";
+export const CONTACT_PATH = "/contact";
+
+/** Google Calendar page for the free 30 minute meeting. Only linked from the contact page. */
+export const CALENDAR_URL = "https://calendar.app.google/RZfYAyQKTyByRsc19";
+export const CONTACT_EMAIL = "admin@forscale.ai";

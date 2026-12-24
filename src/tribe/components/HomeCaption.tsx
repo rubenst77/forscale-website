@@ -26,7 +26,7 @@ export function HomeCaption() {
       </div>
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-x-0 bottom-0 z-[52] h-48 bg-background-primary/95 backdrop-blur-md transition-opacity duration-500 lg:h-44 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-0 z-[52] h-48 bg-background-primary transition-opacity duration-500 lg:h-44 ${
           visible ? "opacity-100" : "opacity-0"
         }`}
         style={{

@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { NAV_LINKS, SOCIAL_LINKS } from "@/tribe/content/site";
-import { VISIBILITY } from "@/tribe/content/visibility";
+import { NAV_LINKS } from "@/tribe/content/site";
 import { TribeButton } from "@/tribe/components/TribeButton";
 import { Wordmark } from "@/tribe/components/Wordmark";
 
@@ -149,7 +148,7 @@ export function Header() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 z-[50] bg-background-primary/95 backdrop-blur-md"
+        className="pointer-events-none fixed inset-x-0 z-[50] bg-background-primary"
         style={{
           top: "var(--announce-offset, 0px)",
           height: "calc(var(--header-height, 116px) + 24px)",
@@ -243,6 +242,7 @@ export function Header() {
                   style={style}
                 >
                   {link.label}
+                  {link.detail ? <span className="menu-detail"> {link.detail}</span> : null}
                 </a>
               );
             }
@@ -262,26 +262,8 @@ export function Header() {
             }}
           >
             <TribeButton href="/contact" variant="outline-light" onClick={() => setOpen(false)}>
-              Start a conversation
+              Contact us
             </TribeButton>
-          </div>
-          <div
-            className="flex items-center gap-4 font-tribe-caption text-brand-light/50"
-            style={{
-              opacity: open ? 1 : 0,
-              transition: open ? "opacity 0.5s ease-out 0.66s" : "opacity 0.25s ease-out",
-            }}
-          >
-            {VISIBILITY.social
-              ? SOCIAL_LINKS.map((link, i) => (
-                  <span key={link.href} className="flex items-center gap-x-3">
-                    {i > 0 ? <span>•</span> : null}
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-caption text-xs uppercase tracking-wider transition-all duration-300 hover:text-brand">
-                      {link.label}
-                    </a>
-                  </span>
-                ))
-              : null}
           </div>
         </div>
       </div>

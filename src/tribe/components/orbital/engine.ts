@@ -228,7 +228,7 @@ function glyphPaint(glyph: Glyph, count: number, appear: number, fade: number) {
 
 export function startOrbitalEngine(
   canvas: HTMLCanvasElement,
-  getProps: () => EngineProps,
+  getProps: () => EngineProps | null,
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => undefined;
@@ -236,6 +236,7 @@ export function startOrbitalEngine(
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let blank = false;
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
@@ -246,6 +247,7 @@ export function startOrbitalEngine(
     if (canvas.width !== nextW || canvas.height !== nextH) {
       canvas.width = nextW;
       canvas.height = nextH;
+      blank = false;
     }
   };
   resize();
@@ -310,6 +312,7 @@ export function startOrbitalEngine(
   let morphKey = "";
   let ringSpin = 0;
   let lastSpinDriver: number | null = null;
+  let glowLayer: CanvasRenderingContext2D | null = null;
 
   const approach = (current: number, target: number, dt: number, rate: number) =>
     target > current ? Math.min(target, current + rate * dt) : Math.max(target, current - rate * dt);
@@ -319,26 +322,32 @@ export function startOrbitalEngine(
     const cached = glowSprites.get(color);
     if (cached) return cached;
     const sprite = document.createElement("canvas");
-    sprite.width = 256;
-    sprite.height = 256;
+    sprite.width = 128;
+    sprite.height = 128;
     const glow = sprite.getContext("2d");
     if (glow) {
       const n = parseInt(color.slice(1), 16);
       const stop = (alpha: number) => `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${alpha})`;
-      const gradient = glow.createRadialGradient(128, 128, 0, 128, 128, 128);
+      const gradient = glow.createRadialGradient(64, 64, 0, 64, 64, 64);
       GLOW_STOPS.forEach(([at, alpha]) => gradient.addColorStop(at, stop(alpha)));
       glow.fillStyle = gradient;
-      glow.fillRect(0, 0, 256, 256);
+      glow.fillRect(0, 0, 128, 128);
     }
     glowSprites.set(color, sprite);
     return sprite;
   };
 
   const draw = (now: number) => {
+    frame = requestAnimationFrame(draw);
     const time = now / 1000;
     const dt = last ? Math.min(time - last, 0.1) : 0;
     last = time;
     const props = getProps();
+    if (!props) {
+      if (!blank) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      blank = true;
+      return;
+    }
     const follow = Math.min(1, 6 * dt);
 
     tilt = lerp(tilt, props.tilt, follow);
@@ -416,6 +425,11 @@ export function startOrbitalEngine(
     crown = props.showCrown ? Math.min(1, crown + 2 * dt) : Math.max(0, crown - 2 * dt);
     const drawTarget = props.draw / 100;
     drawAmt = drawTarget > drawAmt ? Math.min(drawTarget, drawAmt + 2 * dt) : Math.max(drawTarget, drawAmt - 2 * dt);
+
+    // Every shape has faded out (bottom of the page). Keep the last clean frame and do no work.
+    const empty = count === 0 && rails.length === 0 && drawAmt <= 0 && crown <= 0 && outer <= 0 && connections <= 0;
+    if (empty && blank) return;
+    blank = empty;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -564,11 +578,68 @@ export function startOrbitalEngine(
       ctx.fill();
     };
 
-    const fillGlow = (x: number, y: number, color: string, scale: number) => {
-      const size = 1.25 * dotRadius * scale * (flat ? 1 : depth / Math.max(1, depth - (-(x - cx) * sinP + (y - cy) * sinT * cosP)));
-      if (size <= 0) return;
-      const [px, py] = project(x, y);
-      ctx.drawImage(glowSprite(color), px - size, py - size, 2 * size, 2 * size);
+    /**
+     * The light is soft, so it is painted at half size on its own layer, only around the dots,
+     * and blended once. Blending every stamp on the full screen canvas is what costs frames.
+     */
+    const paintGlow = (overlay: OverlayDots, dots: { x: number; y: number }[], scale: number, fade: number) => {
+      const stamps: { x: number; y: number; size: number; alpha: number; color: string }[] = [];
+      const add = (x: number, y: number, index: number, grow: number, alpha: number) => {
+        const size = 1.25 * dotRadius * overlay.sizeMul * scale * grow * (flat ? 1 : depth / Math.max(1, depth - (-(x - cx) * sinP + (y - cy) * sinT * cosP)));
+        if (size <= 0 || alpha <= 0.001) return;
+        const [px, py] = project(x, y);
+        stamps.push({ x: px, y: py, size, alpha, color: overlay.colors[rails[index].colorIndex] ?? TERTIARY });
+      };
+      // One stamp in three gives the same trail, because each one is far wider than the gap.
+      const every = 3;
+      const total = overlayTrail.length;
+      for (let i = Math.max(0, (total - 1) % every); i < total; i += every) {
+        const near = (i + 1) / total;
+        const single = 0.09 * near * near * fade * overlayShrink;
+        overlayTrail[i].forEach((dot, index) => {
+          if (rails[index]) add(dot.x, dot.y, index, 0.45 + 0.55 * near, (1 - Math.pow(1 - single, every)) * rails[index].alpha);
+        });
+      }
+      dots.forEach((dot, index) => {
+        if (rails[index]) add(dot.x, dot.y, index, 1, rails[index].alpha * scale * overlayShrink);
+      });
+      if (!stamps.length) return;
+
+      let left = Infinity;
+      let top = Infinity;
+      let right = -Infinity;
+      let bottom = -Infinity;
+      stamps.forEach((item) => {
+        left = Math.min(left, item.x - item.size);
+        top = Math.min(top, item.y - item.size);
+        right = Math.max(right, item.x + item.size);
+        bottom = Math.max(bottom, item.y + item.size);
+      });
+      left = Math.floor(left);
+      top = Math.floor(top);
+      const w = Math.min(2 * width, Math.ceil(right - left));
+      const h = Math.min(2 * height, Math.ceil(bottom - top));
+      const unit = 0.5 * dpr;
+      if (!glowLayer) glowLayer = document.createElement("canvas").getContext("2d");
+      if (!glowLayer) return;
+      const layer = glowLayer.canvas;
+      const needW = Math.ceil(w * unit);
+      const needH = Math.ceil(h * unit);
+      // The layer only grows, in steps, so it is not reallocated while the dots move.
+      if (layer.width < needW || layer.height < needH) {
+        layer.width = Math.max(layer.width, Math.ceil(needW / 256) * 256);
+        layer.height = Math.max(layer.height, Math.ceil(needH / 256) * 256);
+      }
+      glowLayer.setTransform(unit, 0, 0, unit, 0, 0);
+      glowLayer.globalAlpha = 1;
+      glowLayer.clearRect(0, 0, w + 2, h + 2);
+      stamps.forEach((item) => {
+        glowLayer!.globalAlpha = item.alpha;
+        glowLayer!.drawImage(glowSprite(item.color), item.x - left - item.size, item.y - top - item.size, 2 * item.size, 2 * item.size);
+      });
+      ctx.globalCompositeOperation = overlay.blendMode;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(layer, 0, 0, w * unit, h * unit, left, top, w, h);
     };
 
     const dotColor = (index: number) => {
@@ -877,13 +948,13 @@ export function startOrbitalEngine(
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
       const scale = lerp(1.2, 1, easeOutExpo(clamp01(appear / 0.8)));
+      ctx.font = captionPass === 0 ? headingLayout.headingFont : headingLayout.captionFont;
       headingLayout.glyphs.forEach((glyph) => {
         if (glyph.block !== captionPass) return;
         const count = glyph.block === 0 ? headingLayout!.headingCount : headingLayout!.captionCount;
         const localAppear = appear - 0.4 * (glyph.block === 1 ? 1 : 0);
         const { opacity, color } = glyphPaint(glyph, count, localAppear, textFade);
         if (opacity <= 0.001) return;
-        ctx.font = glyph.block === 0 ? headingLayout!.headingFont : headingLayout!.captionFont;
         ctx.fillStyle = color;
         ctx.globalAlpha = opacity;
         if (glyph.block === 0 && scale !== 1) {
@@ -1043,7 +1114,7 @@ export function startOrbitalEngine(
     const coreTrail = overlay ? 1 - overlayFade * overlayShrink : 1;
 
     ctx.globalCompositeOperation = props.dotBlendMode;
-    if (trailLen > 0 && trail.length > 1) {
+    if (coreTrail > 0.004 && trailLen > 0 && trail.length > 1) {
       for (let i = 0; i < trail.length - 1; i += 1) {
         const alpha = 0.9 * Math.pow(1 - (trail.length - 1 - i) / trail.length, 2);
         trail[i].forEach((dot, index) => {
@@ -1065,7 +1136,7 @@ export function startOrbitalEngine(
       }
       ctx.globalAlpha = 1;
     }
-    if (!props.ringDots) {
+    if (!props.ringDots && coreTrail > 0.004) {
       dots.forEach((dot, index) => {
         if (!rails[index]) return;
         ctx.globalAlpha = rails[index].alpha * coreTrail;
@@ -1103,20 +1174,7 @@ export function startOrbitalEngine(
         overlayTrail = [];
         overlayPrev = [];
       }
-      ctx.globalCompositeOperation = overlay.blendMode;
-      overlayTrail.forEach((points, i) => {
-        const near = (i + 1) / overlayTrail.length;
-        points.forEach((dot, index) => {
-          if (!rails[index]) return;
-          ctx.globalAlpha = 0.09 * near * near * overlayFade * overlayShrink * rails[index].alpha;
-          fillGlow(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale * (0.45 + 0.55 * near));
-        });
-      });
-      dots.forEach((dot, index) => {
-        if (!rails[index]) return;
-        ctx.globalAlpha = rails[index].alpha * overlayScale * overlayShrink;
-        fillGlow(dot.x, dot.y, overlay.colors[rails[index].colorIndex] ?? TERTIARY, overlay.sizeMul * overlayScale);
-      });
+      paintGlow(overlay, dots, overlayScale, overlayFade);
       ctx.globalAlpha = 1;
     } else {
       overlayTrail = [];
@@ -1127,7 +1185,6 @@ export function startOrbitalEngine(
     ctx.globalCompositeOperation = "source-over";
     prevDots = dots;
     paintHero(1);
-    frame = requestAnimationFrame(draw);
   };
 
   frame = requestAnimationFrame(draw);

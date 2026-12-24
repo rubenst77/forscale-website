@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { SITE_INDEXABLE } from "@/lib/seo/launch";
+import { JsonLd } from "@/tribe/components/JsonLd";
+import { siteJsonLd } from "@/tribe/content/structured-data";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "ForScale builds AI agents and automations that run your daily workflows. Book a free AI consultation.",
-  robots: { index: false, follow: false },
+  robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
   openGraph: {
     images: ["/opengraph.png"],
   },
@@ -42,6 +45,7 @@ export default function RootLayout({
         className="flex min-h-full flex-col items-center overflow-x-clip"
         style={{ "--announce-offset": "0px" } as CSSProperties}
       >
+        <JsonLd data={siteJsonLd()} />
         {children}
       </body>
     </html>

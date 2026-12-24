@@ -5,7 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ConsultSteps } from "@/tribe/components/ConsultSteps";
 import { FadeChars } from "@/tribe/components/FadeChars";
 import { HomeCaption } from "@/tribe/components/HomeCaption";
 import { Lissajous } from "@/tribe/components/Lissajous";
@@ -19,7 +18,7 @@ import {
   HOME_PARTNERS,
   HOME_PARTNERS_COPY,
 } from "@/tribe/content/home";
-import { BOOKING_LABEL, BOOKING_URL } from "@/tribe/content/booking";
+import { BOOKING_LABEL, CONTACT_PATH } from "@/tribe/content/booking";
 import { SITE } from "@/tribe/content/site";
 
 function logoHeight(width: number, height: number, base: number, min: number) {
@@ -85,6 +84,7 @@ export function HomePage() {
   useEffect(() => {
     let frame = 0;
     let visible = false;
+    let hint = true;
     const tick = () => {
       const section = document.getElementById("what-we-do");
       const cta = ctaRef.current;
@@ -105,7 +105,11 @@ export function HomePage() {
           cta.style.pointerEvents = next ? "auto" : "none";
         }
       }
-      setScrollHint(window.scrollY < 40);
+      const nextHint = window.scrollY < 40;
+      if (nextHint !== hint) {
+        hint = nextHint;
+        setScrollHint(nextHint);
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -163,7 +167,7 @@ export function HomePage() {
             className="fixed bottom-16 left-0 z-[53] flex w-full justify-center"
             style={{ opacity: 0, pointerEvents: "none" }}
           >
-            <TribeButton href={BOOKING_URL}>{BOOKING_LABEL}</TribeButton>
+            <TribeButton href={CONTACT_PATH}>{BOOKING_LABEL}</TribeButton>
           </div>
         </section>
 
@@ -250,25 +254,34 @@ export function HomePage() {
         {/* The canvas fades out when #articles enters, so the id stays. */}
         <section id="articles" className="consult" aria-labelledby="consult-title">
           <div className="consult-panel">
-            <div className="consult-lead">
-              <FadeChars
-                as="p"
-                text={HOME_CONSULTATION.eyebrow}
-                className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
-              />
-              <div id="consult-title">
+            <div className="consult-top">
+              <div className="consult-title">
                 <FadeChars
-                  text={HOME_CONSULTATION.title}
-                  className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl"
+                  as="p"
+                  text={HOME_CONSULTATION.eyebrow}
+                  className="font-caption text-xs uppercase tracking-wider text-foreground-primary lg:text-sm"
                 />
+                <div id="consult-title">
+                  <FadeChars
+                    text={HOME_CONSULTATION.title}
+                    className="text-balance font-serif text-3xl font-light leading-tight lg:text-5xl"
+                  />
+                </div>
               </div>
-              <FadeChars as="p" variant="body" colorFlash text={HOME_CONSULTATION.body} />
-              <div className="consult-action">
-                <TribeButton href={BOOKING_URL}>{BOOKING_LABEL}</TribeButton>
-                <span className="consult-note">{HOME_CONSULTATION.note}</span>
+              <div className="consult-lead">
+                <FadeChars as="p" variant="body" colorFlash text={HOME_CONSULTATION.body} />
+                <TribeButton href={CONTACT_PATH}>{BOOKING_LABEL}</TribeButton>
+                <p className="consult-note">{HOME_CONSULTATION.note}</p>
               </div>
             </div>
-            <ConsultSteps steps={HOME_CONSULTATION.steps} />
+            <ol className="consult-steps">
+              {HOME_CONSULTATION.steps.map((step) => (
+                <li key={step.title}>
+                  <FadeChars as="h3" variant="body" colorFlash text={step.title} className="font-serif text-2xl font-light leading-tight" />
+                  <FadeChars as="p" variant="body" text={step.body} />
+                </li>
+              ))}
+            </ol>
           </div>
           <nav className="consult-links" aria-label="More from ForScale">
             {HOME_LINKS.filter((link) => link.visible).map((link) => (
@@ -291,7 +304,7 @@ export function HomePage() {
       >
         <div className="container mx-auto px-6 lg:px-24">
           <div className="marquee-mask w-full overflow-hidden">
-            <div className="marquee-track flex w-max items-center" style={{ animationDuration: "88s" }}>
+            <div className="marquee-track flex w-max items-center" style={{ animationDuration: "88s", animationPlayState: scrollHint ? "running" : "paused" }}>
               {[...marqueeClients, ...marqueeClients].map((client, index) => (
                 <LogoMark
                   key={`${client.name}-${index}`}

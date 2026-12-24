@@ -106,7 +106,7 @@ export function OrbitalCanvas() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAbove, setIsAbove] = useState(isHome);
   const sceneRef = useRef<OrbitalScene>(cloneScene(isHome ? INTRO_SCENE : HOME_SCENES[0]));
-  const propsRef = useRef<EngineProps>(toEngine(cloneScene(isHome ? INTRO_SCENE : HOME_SCENES[0]), {}));
+  const propsRef = useRef<EngineProps | null>(toEngine(cloneScene(isHome ? INTRO_SCENE : HOME_SCENES[0]), {}));
   const introTween = useRef<gsap.core.Tween | null>(null);
   const menuTween = useRef<gsap.core.Tween | null>(null);
   const introDone = useRef(!isHome);
@@ -132,6 +132,15 @@ export function OrbitalCanvas() {
 
   useEffect(() => {
     let frame = 0;
+    let above: boolean | null = null;
+    const staticText = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isHome && !menuOpen) {
+      // The canvas is hidden on the other pages. Stop drawing once it has faded out.
+      const timer = window.setTimeout(() => {
+        propsRef.current = null;
+      }, 450);
+      return () => window.clearTimeout(timer);
+    }
     const tick = () => {
       const scene = sceneRef.current;
       if (isHome && !menuOpen && introDone.current && !introTween.current && window.scrollY === 0) {
@@ -148,7 +157,7 @@ export function OrbitalCanvas() {
         background: isHome && !menuOpen ? "#fdf7f0" : null,
         heroText: isHome && !menuOpen ? { heading: SITE.heading, caption: "" } : null,
         scrollText: isHome && !menuOpen ? { sentences: SITE.scrollSentences, selector: "#what-we-do" } : null,
-        staticText: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        staticText,
         overlayDots:
           isHome && !menuOpen
             ? {
@@ -169,7 +178,11 @@ export function OrbitalCanvas() {
               }
             : null,
       });
-      setIsAbove(isHome && scene.isAbove && !menuOpen);
+      const nextAbove = isHome && scene.isAbove && !menuOpen;
+      if (nextAbove !== above) {
+        above = nextAbove;
+        setIsAbove(nextAbove);
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
