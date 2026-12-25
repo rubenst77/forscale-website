@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NAV_LINKS } from "@/tribe/content/site";
 import { TribeButton } from "@/tribe/components/TribeButton";
-import { BOOKING_LABEL, CONTACT_EMAIL, CONTACT_PATH } from "@/tribe/content/booking";
+import { CONTACT_EMAIL, CONTACT_PATH, MENU_LABEL } from "@/tribe/content/booking";
 import { Wordmark } from "@/tribe/components/Wordmark";
 
 function MenuDots({ open, hovered }: { open: boolean; hovered: boolean }) {
@@ -228,7 +228,7 @@ export function Header() {
               opacity: open ? 1 : 0,
               transform: open ? "translateY(0)" : "translateY(28px)",
               transition: open
-                ? `opacity 0.5s ease-out ${0.3 + 0.06 * index}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.3 + 0.06 * index}s, color 0.2s`
+                ? `opacity 0.4s ease-out ${0.14 + 0.045 * index}s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${0.14 + 0.045 * index}s, color 0.2s`
                 : "opacity 0.25s ease-out, transform 0.3s ease-in, color 0.2s",
             };
             if (link.href.startsWith("http")) {
@@ -264,7 +264,7 @@ export function Header() {
             }}
           >
             <TribeButton href={CONTACT_PATH} variant="light" onClick={() => setOpen(false)}>
-              {BOOKING_LABEL}
+              {MENU_LABEL}
             </TribeButton>
             <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link text-brand-light">
               {CONTACT_EMAIL}

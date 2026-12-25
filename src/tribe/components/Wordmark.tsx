@@ -9,8 +9,8 @@ export function Wordmark({
 }) {
   return (
     <svg
-      width="104"
-      height="16.1"
+      width="122"
+      height="18.8"
       viewBox="0 0 101.06 15.60"
       fill="none"
       aria-label="ForScale AI"

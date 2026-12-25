@@ -33,7 +33,10 @@ export function Footer() {
               <p className={HEADING}>Company</p>
               <ul>
                 <li>
-                  <Link href="/about-us">About</Link>
+                  <Link href="/about-us">About us</Link>
+                </li>
+                <li>
+                  <Link href="/case-studies">Our work</Link>
                 </li>
                 <li>
                   <Link href="/articles">News</Link>

@@ -286,7 +286,7 @@ export function HomePage() {
             </ol>
           </div>
           <nav className="consult-links" aria-label="More from ForScale">
-            {HOME_LINKS.filter((link) => link.visible).map((link) => (
+            {HOME_LINKS.map((link) => (
               <Link key={link.href} href={link.href}>
                 <span>
                   <strong>{link.title}</strong>

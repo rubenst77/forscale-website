@@ -2,6 +2,7 @@ import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
 import type { NewsArticle } from "@/tribe/content/news";
 import { CONTACT_EMAIL } from "@/tribe/content/booking";
 import { SITE } from "@/tribe/content/site";
+import { WORK, WORK_LISTING, type WorkProject } from "@/tribe/content/work";
 
 const ORG_ID = `${FORSCALE_SITE_URL}/#organization`;
 const SITE_ID = `${FORSCALE_SITE_URL}/#website`;
@@ -88,4 +89,73 @@ export function articleJsonLd(article: NewsArticle) {
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+function breadcrumb(trail: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${FORSCALE_SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+export function workListJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${FORSCALE_SITE_URL}/case-studies#page`,
+        url: `${FORSCALE_SITE_URL}/case-studies`,
+        name: WORK_LISTING.title,
+        description: WORK_LISTING.description,
+        isPartOf: { "@id": SITE_ID },
+        about: { "@id": ORG_ID },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: WORK.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.title,
+            url: `${FORSCALE_SITE_URL}${project.href}`,
+          })),
+        },
+      },
+      breadcrumb([
+        { name: "Home", path: "/" },
+        { name: WORK_LISTING.title, path: "/case-studies" },
+      ]),
+    ],
+  };
+}
+
+export function projectJsonLd(project: WorkProject) {
+  const url = `${FORSCALE_SITE_URL}${project.href}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: project.title,
+        description: project.seoDescription,
+        image: [`${FORSCALE_SITE_URL}/work/${project.slug}-og.jpg`],
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        isPartOf: { "@id": SITE_ID },
+        mainEntityOfPage: url,
+        about: project.slug === "xlead" ? { "@type": "Brand", name: "XLead", url: "https://xlead.app" } : { "@type": "Organization", name: project.client },
+        inLanguage: "en",
+      },
+      breadcrumb([
+        { name: "Home", path: "/" },
+        { name: WORK_LISTING.title, path: "/case-studies" },
+        { name: project.title, path: project.href },
+      ]),
+    ],
+  };
 }

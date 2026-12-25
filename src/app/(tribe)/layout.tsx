@@ -5,7 +5,6 @@ import { OrbitalCanvas } from "@/tribe/components/OrbitalCanvas";
 import { TribeClientEffects } from "@/tribe/components/TribeClientEffects";
 import { RouteProgress } from "@/tribe/components/RouteProgress";
 import { SmoothScroll } from "@/tribe/components/SmoothScroll";
-import { WistiaLoader } from "@/tribe/components/WistiaLoader";
 
 export default function TribeSiteLayout({
   children,
@@ -17,7 +16,6 @@ export default function TribeSiteLayout({
       <SmoothScroll />
       <HtmlFade />
       <TribeClientEffects />
-      <WistiaLoader />
       <RouteProgress />
       <Header />
       <OrbitalCanvas />

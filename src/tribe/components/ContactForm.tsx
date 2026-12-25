@@ -5,12 +5,56 @@ import Link from "next/link";
 import { ArrowDots } from "@/tribe/components/ArrowDots";
 
 const TIMELINES = ["Immediate", "This quarter", "This year", "Not sure"];
+const SOURCES = ["LinkedIn", "Google", "Friend", "Other"];
 
 const FIELD =
   "w-full bg-transparent border-b border-background-tertiary py-3 text-foreground-primary placeholder:text-background-quaternary placeholder:font-normal focus:border-brand focus:outline-none transition-colors duration-300";
 
+/** A question answered with one click. A second click clears the answer. */
+function Choice({
+  label,
+  name,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  name: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-col gap-3.5">
+      <span className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">{label}</span>
+      <div className="flex flex-wrap gap-3">
+        {options.map((item) => {
+          const selected = value === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(selected ? "" : item)}
+              className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ${
+                selected
+                  ? "border-foreground-primary bg-foreground-primary text-background-primary"
+                  : "border-background-tertiary text-foreground-primary/70 hover:border-foreground-primary/40 hover:text-foreground-primary"
+              }`}
+            >
+              {item}
+            </button>
+          );
+        })}
+      </div>
+      <input type="hidden" name={name} value={value} />
+    </div>
+  );
+}
+
 export function ContactForm() {
   const [timeline, setTimeline] = useState("");
+  const [source, setSource] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,7 +71,7 @@ export function ContactForm() {
         `Title: ${String(data.get("title") ?? "")}`,
         `Needs: ${String(data.get("needs") ?? "")}`,
         `Timeline: ${timeline || "Not specified"}`,
-        `Referral: ${String(data.get("referral") ?? "")}`,
+        `Heard about us: ${source || "Not specified"}`,
       ].join("\n"),
     };
     try {
@@ -60,15 +104,15 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
         <div className="flex flex-col gap-2.5">
           <label htmlFor="fullName" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
-            Full name
+            Name
           </label>
-          <input id="fullName" type="text" autoComplete="name" required placeholder="Jane Doe" className={FIELD} name="fullName" />
+          <input id="fullName" type="text" autoComplete="name" required placeholder="Sofia Martins" className={FIELD} name="fullName" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="email" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Email
           </label>
-          <input id="email" type="email" autoComplete="email" required placeholder="jane@company.com" className={FIELD} name="email" />
+          <input id="email" type="email" autoComplete="email" required placeholder="sofia@company.com" className={FIELD} name="email" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="title" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
@@ -80,7 +124,7 @@ export function ContactForm() {
           <label htmlFor="company" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Company name
           </label>
-          <input id="company" type="text" autoComplete="organization" placeholder="Acme Inc." className={FIELD} name="company" />
+          <input id="company" type="text" autoComplete="organization" placeholder="Your company" className={FIELD} name="company" />
         </div>
       </div>
       <div className="flex flex-col gap-2.5">
@@ -96,42 +140,14 @@ export function ContactForm() {
           className={`${FIELD} resize-none`}
         />
       </div>
-      <div className="flex flex-col gap-3.5">
-        <span className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">What is your timeline?</span>
-        <div className="flex flex-wrap gap-3">
-          {TIMELINES.map((item) => {
-            const selected = timeline === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setTimeline(selected ? "" : item)}
-                className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ${
-                  selected
-                    ? "border-foreground-primary bg-foreground-primary text-background-primary"
-                    : "border-background-tertiary text-foreground-primary/70 hover:border-foreground-primary/40 hover:text-foreground-primary"
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
-        <input type="hidden" name="timeline" value={timeline} />
-      </div>
-      <div className="flex flex-col gap-2.5">
-        <label htmlFor="referral" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
-          How did you hear about ForScale?
-        </label>
-        <input
-          id="referral"
-          type="text"
-          placeholder="A colleague, Google, LinkedIn"
-          className={FIELD}
-          name="referral"
-        />
-      </div>
+      <Choice label="What is your timeline?" name="timeline" options={TIMELINES} value={timeline} onChange={setTimeline} />
+      <Choice
+        label="How did you hear about ForScale?"
+        name="referral"
+        options={SOURCES}
+        value={source}
+        onChange={setSource}
+      />
       <div className="flex flex-col gap-4 pt-2">
         <button
           className="group relative isolate cursor-pointer rounded-md px-6 py-2.5 font-caption text-sm uppercase tracking-wider text-background-secondary transition-[padding-right,color] duration-[450ms] ease-[cubic-bezier(0.625,0.05,0,1)] before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-foreground-primary before:transition-[inset,background-color,border-color] before:duration-[450ms] before:ease-[cubic-bezier(0.625,0.05,0,1)] hover:pr-[26px] hover:text-[var(--btn-fg)] hover:before:-inset-1 hover:before:bg-[var(--btn-brand)] active:before:-inset-0.5 active:before:duration-150 active:before:ease-out"

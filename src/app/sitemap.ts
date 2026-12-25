@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
 import { getNews, getNewsArticle } from "@/tribe/content/news";
+import { WORK } from "@/tribe/content/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getNews().map((item) => ({
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${FORSCALE_SITE_URL}/`, priority: 1 },
     { url: `${FORSCALE_SITE_URL}/contact`, priority: 0.9 },
     { url: `${FORSCALE_SITE_URL}/about-us`, priority: 0.8 },
+    { url: `${FORSCALE_SITE_URL}/case-studies`, priority: 0.8 },
+    ...WORK.map((project) => ({ url: `${FORSCALE_SITE_URL}${project.href}`, priority: 0.8 })),
     { url: `${FORSCALE_SITE_URL}/articles`, lastModified: latest, priority: 0.8 },
     ...articles,
     { url: `${FORSCALE_SITE_URL}/privacy-policy`, priority: 0.2 },

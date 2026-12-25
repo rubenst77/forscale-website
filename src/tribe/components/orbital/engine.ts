@@ -237,8 +237,12 @@ export function startOrbitalEngine(
   let height = 0;
   let dpr = 1;
   let blank = false;
+  // Starts at full sharpness. A computer that cannot keep up gets fewer pixels, never a slower page.
+  let quality = 2;
+  let pace = 16;
+  let paced = 0;
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, quality);
     const rect = canvas.getBoundingClientRect();
     width = rect.width || window.innerWidth;
     height = rect.height || window.innerHeight;
@@ -340,8 +344,19 @@ export function startOrbitalEngine(
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
     const time = now / 1000;
-    const dt = last ? Math.min(time - last, 0.1) : 0;
+    const gap = last ? now - last * 1000 : 0;
+    const dt = Math.min(gap / 1000, 0.1);
     last = time;
+    if (gap > 0 && gap < 90) {
+      pace += (gap - pace) * 0.06;
+      paced += 1;
+      if (paced > 60 && pace > 21 && dpr > 1.25) {
+        quality = dpr > 1.5 ? 1.5 : 1.25;
+        paced = 0;
+        pace = 16;
+        resize();
+      }
+    }
     const props = getProps();
     if (!props) {
       if (!blank) ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -745,8 +760,8 @@ export function startOrbitalEngine(
           ctx.setLineDash([]);
           ctx.lineCap = "butt";
         } else {
-          ctx.lineCap = "round";
-          ctx.setLineDash([2, 4 * (1 - t)]);
+          ctx.lineCap = "butt";
+          ctx.setLineDash([2 + 0.8 * (1 - t), Math.max(0, 4 * (1 - t) - 0.8 * (1 - t))]);
         }
         strokeMeridian(ring.phiX, ring.phiY, ring.mTilt, ring.mPan, ring.spin);
       }
@@ -754,8 +769,9 @@ export function startOrbitalEngine(
         ctx.lineCap = "butt";
         ctx.setLineDash([]);
       } else {
-        ctx.lineCap = "round";
-        ctx.setLineDash([2, 4]);
+        // Flat ends look the same at this width and cost far less to paint than round ones.
+        ctx.lineCap = "butt";
+        ctx.setLineDash([3.2, 2.8]);
       }
       const start = props.ringDots ? 0 : 1;
       const active = props.ringDots && props.activeRing >= 0;

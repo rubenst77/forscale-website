@@ -3,12 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+/** A thin bar for slow connections only. Pages that open at once show nothing. */
 export function RouteProgress() {
   const pathname = usePathname();
   const barRef = useRef<HTMLDivElement>(null);
   const running = useRef(false);
   const timers = useRef<number[]>([]);
   const lastPath = useRef(pathname);
+  const finishRef = useRef(() => {});
 
   useEffect(() => {
     const clear = () => {
@@ -29,7 +31,7 @@ export function RouteProgress() {
           void bar.offsetWidth;
           bar.style.transition = "transform 8000ms cubic-bezier(0.05, 0.7, 0.1, 1)";
           bar.style.transform = "scaleX(0.85)";
-        }, 120),
+        }, 250),
       );
       timers.current.push(window.setTimeout(finish, 15000));
     };
@@ -39,6 +41,8 @@ export function RouteProgress() {
       if (!bar || !running.current) return;
       running.current = false;
       clear();
+      // The page arrived before the bar was needed, so nothing is shown.
+      if (bar.style.opacity !== "1") return;
       bar.style.transition = "transform 0.2s ease-out";
       bar.style.transform = "scaleX(1)";
       timers.current.push(
@@ -66,6 +70,7 @@ export function RouteProgress() {
       if (url.pathname !== window.location.pathname) start();
     };
 
+    finishRef.current = finish;
     document.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("click", onClick);
@@ -74,28 +79,9 @@ export function RouteProgress() {
   }, []);
 
   useEffect(() => {
-    if (lastPath.current !== pathname) {
-      lastPath.current = pathname;
-      const bar = barRef.current;
-      if (!bar) return;
-      running.current = true;
-      bar.style.transition = "none";
-      bar.style.transform = "scaleX(0)";
-      bar.style.opacity = "1";
-      void bar.offsetWidth;
-      bar.style.transition = "transform 8000ms cubic-bezier(0.05, 0.7, 0.1, 1)";
-      bar.style.transform = "scaleX(0.85)";
-      const done = window.setTimeout(() => {
-        running.current = false;
-        bar.style.transition = "transform 0.2s ease-out";
-        bar.style.transform = "scaleX(1)";
-        window.setTimeout(() => {
-          bar.style.transition = "opacity 0.3s ease-out";
-          bar.style.opacity = "0";
-        }, 220);
-      }, 420);
-      return () => window.clearTimeout(done);
-    }
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    finishRef.current();
   }, [pathname]);
 
   return (

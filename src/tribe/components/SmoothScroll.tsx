@@ -30,10 +30,10 @@ export function SmoothScroll() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const lenis = new Lenis({
-      duration: 1.15,
+      // Follows the wheel closely and settles fast, so the page never feels behind the hand.
+      lerp: 0.16,
       smoothWheel: true,
       anchors: true,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     }) as LenisHandle;
     (window as Window & { __lenis?: LenisHandle }).__lenis = lenis;
     document.documentElement.classList.add("lenis");

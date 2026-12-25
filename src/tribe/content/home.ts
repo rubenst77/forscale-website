@@ -1,5 +1,4 @@
 import { BOOKING_NOTE } from "@/tribe/content/booking";
-import { VISIBILITY } from "@/tribe/content/visibility";
 
 export const HOME_CLIENTS = [
   { name: "AI agents", src: "/brand/marquee/ai-agents.svg", width: 180, height: 68 },
@@ -48,7 +47,7 @@ export const HOME_MODEL: { title: string; subtitle: string; cards: ModelCard[] }
 };
 
 export const HOME_PARTNERS = [
-  { name: "OpenAI", src: "/media/partner-openai.svg" },
+  { name: "OpenAI", src: "/brand/tools/openai.svg" },
   { name: "Claude", src: "/brand/tools/claude.svg" },
   { name: "Google", src: "/brand/tools/google.svg" },
   { name: "Odoo", src: "/brand/tools/odoo-logo.svg" },
@@ -85,12 +84,10 @@ export const HOME_LINKS = [
     title: "Our work",
     body: "Websites, platforms, and automations we have built.",
     href: "/case-studies",
-    visible: VISIBILITY.caseStudies,
   },
   {
     title: "News and ideas",
     body: "Guides and comparisons from our team.",
     href: "/articles",
-    visible: true,
   },
 ];

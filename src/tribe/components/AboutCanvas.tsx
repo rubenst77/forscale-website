@@ -46,13 +46,15 @@ function samplePath(d: string) {
 function harmonics(points: Point[]) {
   const n = points.length;
   const result: Harmonic[] = [];
+  const cos = points.map((_, i) => Math.cos((2 * Math.PI * i) / n));
+  const sin = points.map((_, i) => Math.sin((2 * Math.PI * i) / n));
   for (let k = 0; k < n; k += 1) {
     let re = 0;
     let im = 0;
     for (let i = 0; i < n; i += 1) {
-      const angle = (2 * Math.PI * k * i) / n;
-      re += points[i].x * Math.cos(angle) + points[i].y * Math.sin(angle);
-      im += points[i].y * Math.cos(angle) - points[i].x * Math.sin(angle);
+      const turn = (k * i) % n;
+      re += points[i].x * cos[turn] + points[i].y * sin[turn];
+      im += points[i].y * cos[turn] - points[i].x * sin[turn];
     }
     result.push({
       freq: k <= n / 2 ? k : k - n,
@@ -81,8 +83,12 @@ function startHeroCanvas(
     });
     return { x: x / points.length, y: y / points.length };
   });
-  const trails = samples.map(() => document.createElement("canvas"));
-  const trailCtx = trails.map((item) => item.getContext("2d"));
+  // The symbol and the drawn line live on layers that only cover the symbol, so a frame copies few pixels.
+  const trail = document.createElement("canvas");
+  const trailCtx = trail.getContext("2d");
+  const still = document.createElement("canvas");
+  const stillCtx = still.getContext("2d");
+  const box = { x: 0, y: 0, w: 1, h: 1 };
   const paths = PATHS.map((d) => new Path2D(d));
   const shifted: Harmonic[][] = samples.map(() => []);
   const counts = COUNTS.map((count) => Math.max(1, Math.round(count * options.fidelityScale)));
@@ -105,6 +111,22 @@ function startHeroCanvas(
   const teal = "#5c7fc4";
   const brand = "#d8583b";
 
+  const drawGlyphs = (target: CanvasRenderingContext2D, alpha: number) => {
+    target.save();
+    target.translate(ox, oy);
+    target.scale(scale, scale);
+    target.lineWidth = 0.5 / scale;
+    if (alpha > 0.001) {
+      target.globalAlpha = alpha;
+      target.fillStyle = fill;
+      paths.forEach((path) => target.fill(path));
+      target.globalAlpha = 1;
+    }
+    target.strokeStyle = stroke;
+    paths.forEach((path) => target.stroke(path));
+    target.restore();
+  };
+
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     width = rect.width;
@@ -113,11 +135,6 @@ function startHeroCanvas(
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    trails.forEach((item, index) => {
-      item.width = canvas.width;
-      item.height = canvas.height;
-      trailCtx[index]?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    });
     scale = Math.min((Math.min(width, height) * options.size) / 140, 8);
     ox = width * options.center.x - (116 * scale) / 2;
     oy = height * options.center.y - (140 * scale) / 2;
@@ -125,6 +142,16 @@ function startHeroCanvas(
     originY = options.originYPx;
     px = (originX - ox) / scale;
     py = (originY - oy) / scale;
+    box.x = Math.floor(ox + 20 * scale);
+    box.y = Math.floor(oy + 32 * scale);
+    box.w = Math.ceil(76 * scale);
+    box.h = Math.ceil(75 * scale);
+    [trail, still].forEach((layer) => {
+      layer.width = Math.round(box.w * dpr);
+      layer.height = Math.round(box.h * dpr);
+      layer.getContext("2d")?.setTransform(dpr, 0, 0, dpr, -box.x * dpr, -box.y * dpr);
+    });
+    if (stillCtx) drawGlyphs(stillCtx, 1);
     samples.forEach((_, index) => {
       const dx = centroids[index].x - px;
       const dy = centroids[index].y - py;
@@ -150,22 +177,6 @@ function startHeroCanvas(
     return limit;
   };
 
-  const drawGlyphs = (alpha: number) => {
-    ctx.save();
-    ctx.translate(ox, oy);
-    ctx.scale(scale, scale);
-    ctx.lineWidth = 0.5 / scale;
-    if (alpha > 0.001) {
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = fill;
-      paths.forEach((path) => ctx.fill(path));
-      ctx.globalAlpha = 1;
-    }
-    ctx.strokeStyle = stroke;
-    paths.forEach((path) => ctx.stroke(path));
-    ctx.restore();
-  };
-
   const drawArms = (chain: Point[], items: Harmonic[], count: number) => {
     ctx.lineWidth = 0.5;
     ctx.strokeStyle = arm;
@@ -188,7 +199,7 @@ function startHeroCanvas(
 
   if (reduced) {
     ctx.clearRect(0, 0, width, height);
-    drawGlyphs(1);
+    drawGlyphs(ctx, 1);
     ctx.save();
     ctx.translate(ox, oy);
     ctx.scale(scale, scale);
@@ -238,18 +249,17 @@ function startHeroCanvas(
     ctx.moveTo(originX, 0);
     ctx.lineTo(originX, height);
     ctx.stroke();
-    drawGlyphs(1);
+    ctx.drawImage(still, box.x, box.y, box.w, box.h);
     samples.forEach((_, index) => {
       const chain = chains[index];
       const count = reconstruct(shifted[index], t, counts[index], chain);
       const tip = chain[count];
       const prev = last[index];
-      const trail = trailCtx[index];
-      if (prev && trail) paintTrail(trail, prev, tip);
+      if (prev && trailCtx) paintTrail(trailCtx, prev, tip);
       last[index] = { x: tip.x, y: tip.y };
       drawArms(chain, shifted[index], count);
     });
-    trails.forEach((item) => ctx.drawImage(item, 0, 0, width, height));
+    ctx.drawImage(trail, box.x, box.y, box.w, box.h);
     last.forEach((point) => {
       if (!point) return;
       ctx.beginPath();
@@ -264,7 +274,7 @@ function startHeroCanvas(
       if (mode === 0) mode = 1;
       else {
         mode = 0;
-        trailCtx.forEach((item) => item?.clearRect(0, 0, width, height));
+        trailCtx?.clearRect(0, 0, width, height);
       }
     }
     if (running) frame = requestAnimationFrame(draw);
@@ -467,30 +477,25 @@ export function AboutCanvas() {
     const stops: Array<() => void> = [];
     const mobile = document.querySelector<HTMLCanvasElement>("#about-hero .lg\\:hidden canvas");
     const desktop = document.querySelector<HTMLCanvasElement>("#about-hero .lg\\:block canvas");
-    if (mobile) {
+    // Only one of the two is on screen. The other starts if the window changes size.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const started = new Set<HTMLCanvasElement>();
+    const startVisible = () => {
+      const canvas = wide.matches ? desktop : mobile;
+      if (!canvas || started.has(canvas)) return;
+      started.add(canvas);
       stops.push(
-        startHeroCanvas(mobile, {
-          center: { x: 0.5, y: 0.42 },
-          size: 0.62,
-          origin: { x: 1, y: 0 },
-          originYPx: 0,
-          fidelityScale: 0.5,
-          maxDpr: 1.5,
-        }),
+        startHeroCanvas(
+          canvas,
+          wide.matches
+            ? { center: { x: 0.8, y: 0.41 }, size: 0.75, origin: { x: 1, y: 0 }, originYPx: 0, fidelityScale: 1, maxDpr: 2 }
+            : { center: { x: 0.5, y: 0.42 }, size: 0.62, origin: { x: 1, y: 0 }, originYPx: 0, fidelityScale: 0.5, maxDpr: 1.5 },
+        ),
       );
-    }
-    if (desktop) {
-      stops.push(
-        startHeroCanvas(desktop, {
-          center: { x: 0.8, y: 0.41 },
-          size: 0.75,
-          origin: { x: 1, y: 0 },
-          originYPx: 0,
-          fidelityScale: 1,
-          maxDpr: 2,
-        }),
-      );
-    }
+    };
+    startVisible();
+    wide.addEventListener("change", startVisible);
+    stops.push(() => wide.removeEventListener("change", startVisible));
     stops.push(startTimeline());
 
     const hero = document.getElementById("about-hero");

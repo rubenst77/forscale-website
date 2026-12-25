@@ -5,7 +5,7 @@ import { TribeButton } from "@/tribe/components/TribeButton";
 import { ABOUT, ABOUT_TIMELINE } from "@/tribe/content/about";
 import { BOOKING_LABEL, BOOKING_NOTE, CONTACT_PATH } from "@/tribe/content/booking";
 
-const title = "About | ForScale AI";
+const title = "About us | ForScale AI";
 const description =
   "Since 2021, ForScale has helped companies around the world grow with websites, platforms, automations, and AI agents.";
 
