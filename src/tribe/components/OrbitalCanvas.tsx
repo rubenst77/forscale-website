@@ -95,6 +95,7 @@ function toEngine(scene: OrbitalScene, extras: Partial<EngineProps>): EngineProp
     dotBlendMode: "darken",
     overlayDots: null,
     baseColorFade: null,
+    snap: 0,
     ...extras,
   };
 }
@@ -114,6 +115,7 @@ export function OrbitalCanvas() {
   const mouseTween = useRef<gsap.core.Tween | null>(null);
   const parallax = useRef({ tilt: 85, pan: 0 });
   const sceneBeforeMenu = useRef<OrbitalScene | null>(null);
+  const snapKey = useRef(0);
 
   useEffect(() => {
     const onToggle = (event: Event) => {
@@ -158,6 +160,7 @@ export function OrbitalCanvas() {
         heroText: isHome && !menuOpen ? { heading: SITE.heading, caption: "" } : null,
         scrollText: isHome && !menuOpen ? { sentences: SITE.scrollSentences, selector: "#what-we-do" } : null,
         staticText,
+        snap: snapKey.current,
         overlayDots:
           isHome && !menuOpen
             ? {
@@ -256,11 +259,13 @@ export function OrbitalCanvas() {
     ];
 
     ranges.forEach((range, rangeIndex) => {
-      // Smoothed scrubs keep running after a fast scroll back up. Ignore them once an earlier scene has taken over.
+      // Smoothed scrubs keep running after a fast scroll. Ignore them once another scene has taken over.
       const isStale = () => {
+        if (typeof range.scrub !== "number") return false;
         const own = mainTriggers[rangeIndex];
         const previous = mainTriggers[rangeIndex - 1];
-        return typeof range.scrub === "number" && Boolean(own && previous && own.progress === 0 && previous.progress < 1);
+        const next = mainTriggers[rangeIndex + 1];
+        return Boolean((own && previous && own.progress === 0 && previous.progress < 1) || (next && next.progress > 0));
       };
       const fromScene = applyResponsive(HOME_SCENES[range.from], width);
       const toScene = applyResponsive(HOME_SCENES[range.to], width);
@@ -335,7 +340,54 @@ export function OrbitalCanvas() {
     });
 
     ScrollTrigger.refresh();
+
+    /** Puts the exact scene of this scroll position on screen, whatever was running before. */
+    const settle = () => {
+      if (menuOpen) return;
+      ScrollTrigger.update();
+      const scene = sceneRef.current;
+      let index = -1;
+      mainTriggers.forEach((trigger, triggerIndex) => {
+        if (trigger.progress > 0) index = triggerIndex;
+      });
+      if (index < 0 && window.scrollY === 0) return;
+      introTween.current?.kill();
+      introTween.current = null;
+      introDone.current = true;
+      restReady.current = false;
+      if (index < 0) {
+        Object.assign(scene, applyResponsive(HOME_SCENES[0], width));
+      } else {
+        const range = ranges[index];
+        const target = applyResponsive(HOME_SCENES[range.to], width);
+        const from = pickNumeric(applyResponsive(HOME_SCENES[range.from], width));
+        const to = pickNumeric(target);
+        const amount = gsap.parseEase("power1.inOut")(mainTriggers[index].progress);
+        const numeric: Record<string, number> = {};
+        Object.keys(to).forEach((key) => {
+          numeric[key] = from[key] + (to[key] - from[key]) * amount;
+        });
+        applyFlags(target, scene);
+        Object.assign(scene, numeric, { numRails: range.snapNumRails ? target.numRails : Math.round(numeric.numRails) });
+      }
+      snapKey.current += 1;
+    };
+    // The browser jumps when it restores the position after "back". The scenes only know how to travel.
+    let lastY = window.scrollY;
+    const onJump = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > window.innerHeight) settle();
+      lastY = y;
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) settle();
+    };
+    if (window.scrollY > 0) settle();
+    window.addEventListener("scroll", onJump, { passive: true });
+    window.addEventListener("pageshow", onPageShow);
     return () => {
+      window.removeEventListener("scroll", onJump);
+      window.removeEventListener("pageshow", onPageShow);
       tweens.forEach((tween) => tween.kill());
       triggers.forEach((trigger) => trigger.kill());
     };

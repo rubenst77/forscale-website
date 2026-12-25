@@ -106,13 +106,13 @@ export function ContactForm() {
           <label htmlFor="fullName" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Name
           </label>
-          <input id="fullName" type="text" autoComplete="name" required placeholder="Sofia Martins" className={FIELD} name="fullName" />
+          <input id="fullName" type="text" autoComplete="name" required placeholder="James Carter" className={FIELD} name="fullName" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="email" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">
             Email
           </label>
-          <input id="email" type="email" autoComplete="email" required placeholder="sofia@company.com" className={FIELD} name="email" />
+          <input id="email" type="email" autoComplete="email" required placeholder="james@company.com" className={FIELD} name="email" />
         </div>
         <div className="flex flex-col gap-2.5">
           <label htmlFor="title" className="font-caption text-xs uppercase tracking-wider text-foreground-primary/50">

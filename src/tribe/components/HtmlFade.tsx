@@ -37,7 +37,7 @@ export function HtmlFade() {
         const scrub = isAboutScrub(root);
         const aboutTitle = root.dataset.fadeVisible === "true";
         const display = body ? "inline-block" : "inline";
-        const unrevealed = aboutTitle ? 1 : scrub ? 0.1 : 0;
+        const unrevealed = aboutTitle || scrub ? 1 : 0;
         hydrateFadeMarkup(root, unrevealed, display);
         if (aboutTitle) return { kill: () => undefined };
         const inView = root.getBoundingClientRect().top < window.innerHeight * 0.92;
@@ -49,9 +49,6 @@ export function HtmlFade() {
           bandBottom: body ? 0.85 : 0.75,
           staggerSpread: body ? 0.35 : 0.325,
           charDuration: body ? 0.3 : 0.175,
-          scrubStart: scrub ? 0.6 : undefined,
-          scrubEnd: scrub ? 0.62 : undefined,
-          scrubEndMode: scrub ? "bottom" : undefined,
         });
       });
     }, 0);

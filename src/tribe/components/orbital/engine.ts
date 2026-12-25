@@ -64,6 +64,8 @@ export type EngineProps = {
   dotBlendMode: GlobalCompositeOperation;
   overlayDots: OverlayDots | null;
   baseColorFade: BaseColorFade | null;
+  /** A new number means the page jumped: show the scene at once, with no travel and no trails. */
+  snap: number;
 };
 
 type Glyph = {
@@ -237,10 +239,16 @@ export function startOrbitalEngine(
   let height = 0;
   let dpr = 1;
   let blank = false;
-  // Starts at full sharpness. A computer that cannot keep up gets fewer pixels, never a slower page.
+  // Always starts at full sharpness. If the computer stays slow for a while, the canvas uses fewer
+  // pixels, and it goes back to full sharpness as soon as there is room again.
   let quality = 2;
   let pace = 16;
-  let paced = 0;
+  let slowFor = 0;
+  let fastFor = 0;
+  let paceBefore = 0;
+  let drops = 0;
+  let waitUntil = performance.now() + 3000;
+  let snapKey = 0;
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, quality);
     const rect = canvas.getBoundingClientRect();
@@ -257,6 +265,21 @@ export function startOrbitalEngine(
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
+  const setQuality = (next: number, now: number) => {
+    quality = next;
+    pace = 16;
+    slowFor = 0;
+    fastFor = 0;
+    waitUntil = now + 1500;
+    resize();
+  };
+  // Coming back from another tab is always a fresh start.
+  const onReturn = () => {
+    if (document.hidden) return;
+    drops = 0;
+    setQuality(2, performance.now() + 1500);
+  };
+  document.addEventListener("visibilitychange", onReturn);
 
   let fontsReady = false;
   Promise.all([
@@ -347,14 +370,18 @@ export function startOrbitalEngine(
     const gap = last ? now - last * 1000 : 0;
     const dt = Math.min(gap / 1000, 0.1);
     last = time;
-    if (gap > 0 && gap < 90) {
+    if (gap > 0 && gap < 90 && now > waitUntil) {
       pace += (gap - pace) * 0.06;
-      paced += 1;
-      if (paced > 60 && pace > 21 && dpr > 1.25) {
-        quality = dpr > 1.5 ? 1.5 : 1.25;
-        paced = 0;
-        pace = 16;
-        resize();
+      slowFor = pace > 23 ? slowFor + gap : 0;
+      fastFor = pace < 18.5 ? fastFor + gap : 0;
+      if (quality === 2 && dpr > 1.5 && drops < 3 && slowFor > 2500) {
+        paceBefore = pace;
+        setQuality(1.5, now);
+        drops += 1;
+      } else if (quality < 2 && (fastFor > 4000 || (slowFor > 1500 && pace > paceBefore * 0.85))) {
+        // There is room again, or fewer pixels did not help. Either way, sharp is better.
+        if (slowFor > 1500) drops = 3;
+        setQuality(2, now);
       }
     }
     const props = getProps();
@@ -363,7 +390,17 @@ export function startOrbitalEngine(
       blank = true;
       return;
     }
-    const follow = Math.min(1, 6 * dt);
+    const snapped = props.snap !== snapKey;
+    if (snapped) {
+      snapKey = props.snap;
+      trail = [];
+      innerTrail = [];
+      overlayTrail = [];
+      overlayPrev = [];
+      prevDots = [];
+    }
+    const ease = snapped ? 10 : dt;
+    const follow = Math.min(1, 6 * ease);
 
     tilt = lerp(tilt, props.tilt, follow);
     rotation = lerp(rotation, props.rotation, follow);
@@ -423,23 +460,23 @@ export function startOrbitalEngine(
     rails.forEach((rail, index) => {
       let delta = rail.targetAngle - rail.angle;
       delta -= TAU * Math.round(delta / TAU);
-      rail.angle += delta * Math.min(1, 6 * dt);
+      rail.angle += delta * Math.min(1, 6 * ease);
       let staggerDelta = -index * staggerRad - rail.stagger;
       staggerDelta -= TAU * Math.round(staggerDelta / TAU);
-      rail.stagger += staggerDelta * Math.min(1, 2 * dt);
-      rail.alpha = rail.targetAlpha > rail.alpha ? Math.min(rail.targetAlpha, rail.alpha + 6 * dt) : Math.max(rail.targetAlpha, rail.alpha - 6 * dt);
+      rail.stagger += staggerDelta * Math.min(1, 2 * ease);
+      rail.alpha = rail.targetAlpha > rail.alpha ? Math.min(rail.targetAlpha, rail.alpha + 6 * ease) : Math.max(rail.targetAlpha, rail.alpha - 6 * ease);
     });
     rails = rails.filter((rail) => !(rail.dying && rail.alpha < 0.005));
 
-    overlapShow = approach(overlapShow, props.overlap ? 1 : 0, dt, 4);
-    phaseShow = approach(phaseShow, props.phase ? 1 : 0, dt, 4);
-    outer = approach(outer, props.showOuter ? 1 : 0, dt, 4);
-    inner = approach(inner, props.showInner ? 1 : 0, dt, 4);
-    railsShow = approach(railsShow, props.showRails ? 1 : 0, dt, 4);
-    connections = approach(connections, props.showConnections ? 1 : 0, dt, 4);
-    crown = props.showCrown ? Math.min(1, crown + 2 * dt) : Math.max(0, crown - 2 * dt);
+    overlapShow = approach(overlapShow, props.overlap ? 1 : 0, ease, 4);
+    phaseShow = approach(phaseShow, props.phase ? 1 : 0, ease, 4);
+    outer = approach(outer, props.showOuter ? 1 : 0, ease, 4);
+    inner = approach(inner, props.showInner ? 1 : 0, ease, 4);
+    railsShow = approach(railsShow, props.showRails ? 1 : 0, ease, 4);
+    connections = approach(connections, props.showConnections ? 1 : 0, ease, 4);
+    crown = props.showCrown ? Math.min(1, crown + 2 * ease) : Math.max(0, crown - 2 * ease);
     const drawTarget = props.draw / 100;
-    drawAmt = drawTarget > drawAmt ? Math.min(drawTarget, drawAmt + 2 * dt) : Math.max(drawTarget, drawAmt - 2 * dt);
+    drawAmt = drawTarget > drawAmt ? Math.min(drawTarget, drawAmt + 2 * ease) : Math.max(drawTarget, drawAmt - 2 * ease);
 
     // Every shape has faded out (bottom of the page). Keep the last clean frame and do no work.
     const empty = count === 0 && rails.length === 0 && drawAmt <= 0 && crown <= 0 && outer <= 0 && connections <= 0;
@@ -894,7 +931,7 @@ export function startOrbitalEngine(
       morphKey = key;
       trail = [];
     }
-    const morphEase = easeInOutQuad((morph = Math.min(1, morph + 4 * dt)));
+    const morphEase = easeInOutQuad((morph = Math.min(1, morph + 4 * ease)));
     const dots: { x: number; y: number }[] = [];
     rails.forEach((rail) => {
       const angle = rail.angle;
@@ -1167,7 +1204,7 @@ export function startOrbitalEngine(
       });
     }
 
-    overlayShrink += ((count <= 2 ? 1 : 0) - overlayShrink) * Math.min(1, 6 * dt);
+    overlayShrink += ((count <= 2 ? 1 : 0) - overlayShrink) * Math.min(1, 6 * ease);
     if (overlay && dots.length && overlayShrink > 0.002) {
       const frames = Math.round(overlay.trailFrames * overlayFade);
       if (frames > 0) {
@@ -1207,5 +1244,6 @@ export function startOrbitalEngine(
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    document.removeEventListener("visibilitychange", onReturn);
   };
 }

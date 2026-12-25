@@ -40,7 +40,7 @@ const XLEAD_LOGO = { src: "/work/logo-xlead.svg", width: 389, height: 132 };
 
 export const WORK_LISTING = {
   title: "Our work",
-  heading: "Things we have built, and what they do now.",
+  heading: "Websites, apps, and AI agents we've built.",
   seoTitle: "Our work | ForScale AI",
   description:
     "Projects by ForScale: the XLead app, and the websites, marketing automation, and AI agents we built for FAS-Technology.",

@@ -215,6 +215,22 @@ a.btn-large.btn-large > svg {
   }
 }
 
+/* About: opening */
+.about-intro {
+  padding-top: 50vh;
+}
+.about-eyebrow {
+  font-size: 15px;
+}
+@media (min-width: 1024px) {
+  .about-intro {
+    padding-top: clamp(150px, 25vh, 260px);
+  }
+  .about-eyebrow {
+    font-size: 17px;
+  }
+}
+
 /* About: closing */
 .about-closing {
   display: flex;
@@ -798,15 +814,14 @@ a.btn-large.btn-large > svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center;
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .work-card-logo {
-  position: absolute;
-  left: 24px;
-  bottom: 22px;
   width: auto;
-  height: 26px;
+  height: 24px;
+  margin-bottom: 4px;
+  filter: invert(1);
 }
 .work-card-text {
   display: grid;
@@ -995,13 +1010,8 @@ a.btn-large.btn-large > svg {
     aspect-ratio: auto;
     min-height: 430px;
   }
-  .work-card-wide .work-card-art {
-    left: 14%;
-  }
   .work-card-wide .work-card-logo {
-    left: 36px;
-    bottom: 34px;
-    height: 36px;
+    height: 32px;
   }
   .work-card-wide .work-card-text {
     align-content: center;
@@ -1063,9 +1073,6 @@ a.btn-large.btn-large > svg {
   }
   .work-hero-art {
     left: calc(50% + 60px + clamp(0px, (100vw - 1440px) / 4, 120px));
-  }
-  .work-card-wide .work-card-art {
-    left: 0;
   }
 }
 

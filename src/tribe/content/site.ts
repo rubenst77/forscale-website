@@ -14,6 +14,7 @@ type NavLink = { label: string; detail?: string; href: string };
 export const NAV_LINKS: NavLink[] = [
   { label: "About us", href: "/about-us" },
   { label: "News", href: "/articles" },
+  { label: "Projects", href: "/case-studies" },
   { label: "XLead", detail: "by ForScale", href: "https://xlead.app" },
   { label: "Contact us", href: "/contact" },
 ];

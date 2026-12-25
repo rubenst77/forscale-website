@@ -488,7 +488,7 @@ export function AboutCanvas() {
         startHeroCanvas(
           canvas,
           wide.matches
-            ? { center: { x: 0.8, y: 0.41 }, size: 0.75, origin: { x: 1, y: 0 }, originYPx: 0, fidelityScale: 1, maxDpr: 2 }
+            ? { center: { x: 0.8, y: 0.36 }, size: 0.75, origin: { x: 1, y: 0 }, originYPx: 0, fidelityScale: 1, maxDpr: 2 }
             : { center: { x: 0.5, y: 0.42 }, size: 0.62, origin: { x: 1, y: 0 }, originYPx: 0, fidelityScale: 0.5, maxDpr: 1.5 },
         ),
       );

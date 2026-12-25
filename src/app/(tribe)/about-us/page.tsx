@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { AboutCanvas } from "@/tribe/components/AboutCanvas";
 import { FadeChars } from "@/tribe/components/FadeChars";
@@ -21,11 +22,12 @@ const HERO_TEXT = "font-serif font-light text-4xl lg:text-5xl leading-[1.15] tex
 
 /** Word spans, the markup that the scroll text effect (HtmlFade) picks up. */
 function Words({ text }: { text: string }) {
+  // The words must be direct children: the effect treats their parent as the paragraph.
   return text.split(" ").map((word, index) => (
-    <span key={`${word}-${index}`}>
+    <Fragment key={`${word}-${index}`}>
       {index > 0 ? " " : null}
       <span className="inline-block whitespace-nowrap">{word}</span>
-    </span>
+    </Fragment>
   ));
 }
 
@@ -43,9 +45,9 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="relative z-10 -mt-[100vh]">
-          <section className="container mx-auto px-5 pt-[50vh] pb-[20vh] lg:px-10 lg:pb-[22vh]">
+          <section className="about-intro container mx-auto px-5 pb-[20vh] lg:px-10 lg:pb-[22vh]">
             <div className="flex max-w-[21rem] flex-col gap-8 sm:max-w-[40rem]">
-              <p className="font-caption text-xs uppercase tracking-wider text-foreground-primary">
+              <p className="about-eyebrow font-caption uppercase tracking-wider text-foreground-primary">
                 <Words text={ABOUT.eyebrow} />
               </p>
               <div className="flex flex-col gap-6">

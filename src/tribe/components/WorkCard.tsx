@@ -8,7 +8,9 @@ export function WorkCard({ project, wide = false }: { project: WorkProject; wide
       <article className="group rounded-lg p-2 text-background-primary">
         <div className="work-card-visual relative overflow-hidden rounded bg-background-primary">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/work/${project.slug}-card.svg`} alt="" className="work-card-art" />
+          <img src={`/work/${project.slug}-card.webp`} alt="" loading={wide ? "eager" : "lazy"} decoding="async" className="work-card-art" />
+        </div>
+        <div className="work-card-text">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={project.logo.src}
@@ -17,8 +19,6 @@ export function WorkCard({ project, wide = false }: { project: WorkProject; wide
             height={project.logo.height}
             className="work-card-logo"
           />
-        </div>
-        <div className="work-card-text">
           <h2 className="text-balance font-serif font-light">{project.title}</h2>
           <p className="font-sans text-background-primary/70">{project.card}</p>
         </div>

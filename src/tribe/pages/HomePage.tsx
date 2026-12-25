@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -9,6 +9,7 @@ import { FadeChars } from "@/tribe/components/FadeChars";
 import { HomeCaption } from "@/tribe/components/HomeCaption";
 import { Lissajous } from "@/tribe/components/Lissajous";
 import { TribeButton } from "@/tribe/components/TribeButton";
+import { useAtTop } from "@/tribe/components/useAtTop";
 import { ArrowDotsStatic } from "@/tribe/components/ArrowDots";
 import {
   HOME_CLIENTS,
@@ -79,12 +80,11 @@ function regionProgress(rect: DOMRect, innerHeight: number) {
 
 export function HomePage() {
   const ctaRef = useRef<HTMLDivElement>(null);
-  const [scrollHint, setScrollHint] = useState(true);
+  const { atTop: scrollHint, instant } = useAtTop();
 
   useEffect(() => {
     let frame = 0;
     let visible = false;
-    let hint = true;
     const tick = () => {
       const section = document.getElementById("what-we-do");
       const cta = ctaRef.current;
@@ -104,11 +104,6 @@ export function HomePage() {
           }
           cta.style.pointerEvents = next ? "auto" : "none";
         }
-      }
-      const nextHint = window.scrollY < 40;
-      if (nextHint !== hint) {
-        hint = nextHint;
-        setScrollHint(nextHint);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -300,6 +295,7 @@ export function HomePage() {
       </main>
 
       <div
+        style={instant ? { transition: "none" } : undefined}
         className={`fixed inset-x-0 bottom-16 z-[54] transition-all duration-500 lg:bottom-8 ${
           scrollHint ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
@@ -323,6 +319,7 @@ export function HomePage() {
       </div>
 
       <div
+        style={instant ? { transition: "none" } : undefined}
         className={`fixed inset-x-0 bottom-4 z-[55] transition-all duration-500 lg:bottom-8 ${
           scrollHint ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}

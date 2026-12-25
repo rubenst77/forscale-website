@@ -1,4 +1,6 @@
 const BRAND = "#d8583b";
+/** How dark the text of the About page is before the scroll reaches it. */
+const SCRUB_GREY = 0.28;
 
 export type FadeMode = "intro" | "reveal" | "scrub";
 
@@ -12,7 +14,6 @@ export type FadeOptions = {
   charDuration?: number;
   scrubStart?: number;
   scrubEnd?: number;
-  scrubEndMode?: "top" | "bottom";
 };
 
 export type FadeHandle = {
@@ -93,7 +94,7 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
   const mode = options.mode ?? "reveal";
 
   if (reduce) {
-    chars.forEach((el) => setChar(el, 1));
+    chars.forEach((el) => setChar(el, 1, mode === "scrub" ? "#070a14" : undefined));
     root.dataset.fadeRevealed = "true";
     return { kill: () => undefined };
   }
@@ -159,32 +160,41 @@ export function bindFade(root: HTMLElement, options: FadeOptions = {}): FadeHand
   };
 
   if (mode === "scrub") {
-    const startAt = options.scrubStart ?? 0.85;
-    const endAt = options.scrubEnd ?? 0.5;
-    let painted = -1;
+    // Reading line: each letter goes from grey to black as the paragraph reaches it.
+    const startAt = options.scrubStart ?? 0.62;
+    const endAt = options.scrubEnd ?? 0.55;
+    const letters = charsOf(root);
+    const width = 0.12;
+    const drawn = letters.map(() => -1);
+    letters.forEach((el) => setChar(el, 1));
     const update = () => {
       frame = 0;
       const rect = root.getBoundingClientRect();
-      const startPx = window.innerHeight * startAt;
-      const endPx = options.scrubEndMode === "bottom" ? window.innerHeight * endAt - rect.height : window.innerHeight * endAt;
-      const progress = Math.min(1, Math.max(0, (startPx - rect.top) / Math.max(1, startPx - endPx)));
-      if (progress === painted) return;
-      painted = progress;
-      order = charsOf(root);
-      paint(progress * (spread + duration));
-      if (progress >= 1) root.dataset.fadeRevealed = "true";
+      // The first paragraph is already high on the page, so it starts with the first scroll.
+      const startPx = Math.min(window.innerHeight * startAt, rect.top + window.scrollY);
+      const endPx = Math.min(startPx - 120, window.innerHeight * endAt - rect.height);
+      const progress = Math.min(1, Math.max(0, (startPx - rect.top) / (startPx - endPx)));
+      letters.forEach((el, index) => {
+        const at = (index / letters.length) * (1 - width);
+        const ink = Math.round((SCRUB_GREY + (1 - SCRUB_GREY) * Math.min(1, Math.max(0, (progress - at) / width))) * 100) / 100;
+        if (ink === drawn[index]) return;
+        drawn[index] = ink;
+        el.style.color = `rgb(7 10 20 / ${ink})`;
+      });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    schedule();
+    window.addEventListener("pageshow", schedule);
+    update();
     return {
       kill: () => {
         cancelAnimationFrame(frame);
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
+        window.removeEventListener("pageshow", schedule);
       },
     };
   }

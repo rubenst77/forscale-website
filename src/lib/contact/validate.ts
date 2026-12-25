@@ -74,6 +74,7 @@ export async function handleContact(
   body: unknown,
   webhookUrl: string | undefined,
   fetchImpl: FetchLike = fetch,
+  sendEmail?: (value: ContactValue) => Promise<boolean>,
 ): Promise<{ status: number; payload: { ok: boolean; message: string; field?: string; code?: string } }> {
   if (body && typeof body === "object") {
     const trap = (body as Record<string, unknown>).company_website;
@@ -85,6 +86,12 @@ export async function handleContact(
   const parsed = validateContact(body);
   if (!parsed.ok) {
     return { status: 400, payload: { ok: false, field: parsed.field, message: parsed.message } };
+  }
+
+  if (sendEmail) {
+    return (await sendEmail(parsed.value))
+      ? { status: 200, payload: { ok: true, message: SEND_OK } }
+      : { status: 502, payload: { ok: false, code: "delivery_failed", message: SEND_ERROR } };
   }
 
   const url = webhookUrl?.trim() ?? "";
