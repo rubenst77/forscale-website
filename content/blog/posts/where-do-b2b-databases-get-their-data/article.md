@@ -2,7 +2,7 @@
 
 **TL;DR:** Most B2B contact databases combine four building blocks: contributory networks (data extracted from users' inboxes and CRMs), third-party resale, public web crawling, and manual verification. Each model trades off freshness, exclusivity, and how comfortably you can explain provenance to a prospect. Before you buy, ask: *"Where did this specific contact come from?"* If the honest answer is "another user's mailbox," that is worth knowing before you scale outreach.
 
-**Published:** 3 June 2026 · **Last updated:** 3 June 2026  
+**Published:** 3 June 2026 · **Last updated:** 24 December 2026  
 **Author:** Ruben Silva, Programming Manager, ForScale (Computer Science)
 
 ## Table of contents
@@ -13,7 +13,7 @@
 4. [Public web crawling](#3-public-web-crawling)
 5. [Manual verification and first-party research](#4-manual-verification-and-first-party-research)
 6. [How the models compare](#how-the-models-compare)
-7. [How XLEAD approaches it](#how-xlead-approaches-it)
+7. [How XLead approaches it](#how-xlead-approaches-it)
 8. [The question to ask any vendor](#the-question-to-ask-any-vendor)
 9. [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Quality drives bounce rate and connect rate. Provenance drives compliance conver
 - **Upside:** Large, frequently updated datasets at relatively low marginal cost to the vendor.
 - **Downside:** Provenance runs through other customers' private mailboxes and calendars. That is awkward to explain in regulated markets even when the vendor's terms permit it.
 
-Compare tools: [XLEAD vs Apollo](/blog/xlead-vs-apollo) and [Best Apollo alternatives in 2026](/blog/best-apollo-alternatives-2026).
+Compare tools: [XLead vs Apollo](/articles/xlead-vs-apollo) and [Best Apollo alternatives in 2026](/articles/best-apollo-alternatives-2026).
 
 ## 2. Third-party data resale
 
@@ -68,13 +68,13 @@ Cognism describes Standard and Pro prospecting packages, credit-based contact re
 | Public crawling | Low without re-verification | Higher (public data) | Staleness |
 | Manual / first-party | High on verified rows | Higher | Narrower coverage, higher cost |
 
-## How XLEAD approaches it
+## How XLead approaches it
 
 **Short answer:** Public-source AI research plus verification, without a contributory inbox network.
 
-XLEAD runs multiple AI research agents to find companies and decision-makers from **public sources**, then verifies emails, direct phone numbers, and LinkedIn profiles before export. XLEAD does **not** operate a contributory network and does **not** extract contacts from users' inboxes or calendars.
+XLead runs multiple AI research agents to find companies and decision-makers from **public sources**, then verifies emails, direct phone numbers, and LinkedIn profiles before export. XLead does **not** operate a contributory network and does **not** extract contacts from users' inboxes or calendars.
 
-The goal is current, decision-maker-level contacts you can explain without referencing another customer's mailbox. XLEAD marketing focuses on **public-source provenance**, not certification claims we have not published (for example ISO or SOC badges).
+The goal is current, decision-maker-level contacts you can explain without referencing another customer's mailbox. We focus on **public-source provenance** and do not claim certifications we do not hold, such as ISO or SOC.
 
 ## The question to ask any vendor
 
@@ -97,9 +97,9 @@ Not automatically. Vendors typically disclose terms and consent flows. The issue
 
 Stale crawled or resold records are a common cause: people change roles and addresses. Freshness and verification matter more than list size. For paid B2B lists, many teams treat **under 2% total bounce rate** as a healthy target ([Apollo's benchmark guide for paid data](https://www.apollo.io/insights/whats-a-reasonable-benchmark-for-email-bounce-rates-when-using-a-paid-data-provider)).
 
-### Does XLEAD use my inbox to build its database?
+### Does XLead use my inbox to build its database?
 
-No. XLEAD uses AI research agents on public sources and does not extract contacts from inboxes or calendars.
+No. XLead uses AI research agents on public sources and does not extract contacts from inboxes or calendars.
 
 ### What is the most defensible source of B2B data?
 
@@ -107,12 +107,12 @@ There is no single legal answer for every country. Public research with verifica
 
 ### How does this relate to Apollo specifically?
 
-Apollo documents contributory extraction from linked email and calendar. See [XLEAD vs Apollo](/blog/xlead-vs-apollo) for a buyer-focused comparison.
+Apollo documents contributory extraction from linked email and calendar. See [XLead vs Apollo](/articles/xlead-vs-apollo) for a buyer-focused comparison.
 
 ---
 
-**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLEAD for teams that want verified decision-maker contacts with clear public-source provenance.
+**About the author:** Ruben Silva is Programming Manager at ForScale, where he leads development of XLead for teams that want verified decision-maker contacts with clear public-source provenance.
 
-### See how XLEAD sources verified decision-maker contacts
+### See how XLead sources verified decision-maker contacts
 
 [See plans →](https://xlead.app/pricing)

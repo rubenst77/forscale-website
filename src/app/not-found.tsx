@@ -1,48 +1,22 @@
-import Link from "next/link";
-import { LocaleProvider } from "@/components/i18n/LocaleProvider";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { PtFooter } from "@/components/pt/PtFooter";
-import { PtHeader } from "@/components/pt/PtHeader";
-import { getCopy } from "@/content/locales";
-import { pathForLocale } from "@/lib/i18n/paths";
-import { getRequestLocale } from "@/lib/i18n/request";
+import { TribeButton } from "@/tribe/components/TribeButton";
 
-export default async function NotFound() {
-  const locale = await getRequestLocale();
-  const home = pathForLocale("/", locale);
-  const message = (
-    <main id="main" style={{ maxWidth: "40rem", margin: "0 auto", padding: "4.5rem 1.25rem 6rem" }}>
-      <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)", letterSpacing: "-0.045em", fontWeight: 540 }}>
-        {locale === "pt" ? "Página não encontrada" : "Page not found"}
-      </h1>
-      <p style={{ marginTop: "1rem", color: "var(--ink-soft)" }}>
-        {locale === "pt" ? "Este endereço não existe neste site." : "That URL is not on this site."}
-      </p>
-      <p style={{ marginTop: "1.5rem" }}>
-        <Link href={home} className={locale === "pt" ? "btn btn-meet" : "btn btn-book"}>
-          {locale === "pt" ? "Voltar à ForScale" : "Back to ForScale"}
-        </Link>
-      </p>
-    </main>
-  );
-
-  if (locale === "pt") {
-    return (
-      <>
-        <PtHeader />
-        {message}
-        <PtFooter />
-      </>
-    );
-  }
-
-  const copy = getCopy("en");
+export default function NotFound() {
   return (
-    <LocaleProvider copy={copy}>
-      <SiteHeader />
-      {message}
-      <SiteFooter />
-    </LocaleProvider>
+    <main className="relative z-10 w-full">
+      <section className="container mx-auto flex min-h-screen items-end px-5 lg:items-center lg:px-10">
+        <div className="flex w-full flex-col gap-6 pb-[12vh] lg:max-w-[46%] lg:pb-0">
+          <p className="font-caption text-xs uppercase tracking-wider">Error 404 - Not Found</p>
+          <h1 className="text-balance font-serif text-4xl font-light leading-[1.2] text-foreground-primary lg:text-6xl">
+            This page lost its momentum.
+          </h1>
+          <p className="max-w-md font-sans text-lg font-light leading-relaxed text-foreground-primary/70">
+            The page you&apos;re looking for doesn&apos;t exist or has moved. Give the cradle a swing, then head back home.
+          </p>
+          <div className="pt-2">
+            <TribeButton href="/">Back to home</TribeButton>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

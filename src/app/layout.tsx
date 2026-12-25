@@ -1,69 +1,53 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
-import { getPostJsonLd } from "@/lib/blog/load-post";
-import { getCopy } from "@/content/locales";
-import { getRequestLocale } from "@/lib/i18n/request";
-import { FORSCALE_SITE_URL } from "@/lib/seo/constants";
-import { buildSiteJsonLd } from "@/lib/seo/site-json-ld";
+import type { CSSProperties } from "react";
+import { SITE_INDEXABLE } from "@/lib/seo/launch";
+import { JsonLd } from "@/tribe/components/JsonLd";
+import { siteJsonLd } from "@/tribe/content/structured-data";
 import "./globals.css";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(FORSCALE_SITE_URL),
+  metadataBase: new URL("https://forscale.ai"),
   title: {
-    default: "ForScale | Digital systems for companies",
+    default: "ForScale AI | AI systems for companies ready to scale",
     template: "%s",
   },
   description:
-    "Websites, automations, dashboards and custom applications that take manual work off your team.",
-  robots: { index: true, follow: true },
+    "ForScale builds AI agents and automations that run your daily workflows. Book a free AI consultation.",
+  robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
+  openGraph: {
+    images: ["/opengraph.png"],
+  },
 };
 
-function getArticleJsonLdFromPath(pathname: string): object | null {
-  const match = pathname.match(/^\/blog\/([^/]+)\/?$/);
-  if (!match || match[1] === "cluster") return null;
-  return getPostJsonLd(match[1]);
-}
+const TRIBE_STYLES = [
+  "/tribe/0f9cs5lkvyt7h.css",
+  "/tribe/00p0ur96cdff4.css",
+  "/tribe/05o32dtr_b_bh.css",
+  "/tribe/15mfaofthe1fu.css",
+];
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headerStore = await headers();
-  const pathname = headerStore.get("x-pathname") ?? "";
-  const locale = await getRequestLocale();
-  const copy = getCopy(locale);
-  const siteJsonLd = buildSiteJsonLd(locale);
-  const articleJsonLd = getArticleJsonLdFromPath(pathname);
-
   return (
-    <html lang={copy.htmlLang} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className="h-full overflow-x-clip bg-background-primary antialiased"
+    >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
-        />
-        {articleJsonLd ? (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-          />
-        ) : null}
+        {TRIBE_STYLES.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
       </head>
-      <body className={geistSans.className}>{children}</body>
+      <body
+        className="flex min-h-full flex-col items-center overflow-x-clip"
+        style={{ "--announce-offset": "0px" } as CSSProperties}
+      >
+        <JsonLd data={siteJsonLd()} />
+        {children}
+      </body>
     </html>
   );
 }

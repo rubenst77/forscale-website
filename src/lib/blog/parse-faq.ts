@@ -15,7 +15,8 @@ export function parseFaqFromMarkdown(markdown: string): {
   }
 
   const bodyMarkdown = markdown.slice(0, match.index).trim();
-  const faqSection = markdown.slice(match.index + match[0].length);
+  // The rule closes the FAQ. What follows is the author note and the call to action.
+  const faqSection = markdown.slice(match.index + match[0].length).split(/^---\s*$/m)[0];
 
   const faq: FaqItem[] = [];
   const blocks = faqSection.split(/^###\s+/m).filter(Boolean);
