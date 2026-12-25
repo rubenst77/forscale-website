@@ -1,12 +1,14 @@
-import { en } from "./en";
-import { pt } from "./pt";
-import type { SiteCopy } from "./types";
-import type { Locale } from "@/lib/i18n/paths";
+import type { Locale } from "@/lib/i18n";
+import { en, type Dictionary } from "@/content/locales/en";
+import { es } from "@/content/locales/es";
+import { fr } from "@/content/locales/fr";
+import { pt } from "@/content/locales/pt";
 
-const copies: Record<Locale, SiteCopy> = { en, pt };
+const DICTIONARIES: Record<Locale, Dictionary> = { en, pt, fr, es };
 
-export function getCopy(locale: Locale): SiteCopy {
-  return copies[locale];
+/** Server only, so the browser receives one language and never the four. */
+export function getDictionary(locale: Locale): Dictionary {
+  return DICTIONARIES[locale];
 }
 
-export type { SiteCopy } from "./types";
+export type { Dictionary };

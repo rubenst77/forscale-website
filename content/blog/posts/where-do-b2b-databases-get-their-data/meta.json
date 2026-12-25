@@ -1,23 +1,63 @@
 {
-  "slug": "where-do-b2b-databases-get-their-data",
-  "canonicalUrl": "https://xlead.app/blog/where-do-b2b-databases-get-their-data",
-  "seoTitle": "Where Do B2B Databases Get Their Data? (Sourcing Explained)",
-  "metaDescription": "Contributory networks, crawling, resale, and manual verification: how B2B contact databases are built, and what to ask vendors before you buy.",
-  "primaryKeyword": "where do b2b databases get their data",
-  "secondaryKeywords": [
-    "b2b data sourcing",
-    "contributory data network",
-    "b2b contact database provenance"
+  "published": "2026-06-03",
+  "modified": "2026-12-24",
+  "category": "guides",
+  "order": 3,
+  "author": "Ruben Silva",
+  "related": [
+    "xlead-vs-apollo",
+    "best-apollo-alternatives-2026"
   ],
-  "articleType": "explainer",
-  "author": {
-    "name": "Ruben Silva",
-    "role": "Programming Manager, ForScale",
-    "credentials": "Computer Science",
-    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
+  "en": {
+    "slug": "where-do-b2b-databases-get-their-data",
+    "title": "Where Do B2B Databases Get Their Data? (And Why It Matters)",
+    "seoTitle": "Where Do B2B Databases Get Their Data? (Sourcing Explained)",
+    "description": "Contributory networks, crawling, resale, and manual verification: how B2B contact databases are built, and what to ask vendors before you buy.",
+    "excerpt": "Contributory networks, crawling, resale, and verification explained for buyers.",
+    "keywords": [
+      "where do b2b databases get their data",
+      "b2b data sourcing",
+      "contributory data network",
+      "b2b contact database provenance"
+    ]
   },
-  "primaryCta": {
-    "label": "See plans",
-    "url": "https://xlead.app/pricing"
+  "pt": {
+    "slug": "de-onde-vem-os-dados-b2b",
+    "title": "De onde vêm os dados das bases B2B? (E o que isso muda)",
+    "seoTitle": "De onde vêm os dados das bases B2B? Explicação simples",
+    "description": "Redes contributivas, leitura da web, revenda e verificação manual: como se constroem as bases de dados B2B e o que perguntar antes de comprar.",
+    "excerpt": "Como se constroem as bases de dados B2B, explicado para quem vai comprar.",
+    "keywords": [
+      "base de dados b2b",
+      "dados b2b",
+      "origem dos dados b2b",
+      "base de dados de empresas"
+    ]
+  },
+  "fr": {
+    "slug": "origine-des-donnees-b2b",
+    "title": "D’où viennent les données des bases B2B ? (Et pourquoi c’est important)",
+    "seoTitle": "D’où viennent les données des bases B2B ? Explications",
+    "description": "Réseaux contributifs, exploration du web, revente et vérification manuelle : comment se construisent les bases de contacts B2B et que demander avant d’acheter.",
+    "excerpt": "Comment se construisent les bases de contacts B2B, expliqué aux acheteurs.",
+    "keywords": [
+      "base de données b2b",
+      "fichier de prospection b2b",
+      "origine des données b2b",
+      "base de contacts b2b"
+    ]
+  },
+  "es": {
+    "slug": "de-donde-salen-los-datos-b2b",
+    "title": "¿De dónde salen los datos de las bases B2B? (Y por qué importa)",
+    "seoTitle": "¿De dónde salen los datos de las bases B2B? Explicado",
+    "description": "Redes contributivas, rastreo web, reventa y verificación manual: cómo se construyen las bases de datos B2B y qué preguntar antes de comprar.",
+    "excerpt": "Cómo se construyen las bases de datos B2B, explicado para quien va a comprar.",
+    "keywords": [
+      "base de datos b2b",
+      "base de datos de empresas",
+      "origen de los datos b2b",
+      "contactos b2b"
+    ]
   }
 }

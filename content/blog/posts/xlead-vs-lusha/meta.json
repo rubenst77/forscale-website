@@ -1,23 +1,64 @@
 {
-  "slug": "xlead-vs-lusha",
-  "canonicalUrl": "https://xlead.app/blog/xlead-vs-lusha",
-  "seoTitle": "XLEAD vs Lusha (2026): B2B Contact Data Compared",
-  "metaDescription": "XLEAD vs Lusha: extension credits vs flat monthly quotas, community sourcing vs public AI research, and which fits list-based outbound in 2026.",
-  "primaryKeyword": "xlead vs lusha",
-  "secondaryKeywords": [
-    "lusha vs xlead",
-    "lusha alternative",
-    "b2b contact extension vs list export"
+  "published": "2026-06-03",
+  "modified": "2026-12-24",
+  "category": "comparisons",
+  "order": 4,
+  "author": "Ruben Silva",
+  "related": [
+    "xlead-vs-apollo",
+    "xlead-vs-zoominfo",
+    "where-do-b2b-databases-get-their-data"
   ],
-  "articleType": "comparison",
-  "author": {
-    "name": "Ruben Silva",
-    "role": "Programming Manager, ForScale",
-    "credentials": "Computer Science",
-    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
+  "en": {
+    "slug": "xlead-vs-lusha",
+    "title": "XLead vs Lusha: Which B2B Contact Tool Fits Your Team in 2026?",
+    "seoTitle": "XLead vs Lusha (2026): B2B Contact Data Compared",
+    "description": "XLead vs Lusha: extension credits vs flat monthly quotas, community sourcing vs public AI research, and which fits list-based outbound in 2026.",
+    "excerpt": "Extension credits and community sourcing vs XLead flat quotas and public-source lists.",
+    "keywords": [
+      "xlead vs lusha",
+      "lusha vs xlead",
+      "lusha alternative",
+      "b2b contact extension vs list export"
+    ]
   },
-  "primaryCta": {
-    "label": "See plans",
-    "url": "https://xlead.app/pricing"
+  "pt": {
+    "slug": "xlead-vs-lusha",
+    "title": "XLead vs Lusha: que ferramenta de dados B2B serve melhor a sua empresa em 2026?",
+    "seoTitle": "XLead vs Lusha (2026): comparação de dados B2B",
+    "description": "XLead vs Lusha: créditos na extensão ou quotas mensais fixas, dados da comunidade ou pesquisa pública com IA. Veja qual serve para trabalhar com listas.",
+    "excerpt": "Créditos na extensão e dados da comunidade ou quotas fixas e fontes públicas.",
+    "keywords": [
+      "xlead vs lusha",
+      "alternativa à lusha",
+      "lusha preços",
+      "dados b2b"
+    ]
+  },
+  "fr": {
+    "slug": "xlead-vs-lusha",
+    "title": "XLead vs Lusha : quel outil de contacts B2B choisir en 2026 ?",
+    "seoTitle": "XLead vs Lusha (2026) : comparatif de contacts B2B",
+    "description": "XLead vs Lusha : crédits dans l’extension ou quotas mensuels fixes, données communautaires ou recherche publique par IA. Lequel pour la prospection par listes ?",
+    "excerpt": "Crédits et données communautaires, ou quotas fixes et sources publiques.",
+    "keywords": [
+      "xlead vs lusha",
+      "alternative à lusha",
+      "lusha prix",
+      "contacts b2b"
+    ]
+  },
+  "es": {
+    "slug": "xlead-vs-lusha",
+    "title": "XLead vs Lusha: ¿qué herramienta de contactos B2B encaja con su equipo en 2026?",
+    "seoTitle": "XLead vs Lusha (2026): comparativa de contactos B2B",
+    "description": "XLead vs Lusha: créditos en la extensión o cuotas mensuales fijas, datos de la comunidad o investigación pública con IA. Cuál encaja para trabajar con listas.",
+    "excerpt": "Créditos y datos de la comunidad, o cuotas fijas y fuentes públicas.",
+    "keywords": [
+      "xlead vs lusha",
+      "alternativa a lusha",
+      "lusha precios",
+      "contactos b2b"
+    ]
   }
 }

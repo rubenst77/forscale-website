@@ -1,0 +1,217 @@
+import type { Dictionary } from "@/content/locales/en";
+
+/** Español de empresa, trato de usted. Sirve para España y para América Latina. */
+export const es: Dictionary = {
+  ogLocale: "es_ES",
+  dateLocale: "es-ES",
+  site: {
+    title: "ForScale AI | Inteligencia artificial para empresas",
+    description:
+      "ForScale crea agentes de IA y automatizaciones que se encargan de los procesos diarios de su empresa. Reserve una consultoría de IA gratuita.",
+    heading: "Sistemas de IA para empresas que quieren crecer.",
+    caption: "Lo que hacemos por las empresas",
+    sentence: "Creamos agentes de IA que se encargan de sus procesos diarios.",
+  },
+  nav: {
+    about: "Quiénes somos",
+    news: "Artículos",
+    work: "Proyectos",
+    contact: "Contacto",
+    byForScale: "de ForScale",
+    button: "Iniciar una conversación",
+    openMenu: "Abrir el menú",
+    closeMenu: "Cerrar el menú",
+    home: "Ir al inicio",
+    symbol: "Sobre ForScale",
+    language: "Idioma",
+  },
+  booking: {
+    label: "Reservar consultoría gratuita",
+    note: "30 minutos, sin coste y sin compromiso.",
+  },
+  home: {
+    words: ["Agentes de IA", "Automatización", "Marketing", "Integraciones", "Dashboards", "Aplicaciones web", "Odoo + IA", "Formación"],
+    scrollDown: "Bajar en la página",
+    model: {
+      title: "Su equipo dedica\nhoras a tareas que\nla IA ya sabe hacer.",
+      subtitle:
+        "Cada hora dedicada a procesos manuales es una hora menos para crecer. Creamos los sistemas que asumen el trabajo rutinario de su equipo.",
+      marketing: {
+        title: "Escale su marketing con IA",
+        body: "Integramos la IA en sus procesos de marketing para encontrar a sus próximos clientes, crear campañas a medida y automatizar el seguimiento. La prospección manual se convierte en un motor de crecimiento previsible.",
+        link: "Conocer XLead",
+      },
+      operations: {
+        title: "Automatice sus operaciones",
+        body: "Creamos agentes de IA a la medida de su empresa, capaces de automatizar casi cualquier tarea repetitiva en cualquier departamento.",
+      },
+      tools: {
+        title: "Cree sus herramientas digitales",
+        body: "Desarrollamos sitios web, portales y aplicaciones internas, integrados con el software que su empresa ya utiliza.",
+      },
+    },
+    partners: {
+      title: "La mejor IA, conectada a sus herramientas.",
+      body: "Llevamos los mejores modelos de IA a los sistemas que ya utiliza. Usted conserva sus herramientas, y ellas asumen una parte mayor del trabajo.",
+    },
+    consultation: {
+      eyebrow: "Consultoría de IA gratuita",
+      title: "Muéstrenos cómo trabaja. Le mostramos lo que la IA puede hacer.",
+      body: "Preséntenos su empresa y sus procesos. Le diremos qué se puede automatizar, cómo lo haríamos y por dónde empezar.",
+      steps: [
+        {
+          title: "Analizamos sus procesos",
+          body: "En la consultoría gratuita, vemos cómo funciona su empresa y dónde encaja la IA.",
+        },
+        {
+          title: "Implementamos la solución",
+          body: "Desarrollamos los agentes y las automatizaciones, y los conectamos a sus sistemas.",
+        },
+        {
+          title: "Formamos a su equipo",
+          body: "Su equipo aprende a usar las nuevas herramientas con ejemplos reales de la empresa.",
+        },
+      ],
+    },
+    links: {
+      label: "Más sobre ForScale",
+      work: { title: "Nuestros proyectos", body: "Sitios web, plataformas y automatizaciones que hemos creado." },
+      news: { title: "Artículos e ideas", body: "Guías y comparativas de nuestro equipo." },
+    },
+  },
+  about: {
+    seoTitle: "Quiénes somos | ForScale AI",
+    description:
+      "Desde 2021, ForScale ayuda a empresas de varios países a crecer con sitios web, plataformas, automatizaciones y agentes de IA.",
+    eyebrow: "Sobre ForScale",
+    title: "Desde 2021, ayudamos a las empresas a crecer con mejor tecnología.",
+    paragraphs: [
+      "Empezamos con sitios web y plataformas en línea. Después, los clientes nos pidieron ayuda con lo que viene a continuación: encontrar compradores, responderles y mantener el trabajo en marcha cada día.",
+      "Hemos trabajado con empresas de todo el mundo, de Brasil a Europa. Cada una funciona a su manera, así que siempre empezamos por ver cómo trabaja el equipo hoy.",
+      "Ahora creamos agentes de IA y automatizaciones que liberan a esos equipos del trabajo rutinario. También creamos XLead, nuestra propia plataforma para encontrar y contactar con nuevos clientes.",
+    ],
+    timelineLabel: "ForScale desde 2021",
+    timeline: [
+      {
+        title: "Todo empezó con sitios web.",
+        items: [
+          { year: "2021", text: "Empezamos a ayudar a empresas a crecer, creando los sitios web y las plataformas con los que venden." },
+          { year: "2022", text: "Empezamos a ayudar a empresas a crecer, creando los sitios web y las plataformas con los que venden." },
+        ],
+      },
+      {
+        title: "Después, los sistemas que hay detrás.",
+        items: [
+          { year: "2023", text: "Los clientes necesitaban más que un sitio web. Unimos ventas, operaciones y productos digitales en un solo equipo." },
+          { year: "2024", text: "Los clientes necesitaban más que un sitio web. Unimos ventas, operaciones y productos digitales en un solo equipo." },
+          { year: "2025", text: "Trabajamos con empresas de todo el mundo, de Brasil a Europa, conectando las herramientas que usan cada día." },
+        ],
+      },
+      {
+        title: "Ahora, la IA hace el trabajo rutinario.",
+        items: [
+          { year: "2026", text: "Lanzamos XLead, nuestra plataforma para encontrar nuevos clientes y llegar a quienes deciden." },
+          { year: "Hoy", text: "Creamos agentes de IA y automatizaciones para los procesos diarios, y los equipos dedican su tiempo a crecer." },
+        ],
+      },
+    ],
+    closing: "¿Hacemos crecer su empresa con IA?",
+  },
+  work: {
+    title: "Nuestros proyectos",
+    heading: "Sitios web, aplicaciones y agentes de IA que hemos creado.",
+    seoTitle: "Proyectos de IA, automatización y web | ForScale AI",
+    description:
+      "Proyectos de ForScale: la aplicación XLead y los sitios web, la automatización de marketing y los agentes de IA creados para FAS-Technology.",
+    website: "Sitio web",
+    ctaTitle: "¿Qué le gustaría automatizar?",
+    ctaBody: "Cuéntenos cómo trabaja su empresa hoy. En una consultoría gratuita, le mostramos dónde encaja la IA y por dónde empezar.",
+    more: "Más proyectos",
+  },
+  news: {
+    title: "Artículos",
+    heading: "Artículos y guías del equipo de ForScale.",
+    seoTitle: "Artículos y guías sobre IA y ventas B2B | ForScale AI",
+    description: "Guías y comparativas sobre datos B2B, herramientas de ventas e IA para empresas en crecimiento, escritas por el equipo de ForScale.",
+    categories: { comparisons: "Comparativas", guides: "Guías" },
+    all: "Todos",
+    searchLabel: "Buscar artículos",
+    searchPlaceholder: "Buscar artículos...",
+    empty: "Ningún artículo coincide con su búsqueda.",
+    pagination: "Páginas",
+    previous: "Página anterior",
+    next: "Página siguiente",
+    page: "Página",
+    back: "Volver a los artículos",
+    minutes: "min de lectura",
+    summary: "En resumen",
+    questions: "Preguntas frecuentes",
+    updated: "Actualizado el",
+    toc: "En este artículo",
+    table: "Tabla comparativa",
+    more: "Siga leyendo",
+    role: "Programming Manager, ForScale",
+    bio: "Ruben Silva es Programming Manager en ForScale. Con formación en informática, dirige el desarrollo de XLead para equipos de ventas B2B.",
+    ctaTitle: "Encuentre a sus próximos clientes con XLead.",
+    ctaBody: "Busque empresas en 180 países, obtenga los datos verificados de quienes deciden y expórtelos a su CRM.",
+    ctaButton: "Ver planes",
+  },
+  contact: {
+    seoTitle: "Contacto y consultoría de IA gratuita | ForScale AI",
+    description:
+      "Reserve una reunión gratuita de 30 minutos con ForScale, escriba a admin@forscale.ai o envíenos un mensaje. Le decimos qué puede hacer la IA por su empresa.",
+    eyebrow: "Contacto",
+    title: "Hablemos de su empresa.",
+    lead: "Reserve una reunión, escríbanos o envíe un mensaje. Elija lo que le resulte más fácil.",
+    meetingTitle: "Consultoría de IA gratuita",
+    meetingBody:
+      "30 minutos en Google Meet. Muéstrenos cómo trabaja su empresa y le diremos qué se puede automatizar y por dónde empezar.",
+    meetingButton: "Reservar una reunión",
+    preferEmail: "¿Prefiere el correo?",
+    formTitle: "Envíenos un mensaje",
+    form: {
+      name: "Nombre",
+      namePlaceholder: "Laura García",
+      email: "Correo electrónico",
+      emailPlaceholder: "laura@empresa.com",
+      role: "Cargo",
+      rolePlaceholder: "Directora de operaciones",
+      company: "Empresa",
+      companyPlaceholder: "Nombre de la empresa",
+      needs: "Cuéntenos qué necesita",
+      needsPlaceholder: "¿Qué le gustaría mejorar y cómo lo hace hoy?",
+      timeline: "¿Para cuándo lo necesita?",
+      timelines: ["Cuanto antes", "Este trimestre", "Este año", "Aún no lo sé"],
+      source: "¿Cómo conoció ForScale?",
+      sources: ["LinkedIn", "Google", "Un amigo", "Otro"],
+      send: "Enviar mensaje",
+      sending: "Enviando...",
+      sentTitle: "Gracias, le responderemos pronto.",
+      sentBody: "Hemos recibido su mensaje y nos pondremos en contacto con usted en breve.",
+      error: "Su mensaje no se ha enviado. Inténtelo de nuevo o escriba a",
+      privacy: "Solo usamos estos datos para responderle. Consulte nuestra",
+      privacyLink: "Política de privacidad",
+    },
+  },
+  footer: {
+    company: "Empresa",
+    product: "Producto",
+    ask: "Pregunte a una IA sobre ForScale",
+    askOne: "Preguntar a {name}",
+    askOneLabel: "Preguntar a {name} sobre ForScale",
+    questions: ["¿Qué hace ForScale Technologies (forscale.ai)?", "¿Qué es XLead de ForScale?"],
+    terms: "Términos del servicio",
+    privacy: "Política de privacidad",
+  },
+  legal: {
+    updated: "Última actualización:",
+    privacy: { title: "Política de privacidad", description: "Cómo ForScale recoge, usa y protege sus datos personales." },
+    terms: { title: "Términos del servicio", description: "Las condiciones de uso del sitio web de ForScale." },
+  },
+  notFound: {
+    label: "Página no encontrada",
+    title: "Esta página no existe.",
+    body: "Puede que haya cambiado de lugar o que la dirección tenga un error.",
+    button: "Volver al inicio",
+  },
+};

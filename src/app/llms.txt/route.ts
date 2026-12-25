@@ -1,55 +1,44 @@
-import { CONTACT_EMAIL } from "@/config/booking";
-import { getPublishableArticles } from "@/lib/blog/registry";
-import { FORSCALE_SITE_URL, XLEAD_SITE_URL } from "@/lib/seo/constants";
+import { getDictionary } from "@/content/locales";
+import { getNews } from "@/content/news";
+import { getWork } from "@/content/work";
+import { SITE_URL } from "@/lib/constants";
+import { LANGUAGE_NAMES, PAGES, TRANSLATIONS } from "@/lib/i18n";
 
 export const dynamic = "force-static";
 
+/** A short map of the website for AI assistants (https://llmstxt.org). */
 export function GET() {
-  const posts = getPublishableArticles();
+  const t = getDictionary("en");
+  const { marketing, operations, tools } = t.home.model;
   const lines = [
-    "# ForScale",
+    "# ForScale AI",
     "",
-    "> A ForScale desenvolve soluções comerciais, automações com inteligência artificial e websites e aplicações para empresas.",
+    `> ${t.site.description}`,
     "",
-    "## Páginas principais",
-    `- [ForScale](${FORSCALE_SITE_URL}/): Inteligência artificial e tecnologia para empresas. Português de Portugal.`,
-    `- [Comercial](${FORSCALE_SITE_URL}/solucoes/comercial): Prospeção e desenvolvimento comercial. A XLead é apresentada nesta página.`,
-    `- [Eficiência operacional](${FORSCALE_SITE_URL}/solucoes/eficiencia-operacional): Automação e agentes de IA.`,
-    `- [Presença digital e aplicações](${FORSCALE_SITE_URL}/solucoes/presenca-digital-aplicacoes): Websites e aplicações.`,
-    `- [Exemplos](${FORSCALE_SITE_URL}/exemplos): Demonstrações com dados fictícios.`,
-    `- [Portefólio](${FORSCALE_SITE_URL}/portfolio): Projetos autorizados.`,
-    `- [Quem somos](${FORSCALE_SITE_URL}/quem-somos): Percurso desde 2023.`,
-    `- [Artigos](${FORSCALE_SITE_URL}/artigos): Guias da ForScale.`,
-    `- [Agendar reunião](${FORSCALE_SITE_URL}/book): Conversa de 30 minutos ou mensagem.`,
-    `- [English edition](${FORSCALE_SITE_URL}/en): Previous English homepage.`,
+    "ForScale Technologies, LDA is a company from Portugal that works with clients in several countries, from Brazil to the rest of Europe.",
     "",
-    "## XLEAD",
-    `- [XLEAD by ForScale](${XLEAD_SITE_URL}): produto de prospeção B2B, distinto das páginas institucionais.`,
-    `- [Blog XLEAD](${XLEAD_SITE_URL}/blog): comparações e guias de dados B2B. No domínio ForScale estes artigos estão em /blog.`,
+    "## Services",
+    ...[marketing, operations, tools].map((service) => `- ${service.title}: ${service.body}`),
+    "",
+    "## Pages",
+    `- [Home](${SITE_URL}/)`,
+    `- [${t.nav.about}](${SITE_URL}${PAGES.about.en}): ${t.about.description}`,
+    `- [${t.work.title}](${SITE_URL}${PAGES.work.en}): ${t.work.description}`,
+    `- [${t.nav.news}](${SITE_URL}${PAGES.news.en}): ${t.news.description}`,
+    `- [Contact and free consultation](${SITE_URL}${PAGES.contact.en}): ${t.contact.description}`,
+    "- [XLead by ForScale](https://xlead.app): find and contact B2B decision-makers",
+    "",
+    "## Projects",
+    ...getWork("en").map((project) => `- [${project.title}](${SITE_URL}${project.path}): ${project.seoDescription}`),
+    "",
+    "## Articles",
+    ...getNews("en").map((item) => `- [${item.title}](${SITE_URL}${item.href}): ${item.description}`),
+    "",
+    "## Other languages",
+    ...TRANSLATIONS.map((locale) => `- [${LANGUAGE_NAMES[locale]}](${SITE_URL}${PAGES.home[locale]}): ${getDictionary(locale).site.description}`),
     "",
   ];
-
-  for (const post of posts) {
-    const excerpt = post.excerpt ? `. ${post.excerpt}` : "";
-    lines.push(`- [${post.title}](${XLEAD_SITE_URL}/blog/${post.slug})${excerpt}`);
-  }
-
-  lines.push(
-    "",
-    "## Contacto",
-    "- Empresa: ForScale Technologies, LDA (Portugal)",
-    `- Website: ${FORSCALE_SITE_URL}`,
-    `- Produto: ${XLEAD_SITE_URL}`,
-    `- Email: ${CONTACT_EMAIL}`,
-    "",
-    "## Sitemap",
-    `${FORSCALE_SITE_URL}/sitemap.xml`,
-  );
-
   return new Response(lines.join("\n"), {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }

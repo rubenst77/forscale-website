@@ -1,27 +1,63 @@
 {
-  "slug": "xlead-vs-apollo",
-  "canonicalUrl": "https://xlead.app/blog/xlead-vs-apollo",
-  "seoTitle": "XLEAD vs Apollo (2026): B2B Lead Data Compared",
-  "metaDescription": "Compare XLEAD vs Apollo on data sourcing, monthly quotas vs credits, direct dials, and Excel export. See which B2B lead tool fits lean global outbound vs all-in-one sales teams.",
-  "primaryKeyword": "xlead vs apollo",
-  "secondaryKeywords": [
-    "apollo vs xlead",
-    "xlead apollo comparison",
-    "apollo alternative data sourcing"
-  ],
-  "articleType": "comparison",
-  "author": {
-    "name": "Ruben Silva",
-    "role": "Programming Manager, ForScale",
-    "credentials": "Computer Science",
-    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
-  },
-  "primaryCta": {
-    "label": "See plans",
-    "url": "https://xlead.app/pricing"
-  },
-  "relatedSlugs": [
+  "published": "2026-06-03",
+  "modified": "2026-12-24",
+  "category": "comparisons",
+  "order": 1,
+  "author": "Ruben Silva",
+  "related": [
     "best-apollo-alternatives-2026",
     "where-do-b2b-databases-get-their-data"
-  ]
+  ],
+  "en": {
+    "slug": "xlead-vs-apollo",
+    "title": "XLead vs Apollo: Which B2B Lead Data Tool Fits Your Team in 2026?",
+    "seoTitle": "XLead vs Apollo (2026): B2B Lead Data Compared",
+    "description": "Compare XLead and Apollo on data sourcing, pricing, phone numbers, and Excel export, and see which B2B lead tool fits your team in 2026.",
+    "excerpt": "Flat monthly quotas vs Apollo credits and contributory sourcing, side by side.",
+    "keywords": [
+      "xlead vs apollo",
+      "apollo vs xlead",
+      "xlead apollo comparison",
+      "apollo alternative data sourcing"
+    ]
+  },
+  "pt": {
+    "slug": "xlead-vs-apollo",
+    "title": "XLead vs Apollo: que ferramenta de leads B2B serve melhor a sua empresa em 2026?",
+    "seoTitle": "XLead vs Apollo (2026): comparação de dados B2B",
+    "description": "XLead e Apollo comparados em origem dos dados, preços, números de telefone e exportação para Excel. Veja qual serve melhor a sua empresa em 2026.",
+    "excerpt": "Quotas mensais fixas ou créditos do Apollo e dados contributivos, lado a lado.",
+    "keywords": [
+      "xlead vs apollo",
+      "apollo ou xlead",
+      "apollo.io preços",
+      "ferramenta de leads b2b"
+    ]
+  },
+  "fr": {
+    "slug": "xlead-vs-apollo",
+    "title": "XLead vs Apollo : quel outil de prospection B2B choisir en 2026 ?",
+    "seoTitle": "XLead vs Apollo (2026) : comparatif de données B2B",
+    "description": "XLead et Apollo comparés sur l’origine des données, les prix, les numéros de téléphone et l’export Excel. Lequel convient à votre équipe en 2026 ?",
+    "excerpt": "Quotas mensuels fixes ou crédits Apollo et données contributives, côte à côte.",
+    "keywords": [
+      "xlead vs apollo",
+      "apollo ou xlead",
+      "apollo.io prix",
+      "outil de prospection b2b"
+    ]
+  },
+  "es": {
+    "slug": "xlead-vs-apollo",
+    "title": "XLead vs Apollo: ¿qué herramienta de leads B2B encaja con su equipo en 2026?",
+    "seoTitle": "XLead vs Apollo (2026): comparativa de datos B2B",
+    "description": "XLead y Apollo comparados en origen de los datos, precios, teléfonos y exportación a Excel. Descubra cuál encaja mejor con su equipo en 2026.",
+    "excerpt": "Cuotas mensuales fijas o créditos de Apollo y datos contributivos, en paralelo.",
+    "keywords": [
+      "xlead vs apollo",
+      "apollo o xlead",
+      "apollo.io precios",
+      "herramienta de leads b2b"
+    ]
+  }
 }

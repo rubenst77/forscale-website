@@ -1,8 +1,0 @@
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin-top: 2rem; }
-.card { padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius-frame); background: var(--bg-paper); }
-.card h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.03em; }
-.card p { margin: 1rem 0 1.5rem; color: var(--ink-soft); }
-.card a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
-.card a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
-.note { margin-top: 1.5rem; color: var(--ink-soft); font-size: .875rem; }
-@media(max-width:760px) { .grid { grid-template-columns: 1fr; } }

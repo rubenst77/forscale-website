@@ -1,23 +1,64 @@
 {
-  "slug": "xlead-vs-zoominfo",
-  "canonicalUrl": "https://xlead.app/blog/xlead-vs-zoominfo",
-  "seoTitle": "XLEAD vs ZoomInfo (2026): Enterprise Data vs Self-Serve Lists",
-  "metaDescription": "XLEAD vs ZoomInfo: custom enterprise contracts vs flat €49–€119 plans, public-source lists vs ML plus research at scale. Honest 2026 comparison.",
-  "primaryKeyword": "xlead vs zoominfo",
-  "secondaryKeywords": [
-    "zoominfo vs xlead",
-    "zoominfo alternative smb",
-    "self serve b2b data"
+  "published": "2026-06-03",
+  "modified": "2026-12-24",
+  "category": "comparisons",
+  "order": 5,
+  "author": "Ruben Silva",
+  "related": [
+    "xlead-vs-apollo",
+    "xlead-vs-lusha",
+    "best-apollo-alternatives-2026"
   ],
-  "articleType": "comparison",
-  "author": {
-    "name": "Ruben Silva",
-    "role": "Programming Manager, ForScale",
-    "credentials": "Computer Science",
-    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
+  "en": {
+    "slug": "xlead-vs-zoominfo",
+    "title": "XLead vs ZoomInfo: Which B2B Data Platform Fits Your Team in 2026?",
+    "seoTitle": "XLead vs ZoomInfo (2026): Enterprise Data vs Self-Serve Lists",
+    "description": "XLead vs ZoomInfo: custom enterprise contracts vs flat €49 to €119 plans, public-source lists vs ML plus research at scale. Honest 2026 comparison.",
+    "excerpt": "Enterprise custom contracts vs self-serve €49 to €119 plans and Excel export.",
+    "keywords": [
+      "xlead vs zoominfo",
+      "zoominfo vs xlead",
+      "zoominfo alternative smb",
+      "self serve b2b data"
+    ]
   },
-  "primaryCta": {
-    "label": "See plans",
-    "url": "https://xlead.app/pricing"
+  "pt": {
+    "slug": "xlead-vs-zoominfo",
+    "title": "XLead vs ZoomInfo: que plataforma de dados B2B serve melhor a sua empresa em 2026?",
+    "seoTitle": "XLead vs ZoomInfo (2026): comparação honesta",
+    "description": "XLead vs ZoomInfo: contratos à medida para grandes empresas ou planos fixos de 49 € a 119 €, com listas de fontes públicas. Comparação honesta de 2026.",
+    "excerpt": "Contratos para grandes empresas ou planos de 49 € a 119 € com exportação para Excel.",
+    "keywords": [
+      "xlead vs zoominfo",
+      "alternativa à zoominfo",
+      "zoominfo preço",
+      "plataforma de dados b2b"
+    ]
+  },
+  "fr": {
+    "slug": "xlead-vs-zoominfo",
+    "title": "XLead vs ZoomInfo : quelle plateforme de données B2B choisir en 2026 ?",
+    "seoTitle": "XLead vs ZoomInfo (2026) : comparatif honnête",
+    "description": "XLead vs ZoomInfo : contrats sur mesure pour grandes entreprises ou offres fixes de 49 € à 119 €, avec des listes issues de sources publiques. Comparatif 2026.",
+    "excerpt": "Contrats pour grandes entreprises, ou offres de 49 € à 119 € avec export Excel.",
+    "keywords": [
+      "xlead vs zoominfo",
+      "alternative à zoominfo",
+      "zoominfo prix",
+      "données b2b"
+    ]
+  },
+  "es": {
+    "slug": "xlead-vs-zoominfo",
+    "title": "XLead vs ZoomInfo: ¿qué plataforma de datos B2B encaja con su equipo en 2026?",
+    "seoTitle": "XLead vs ZoomInfo (2026): comparativa honesta",
+    "description": "XLead vs ZoomInfo: contratos a medida para grandes empresas o planes fijos de 49 € a 119 €, con listas de fuentes públicas. Comparativa honesta de 2026.",
+    "excerpt": "Contratos para grandes empresas, o planes de 49 € a 119 € con exportación a Excel.",
+    "keywords": [
+      "xlead vs zoominfo",
+      "alternativa a zoominfo",
+      "zoominfo precio",
+      "datos b2b"
+    ]
   }
 }

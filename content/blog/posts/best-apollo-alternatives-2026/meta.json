@@ -1,23 +1,63 @@
 {
-  "slug": "best-apollo-alternatives-2026",
-  "canonicalUrl": "https://xlead.app/blog/best-apollo-alternatives-2026",
-  "seoTitle": "Best Apollo Alternatives (2026): Honest B2B Data Comparison",
-  "metaDescription": "Honest 2026 list of Apollo alternatives: XLEAD, Cognism, ZoomInfo, and Lusha compared on pricing, EU data, sourcing, and Excel export. Pick by use case.",
-  "primaryKeyword": "best apollo alternatives 2026",
-  "secondaryKeywords": [
-    "apollo alternatives",
-    "apollo competitor",
-    "tools like apollo"
+  "published": "2026-06-03",
+  "modified": "2026-12-24",
+  "category": "comparisons",
+  "order": 2,
+  "author": "Ruben Silva",
+  "related": [
+    "xlead-vs-apollo",
+    "where-do-b2b-databases-get-their-data"
   ],
-  "articleType": "alternatives",
-  "author": {
-    "name": "Ruben Silva",
-    "role": "Programming Manager, ForScale",
-    "credentials": "Computer Science",
-    "bio": "Ruben Silva is Programming Manager at ForScale, with a background in computer science, leading development of XLEAD for B2B outbound teams."
+  "en": {
+    "slug": "best-apollo-alternatives-2026",
+    "title": "Best Apollo Alternatives in 2026 (Honest Comparison)",
+    "seoTitle": "Best Apollo Alternatives (2026): Honest B2B Data Comparison",
+    "description": "Honest 2026 list of Apollo alternatives: XLead, Cognism, ZoomInfo, and Lusha compared on pricing, EU data, sourcing, and Excel export. Pick by use case.",
+    "excerpt": "XLead, Cognism, ZoomInfo, and Lusha compared by use case, not hype.",
+    "keywords": [
+      "best apollo alternatives 2026",
+      "apollo alternatives",
+      "apollo competitor",
+      "tools like apollo"
+    ]
   },
-  "primaryCta": {
-    "label": "See plans",
-    "url": "https://xlead.app/pricing"
+  "pt": {
+    "slug": "alternativas-ao-apollo",
+    "title": "As melhores alternativas ao Apollo em 2026 (comparação honesta)",
+    "seoTitle": "Melhores alternativas ao Apollo (2026): comparação honesta",
+    "description": "As alternativas ao Apollo em 2026: XLead, Cognism, ZoomInfo e Lusha comparadas em preço, dados europeus, origem e exportação para Excel.",
+    "excerpt": "XLead, Cognism, ZoomInfo e Lusha comparadas pelo uso real, sem exageros.",
+    "keywords": [
+      "alternativas ao apollo",
+      "apollo alternativas",
+      "ferramentas de prospecting b2b",
+      "apollo.io"
+    ]
+  },
+  "fr": {
+    "slug": "alternatives-apollo",
+    "title": "Les meilleures alternatives à Apollo en 2026 (comparatif honnête)",
+    "seoTitle": "Meilleures alternatives à Apollo (2026) : comparatif honnête",
+    "description": "Les alternatives à Apollo en 2026 : XLead, Cognism, ZoomInfo et Lusha comparés sur le prix, les données européennes, les sources et l’export Excel.",
+    "excerpt": "XLead, Cognism, ZoomInfo et Lusha comparés selon l’usage, sans exagération.",
+    "keywords": [
+      "alternative apollo",
+      "alternatives à apollo.io",
+      "outil de prospection b2b",
+      "apollo.io"
+    ]
+  },
+  "es": {
+    "slug": "alternativas-a-apollo",
+    "title": "Las mejores alternativas a Apollo en 2026 (comparativa honesta)",
+    "seoTitle": "Mejores alternativas a Apollo (2026): comparativa honesta",
+    "description": "Alternativas a Apollo en 2026: XLead, Cognism, ZoomInfo y Lusha comparadas en precio, datos europeos, origen de los datos y exportación a Excel.",
+    "excerpt": "XLead, Cognism, ZoomInfo y Lusha comparadas por caso de uso, sin exageraciones.",
+    "keywords": [
+      "alternativas a apollo",
+      "alternativa apollo.io",
+      "herramientas de prospección b2b",
+      "apollo.io"
+    ]
   }
 }

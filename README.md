@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ForScale AI website
 
-## Getting Started
+Next.js, TypeScript, and Tailwind. Every push to `main` goes live on https://forscale.ai through Vercel. Other branches get a preview address, which asks search engines not to list it.
 
-First, run the development server:
+## Where things are
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| What | Where |
+|---|---|
+| Texts of the pages, one file per language | `src/content/locales/{en,pt,fr,es}.ts` |
+| Projects | `src/content/work/{en,pt,fr,es}.ts`, images in `public/work` |
+| Articles | `content/blog/posts/<folder>`: `meta.json` and one `.md` per language, cover in `public/news` |
+| Privacy Policy and Terms | `content/legal`, date in `src/content/legal.ts` |
+| Addresses of the pages in each language | `src/lib/i18n.ts` |
+| Old addresses that redirect | `next.config.ts` |
+| Pages | `src/views`, listed in `src/views/routes.tsx` |
+| Colours, fonts, and styles | `src/app/globals.css` |
+| Images for social networks (1200 x 630) | `public/og/<language>/<page>.jpg` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## A new article
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create `content/blog/posts/<folder>/` with `meta.json` (copy one that exists) and `en.md`, `pt.md`, `fr.md`, `es.md`.
+2. In the Markdown, the text before the first `##` is the summary, a line that starts with `>` opens a section, and `## FAQ` with `###` questions closes the article.
+3. Links to other pages use the English address, for example `/case-studies/xlead`. The website translates them.
+4. Add the cover `public/news/<folder>.webp` (1400 x 934), the small one `<folder>-small.webp` (800 wide), and the four images in `public/og`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The article then appears by itself in the lists, the sitemap, and `llms.txt`.
 
-## Learn More
+## Environment variables in Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Name | Use |
+|---|---|
+| `RESEND_API_KEY` | Sends the contact form to admin@forscale.ai. Never write the key in the code. |
+| `CONTACT_FROM` | Optional. The sender, by default `ForScale website <website@forscale.ai>`. |
